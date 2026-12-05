@@ -51,7 +51,7 @@ Scripts were renamed for this repository; their code is unchanged. The logs keep
 
 ## How to run
 
-Python 3 with numpy, pandas, scipy, scikit-learn, pyarrow and matplotlib. Each script states at its top which input files it needs, how long it takes and how much memory it uses. Change the folder paths at the top of each script to your own. Helper files in `inputs/` keep their original names because the scripts read them by name. Run the scripts in numbered order; each writes a log and a results file, and checks its own key values (PASS/FAIL lines in the log).
+Python 3 with numpy, pandas, scipy, scikit-learn, pyarrow and matplotlib. Each script states at its top which input files it needs, how long it takes and how much memory it uses. Change the folder paths at the top of each script to your own. Helper files in `inputs/` keep their original names because the scripts read them by name; unzip `inputs/eval_cache.zip` first (it contains `eval_cache.pkl`, used by script 06). Run the scripts in numbered order; each writes a log and a results file, and checks its own key values (PASS/FAIL lines in the log).
 
 ## About the plans
 
