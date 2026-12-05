@@ -1,0 +1,137 @@
+ch6_11b_targeting_estimability_v1.py   EXPLORATORY (declared before running; does not change HT1-HT3)   started 2026-10-26 01:50:51
+
+==============================================================================
+1. LOAD S6
+==============================================================================
+  [PASS] S6 rows: 4394583   (expected 4394583)
+
+==============================================================================
+3. ROUND 1: test month 2024-05-01 to 2024-05-31
+==============================================================================
+  [PASS] round 1: fixed-effect demeaning converged: 1   (expected 1)
+  (179 s) products with rows in the test month 522; estimable (>= 5 discounted and >= 5 full-price rows) 489; not estimable 33
+  all valued products: extra units -122,481; of which non-estimable products -94,383; estimable only -28,097
+  [PASS] round 1, k = 51: EV extra units = script 11: -130464.5   (expected -130464.5 +/- 0.5)
+  [PASS] round 1, k = 51: E extra units = script 11: 65916.7   (expected 65916.7 +/- 0.5)
+  [PASS] round 1, k = 51: V extra units = script 11: -231489.4   (expected -231489.4 +/- 0.5)
+  [PASS] round 1, k = 51: random mean = script 11: -11601.8   (expected -11601.8 +/- 0.5)
+  [PASS] round 1, k = 51: bootstrap CI of EV - E = script 11 (lower bound): -467152.3   (expected -467152.3 +/- 0.5)
+  k = 51 (main):
+    EV: registered   -130,464 | non-estimable products in the set  2, worth     +2,825 | with them as 0:   -133,290 [bootstrap -410,143, +26,732]
+    E : registered    +65,917 | non-estimable products in the set  4, worth     +4,956 | with them as 0:    +60,961 [bootstrap +55,805, +69,505]
+    V : registered   -231,489 | non-estimable products in the set  1, worth    -85,612 | with them as 0:   -145,878 [bootstrap -425,808, +15,621]
+    random: registered mean -11,602, 97.5% +76,053 | with non-estimable as 0: mean -4,229, 97.5% +73,218
+    EV-E: registered -196,381 | with non-estimable as 0: -194,251 [bootstrap -468,829, -35,832]
+    EV-V: registered +101,025 | with non-estimable as 0: +12,588 [bootstrap +3,125, +23,018]
+    EV: five largest contributors (by |extra units|):
+       product  104: extra   -232,383 | slope -2.170 | rows 9,455, discounted 9,449, full-price 6 | estimable
+       product  834: extra    +21,538 | slope +0.392 | rows 22,971, discounted 6,066, full-price 16,905 | estimable
+       product  580: extra    +12,910 | slope +0.223 | rows 22,785, discounted 11,773, full-price 11,012 | estimable
+       product  215: extra    -12,766 | slope -0.167 | rows 19,034, discounted 18,712, full-price 322 | estimable
+       product  467: extra     +8,287 | slope +0.511 | rows 7,657, discounted 5,443, full-price 2,214 | estimable
+    E: five largest contributors (by |extra units|):
+       product  834: extra    +21,538 | slope +0.392 | rows 22,971, discounted 6,066, full-price 16,905 | estimable
+       product  835: extra     +6,899 | slope +0.402 | rows 8,215, discounted 4,997, full-price 3,218 | estimable
+       product    2: extra     +6,685 | slope +1.464 | rows 1,488, discounted 0, full-price 1,488 | NOT estimable
+       product  796: extra     +4,666 | slope +0.424 | rows 5,735, discounted 3,867, full-price 1,868 | estimable
+       product   76: extra     +3,451 | slope +0.135 | rows 11,315, discounted 8,008, full-price 3,307 | estimable
+    V: five largest contributors (by |extra units|):
+       product  104: extra   -232,383 | slope -2.170 | rows 9,455, discounted 9,449, full-price 6 | estimable
+       product  783: extra    -85,612 | slope -1.812 | rows 8,928, discounted 8,928, full-price 0 | NOT estimable
+       product    4: extra    +50,264 | slope +0.582 | rows 24,273, discounted 23,768, full-price 505 | estimable
+       product  834: extra    +21,538 | slope +0.392 | rows 22,971, discounted 6,066, full-price 16,905 | estimable
+       product  810: extra    -15,566 | slope -0.742 | rows 10,850, discounted 3,359, full-price 7,491 | estimable
+  [PASS] round 1, k = 26: EV extra units = script 11: 66286.8   (expected 66286.8 +/- 0.5)
+  [PASS] round 1, k = 26: E extra units = script 11: 48077.3   (expected 48077.3 +/- 0.5)
+  [PASS] round 1, k = 26: V extra units = script 11: 73897.7   (expected 73897.7 +/- 0.5)
+  [PASS] round 1, k = 26: random mean = script 11: -3324.3   (expected -3324.3 +/- 0.5)
+  [PASS] round 1, k = 26: bootstrap CI of EV - E = script 11 (lower bound): -116.0   (expected -116.0 +/- 0.5)
+  k = 26 (secondary):
+    EV: registered    +66,287 | non-estimable products in the set  0, worth         +0 | with them as 0:    +66,287 [bootstrap +51,014, +81,391]
+    E : registered    +48,077 | non-estimable products in the set  3, worth     +4,727 | with them as 0:    +43,350 [bootstrap +39,189, +51,048]
+    V : registered    +73,898 | non-estimable products in the set  0, worth         +0 | with them as 0:    +73,898 [bootstrap +56,189, +89,660]
+    random: registered mean -3,324, 97.5% +61,259 | with non-estimable as 0: mean +1,979, 97.5% +60,272
+    EV-E: registered +18,210 | with non-estimable as 0: +22,937 [bootstrap +6,547, +37,169]
+    EV-V: registered -7,611 | with non-estimable as 0: -7,611 [bootstrap -15,630, +1,244]
+  [PASS] round 1, k = 102: EV extra units = script 11: -166823.3   (expected -166823.3 +/- 0.5)
+  [PASS] round 1, k = 102: E extra units = script 11: 103322.8   (expected 103322.8 +/- 0.5)
+  [PASS] round 1, k = 102: V extra units = script 11: -210478.3   (expected -210478.3 +/- 0.5)
+  [PASS] round 1, k = 102: random mean = script 11: -20923.4   (expected -20923.4 +/- 0.5)
+  [PASS] round 1, k = 102: bootstrap CI of EV - E = script 11 (lower bound): -540692.6   (expected -540692.6 +/- 0.5)
+  k = 102 (secondary):
+    EV: registered   -166,823 | non-estimable products in the set  5, worth    -72,141 | with them as 0:    -94,683 [bootstrap -372,817, +63,610]
+    E : registered   +103,323 | non-estimable products in the set  7, worth        -75 | with them as 0:   +103,398 [bootstrap +97,115, +112,966]
+    V : registered   -210,478 | non-estimable products in the set  3, worth   -104,268 | with them as 0:   -106,211 [bootstrap -386,707, +54,645]
+    random: registered mean -20,923, 97.5% +108,134 | with non-estimable as 0: mean -1,756, 97.5% +103,921
+    EV-E: registered -270,146 | with non-estimable as 0: -198,081 [bootstrap -473,692, -38,009]
+    EV-V: registered +43,655 | with non-estimable as 0: +11,528 [bootstrap +3,818, +18,910]
+  [PASS] round 1: secondary (AIPW) EV extra units from ch6_11_products.csv = script 11: 259269.2   (expected 259269.2 +/- 0.5)
+  [PASS] round 1: secondary (AIPW) E extra units from ch6_11_products.csv = script 11: 161310.3   (expected 161310.3 +/- 0.5)
+  [PASS] round 1: secondary (AIPW) V extra units from ch6_11_products.csv = script 11: 228187.2   (expected 228187.2 +/- 0.5)
+  secondary estimator (pooled AIPW), k = 51, values only: registered EV +259,269, E +161,310, V +228,187 | with non-estimable as 0: EV +257,176, E +158,977, V +228,187 (EV-E +98,198, EV-V +28,988)
+
+==============================================================================
+3. ROUND 2: test month 2024-06-01 to 2024-06-25
+==============================================================================
+  [PASS] round 2: fixed-effect demeaning converged: 1   (expected 1)
+  (137 s) products with rows in the test month 522; estimable (>= 5 discounted and >= 5 full-price rows) 475; not estimable 47
+  all valued products: extra units +223,422; of which non-estimable products -20,332; estimable only +243,754
+  [PASS] round 2, k = 51: EV extra units = script 11: 179502.4   (expected 179502.4 +/- 0.5)
+  [PASS] round 2, k = 51: E extra units = script 11: 78806.7   (expected 78806.7 +/- 0.5)
+  [PASS] round 2, k = 51: V extra units = script 11: 140932.5   (expected 140932.5 +/- 0.5)
+  [PASS] round 2, k = 51: random mean = script 11: 22129.8   (expected 22129.8 +/- 0.5)
+  [PASS] round 2, k = 51: bootstrap CI of EV - E = script 11 (lower bound): 91663.2   (expected 91663.2 +/- 0.5)
+  k = 51 (main):
+    EV: registered   +179,502 | non-estimable products in the set  1, worth     +9,638 | with them as 0:   +169,865 [bootstrap +158,621, +178,994]
+    E : registered    +78,807 | non-estimable products in the set  3, worth    +10,111 | with them as 0:    +68,695 [bootstrap +65,076, +72,318]
+    V : registered   +140,932 | non-estimable products in the set  2, worth    +15,337 | with them as 0:   +125,595 [bootstrap +115,856, +133,170]
+    random: registered mean +22,130, 97.5% +66,253 | with non-estimable as 0: mean +24,103, 97.5% +67,110
+    EV-E: registered +100,696 | with non-estimable as 0: +101,169 [bootstrap +92,157, +108,350]
+    EV-V: registered +38,570 | with non-estimable as 0: +44,269 [bootstrap +38,077, +50,212]
+    EV: five largest contributors (by |extra units|):
+       product  300: extra    +40,736 | slope +0.868 | rows 10,300, discounted 8,153, full-price 2,147 | estimable
+       product    4: extra    +14,338 | slope +0.297 | rows 19,575, discounted 17,712, full-price 1,863 | estimable
+       product  834: extra    +10,825 | slope +0.189 | rows 18,525, discounted 8,312, full-price 10,213 | estimable
+       product   38: extra     +9,919 | slope +1.475 | rows 2,825, discounted 1,151, full-price 1,674 | estimable
+       product  638: extra     +9,638 | slope +0.516 | rows 13,950, discounted 13,950, full-price 0 | NOT estimable
+    E: five largest contributors (by |extra units|):
+       product    4: extra    +14,338 | slope +0.297 | rows 19,575, discounted 17,712, full-price 1,863 | estimable
+       product  834: extra    +10,825 | slope +0.189 | rows 18,525, discounted 8,312, full-price 10,213 | estimable
+       product   38: extra     +9,919 | slope +1.475 | rows 2,825, discounted 1,151, full-price 1,674 | estimable
+       product  638: extra     +9,638 | slope +0.516 | rows 13,950, discounted 13,950, full-price 0 | NOT estimable
+       product  467: extra     +7,294 | slope +0.566 | rows 6,175, discounted 4,893, full-price 1,282 | estimable
+    V: five largest contributors (by |extra units|):
+       product  300: extra    +40,736 | slope +0.868 | rows 10,300, discounted 8,153, full-price 2,147 | estimable
+       product    4: extra    +14,338 | slope +0.297 | rows 19,575, discounted 17,712, full-price 1,863 | estimable
+       product  834: extra    +10,825 | slope +0.189 | rows 18,525, discounted 8,312, full-price 10,213 | estimable
+       product  638: extra     +9,638 | slope +0.516 | rows 13,950, discounted 13,950, full-price 0 | NOT estimable
+       product  215: extra     +7,548 | slope +0.108 | rows 15,350, discounted 15,022, full-price 328 | estimable
+  [PASS] round 2, k = 26: EV extra units = script 11: 134605.9   (expected 134605.9 +/- 0.5)
+  [PASS] round 2, k = 26: E extra units = script 11: 60743.2   (expected 60743.2 +/- 0.5)
+  [PASS] round 2, k = 26: V extra units = script 11: 120779.9   (expected 120779.9 +/- 0.5)
+  [PASS] round 2, k = 26: random mean = script 11: 10757.3   (expected 10757.3 +/- 0.5)
+  [PASS] round 2, k = 26: bootstrap CI of EV - E = script 11 (lower bound): 66950.2   (expected 66950.2 +/- 0.5)
+  k = 26 (secondary):
+    EV: registered   +134,606 | non-estimable products in the set  1, worth     +9,638 | with them as 0:   +124,968 [bootstrap +117,328, +132,142]
+    E : registered    +60,743 | non-estimable products in the set  1, worth       +263 | with them as 0:    +60,480 [bootstrap +57,035, +63,863]
+    V : registered   +120,780 | non-estimable products in the set  0, worth         +0 | with them as 0:   +120,780 [bootstrap +112,465, +127,829]
+    random: registered mean +10,757, 97.5% +50,273 | with non-estimable as 0: mean +12,543, 97.5% +49,846
+    EV-E: registered +73,863 | with non-estimable as 0: +64,488 [bootstrap +58,885, +70,217]
+    EV-V: registered +13,826 | with non-estimable as 0: +4,188 [bootstrap -371, +9,127]
+  [PASS] round 2, k = 102: EV extra units = script 11: 227452.6   (expected 227452.6 +/- 0.5)
+  [PASS] round 2, k = 102: E extra units = script 11: 106746.8   (expected 106746.8 +/- 0.5)
+  [PASS] round 2, k = 102: V extra units = script 11: 182126.6   (expected 182126.6 +/- 0.5)
+  [PASS] round 2, k = 102: random mean = script 11: 44282.0   (expected 44282.0 +/- 0.5)
+  [PASS] round 2, k = 102: bootstrap CI of EV - E = script 11 (lower bound): 107613.3   (expected 107613.3 +/- 0.5)
+  k = 102 (secondary):
+    EV: registered   +227,453 | non-estimable products in the set  3, worth    +13,657 | with them as 0:   +213,796 [bootstrap +200,694, +224,669]
+    E : registered   +106,747 | non-estimable products in the set  4, worth     +3,437 | with them as 0:   +103,310 [bootstrap +97,174, +108,372]
+    V : registered   +182,127 | non-estimable products in the set  3, worth    +14,934 | with them as 0:   +167,193 [bootstrap +155,314, +176,671]
+    random: registered mean +44,282, 97.5% +97,131 | with non-estimable as 0: mean +47,401, 97.5% +94,542
+    EV-E: registered +120,706 | with non-estimable as 0: +110,486 [bootstrap +102,227, +117,911]
+    EV-V: registered +45,326 | with non-estimable as 0: +46,603 [bootstrap +40,395, +52,717]
+  [PASS] round 2: secondary (AIPW) EV extra units from ch6_11_products.csv = script 11: 512057.2   (expected 512057.2 +/- 0.5)
+  [PASS] round 2: secondary (AIPW) E extra units from ch6_11_products.csv = script 11: 419491.9   (expected 419491.9 +/- 0.5)
+  [PASS] round 2: secondary (AIPW) V extra units from ch6_11_products.csv = script 11: 528096.2   (expected 528096.2 +/- 0.5)
+  secondary estimator (pooled AIPW), k = 51, values only: registered EV +512,057, E +419,492, V +528,096 | with non-estimable as 0: EV +505,719, E +417,694, V +524,358 (EV-E +88,025, EV-V -18,639)
+Checks: 39 PASS, 0 FAIL. Run time 5.4 min. Send ch6_11b_log.txt back.

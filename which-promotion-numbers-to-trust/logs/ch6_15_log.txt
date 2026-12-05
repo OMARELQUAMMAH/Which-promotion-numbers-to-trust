@@ -1,0 +1,77 @@
+ch6_15_favorita_concentration_v1.py   started 2026-11-21 16:48:59
+
+==============================================================================
+1. LOAD F6 (script 14) AND THE STORE HOLIDAY FLAGS
+==============================================================================
+  [PASS] F6 rows = script 14's count: 3125790   (expected 3125790)
+  national holiday flag: 3.52% of rows
+  regional holiday flag: 0.01% of rows
+  local holiday flag: 0.22% of rows
+  rows 3,125,790; products 842; stores 51; P1 rows 1,652,400; P2 rows 1,473,390
+
+==============================================================================
+2. FIXED-EFFECT RESIDUALS WITHIN EACH HALF
+==============================================================================
+  [PASS] P1: fixed-effect demeaning of T and the holiday flags converged (iterations < 2000): 1   (expected 1)
+  P1: rows 1,652,400; holiday flags kept after the fixed effects: 2 of 3; 17 s
+  [PASS] P2: fixed-effect demeaning of T and the holiday flags converged (iterations < 2000): 1   (expected 1)
+  P2: rows 1,473,390; holiday flags kept after the fixed effects: 2 of 3; 15 s
+  products with >= 30 promoted and >= 30 non-promoted rows: P1 803; P2 762; both (ranked) 746; high tier = top 10% = 75 products
+
+==============================================================================
+3. REAL DATA
+==============================================================================
+  [PASS] outcome demeaning converged in both halves: 1   (expected 1)
+  [PASS] P1: product slopes add up to the pooled fixed-effect slope (Proposition 6.2; |difference|): 0.0   (expected 0.0 +/- 1e-10)
+  P1: pooled fixed-effect slope (all products) +0.4493 = +56.73%
+  [PASS] P2: product slopes add up to the pooled fixed-effect slope (Proposition 6.2; |difference|): 0.0   (expected 0.0 +/- 1e-10)
+  P2: pooled fixed-effect slope (all products) +0.4557 = +57.73%
+  (8 s)
+
+==============================================================================
+3a. DESCRIPTIVE: PRODUCT EFFECTS AND TIERS (ranked products)
+==============================================================================
+  P1 product slopes: P5 +0.0741, P25 +0.2824, median +0.4362, P75 +0.6516, P95 +0.9470; share positive 97.6%; mean +0.4723
+  P2 product slopes: P5 +0.0836, P25 +0.2674, median +0.4142, P75 +0.6313, P95 +1.0930; share positive 98.0%; mean +0.4799
+  high tier pooled slope: P1 (in sample) +0.9515 = +158.96% | P2 (out of sample) +0.8920 = +144.01% (two-way SE 0.0334)
+  rest tier pooled slope: P1 (in sample) +0.4069 = +50.21% | P2 (out of sample) +0.4234 = +52.71% (two-way SE 0.0123)
+  all  tier pooled slope: P1 (in sample) +0.4486 = +56.61% | P2 (out of sample) +0.4606 = +58.50%
+  P1 item-date cells of ranked products: 89,520; some store promoting 23.6%; some stores promoting and others not 14.6% (61.9% of the cells with a promotion)
+  P2 item-date cells of ranked products: 79,822; some store promoting 25.8%; some stores promoting and others not 16.0% (61.9% of the cells with a promotion)
+
+==============================================================================
+4. NULL CALIBRATION: the same test on 20 null datasets (true effect 0 for every product)
+==============================================================================
+  [PASS] null dataset 1 (shuffle): each product's total sales unchanged (largest |difference|): 0.0   (expected 0.0 +/- 1e-06)
+  shuffle seed 42: P2 gap +0.0042 [two-way -0.0147, +0.0231] | random 95% +0.0118 | p 0.282 | Spearman +0.031 (p 0.201) | HF1 no  | HF2 no 
+  shuffle seed 43: P2 gap +0.0087 [two-way -0.0132, +0.0306] | random 95% +0.0127 | p 0.126 | Spearman -0.008 (p 0.576) | HF1 no  | HF2 no 
+  shuffle seed 44: P2 gap -0.0085 [two-way -0.0259, +0.0090] | random 95% +0.0115 | p 0.879 | Spearman +0.014 (p 0.364) | HF1 no  | HF2 no 
+  shuffle seed 45: P2 gap +0.0057 [two-way -0.0170, +0.0283] | random 95% +0.0113 | p 0.221 | Spearman +0.112 (p 0.001) | HF1 no  | HF2 yes
+  shuffle seed 46: P2 gap -0.0011 [two-way -0.0191, +0.0168] | random 95% +0.0119 | p 0.564 | Spearman +0.009 (p 0.417) | HF1 no  | HF2 no 
+  shuffle seed 47: P2 gap -0.0058 [two-way -0.0238, +0.0123] | random 95% +0.0115 | p 0.789 | Spearman -0.050 (p 0.916) | HF1 no  | HF2 no 
+  shuffle seed 48: P2 gap +0.0179 [two-way -0.0025, +0.0383] | random 95% +0.0106 | p 0.003 | Spearman +0.039 (p 0.147) | HF1 no  | HF2 no 
+  shuffle seed 49: P2 gap -0.0109 [two-way -0.0294, +0.0076] | random 95% +0.0119 | p 0.944 | Spearman +0.004 (p 0.424) | HF1 no  | HF2 no 
+  shuffle seed 50: P2 gap -0.0012 [two-way -0.0184, +0.0160] | random 95% +0.0131 | p 0.575 | Spearman +0.041 (p 0.123) | HF1 no  | HF2 no 
+  shuffle seed 51: P2 gap +0.0125 [two-way -0.0051, +0.0302] | random 95% +0.0108 | p 0.032 | Spearman -0.015 (p 0.666) | HF1 no  | HF2 no 
+  draw    seed  1: P2 gap -0.0022 [two-way -0.0228, +0.0185] | random 95% +0.0106 | p 0.617 | Spearman +0.006 (p 0.433) | HF1 no  | HF2 no 
+  draw    seed  2: P2 gap -0.0002 [two-way -0.0205, +0.0201] | random 95% +0.0113 | p 0.521 | Spearman +0.025 (p 0.254) | HF1 no  | HF2 no 
+  draw    seed  3: P2 gap +0.0007 [two-way -0.0158, +0.0171] | random 95% +0.0105 | p 0.452 | Spearman -0.015 (p 0.641) | HF1 no  | HF2 no 
+  draw    seed  4: P2 gap -0.0118 [two-way -0.0281, +0.0044] | random 95% +0.0116 | p 0.951 | Spearman -0.064 (p 0.964) | HF1 no  | HF2 no 
+  draw    seed  5: P2 gap -0.0124 [two-way -0.0337, +0.0089] | random 95% +0.0132 | p 0.955 | Spearman -0.043 (p 0.881) | HF1 no  | HF2 no 
+  draw    seed  6: P2 gap +0.0010 [two-way -0.0197, +0.0217] | random 95% +0.0111 | p 0.449 | Spearman +0.060 (p 0.046) | HF1 no  | HF2 yes
+  draw    seed  7: P2 gap +0.0227 [two-way +0.0026, +0.0428] | random 95% +0.0129 | p 0.002 | Spearman +0.073 (p 0.021) | HF1 yes | HF2 yes
+  draw    seed  8: P2 gap -0.0051 [two-way -0.0242, +0.0140] | random 95% +0.0112 | p 0.734 | Spearman -0.020 (p 0.705) | HF1 no  | HF2 no 
+  draw    seed  9: P2 gap +0.0013 [two-way -0.0211, +0.0238] | random 95% +0.0115 | p 0.409 | Spearman -0.021 (p 0.727) | HF1 no  | HF2 no 
+  draw    seed 10: P2 gap -0.0048 [two-way -0.0256, +0.0160] | random 95% +0.0118 | p 0.762 | Spearman +0.036 (p 0.156) | HF1 no  | HF2 no 
+  [PASS] null calibration: fixed-effect demeaning converged (iterations < 2000): 1   (expected 1)
+  (178 s; memory 1.19 GB)
+
+==============================================================================
+5. PRE-REGISTERED DECISIONS
+==============================================================================
+  HF1 (concentration persists): SUPPORTED
+      P2 gap high - rest +0.4687 (high +0.8920 = +144.01%, rest +0.4234 = +52.71%); two-way 95% CI [+0.4068, +0.5306] (store-clustered SE 0.0166); random tiers: 95% point +0.0552, p = 0.0010; supported on 1 of 20 null datasets
+  HF2 (product-level persistence): SUPPORTED but NOT ROBUST (null calibration)
+      Spearman(P1, P2) +0.7372, permutation p = 0.0005; largest null value +0.1124; rho > 0 and p < 0.05 on 3 of 20 null datasets
+
+Checks: 8 PASS, 0 FAIL. Run time 3.8 min; peak memory 1.19 GB. Send ch6_15_log.txt back.

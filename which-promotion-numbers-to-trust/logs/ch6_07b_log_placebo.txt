@@ -1,0 +1,86 @@
+ch6_07b_decision_explore_v3.py   EXPLORATORY (post hoc, not pre-registered)   PLACEBO RUN (sales shuffled within product)   started 2026-10-25 21:28:41
+
+==============================================================================
+1. REPRODUCE SCRIPT 07's VALUATION AND SELECTED SETS
+==============================================================================
+  [PASS] S6 rows: 4394583   (expected 4394583)
+  [PASS] placebo: shuffle stays within product: 0   (expected 0)
+  PLACEBO: sale_amount shuffled within product as in script 07; true effect 0 for every product
+  [PASS] covariates (Chapter 4): 45   (expected 45)
+  [PASS] June rows (1-25 June): 1220734   (expected 1220734)
+  [PASS] Chapter 3 early part: ranked products: 508   (expected 508)
+  [PASS] ch6_07_scores_placebo.parquet rows in June order: 0   (expected 0)
+  [PASS] extra units, R0 stale spring ranking = script 07: 1653.5   (expected 1653.5 +/- 0.5)
+  [PASS] extra units, R1 pooled stream, June = script 07: 2768.2   (expected 2768.2 +/- 0.5)
+  [PASS] extra units, R2 stratified streams, June = script 07: 3231.5   (expected 3231.5 +/- 0.5)
+  [PASS] extra units, hindsight (top k on the valuation estimates) = script 07: 11876.4   (expected 11876.4 +/- 0.5)
+  [PASS] extra units, random mean = script 07: -246.8   (expected -246.8 +/- 0.5)
+  batch ATE in the valuation window -0.0027; 522 products valued
+
+==============================================================================
+2. VOLUME x EFFECT: extra = B (predicted units without discount, 15-25 June) x G (volume-weighted uplift)
+==============================================================================
+  all 522 products: B 1,001,448 units, G -0.13% per unit, extra -1,285
+  rule                                                        B (units)  share G uplift     extra vol pct mean tau_p
+  R0 stale spring ranking                                       175,187  17.5%   +0.94%     1,654      57    -0.0046
+  R1 pooled stream, June                                         72,782   7.3%   +3.80%     2,768      49    +0.0120
+  R2 stratified streams, June                                    84,996   8.5%   +3.80%     3,231      47    +0.0241
+  hindsight (top k on the valuation estimates)                   56,838   5.7%  +20.90%    11,876      32    +0.2474
+  V1 top k by spring sales (exploratory)                        490,263  49.0%   -0.48%    -2,359      95    -0.0021
+  MAX top k by valuation extra units (exploratory, in-sample)    246,862  24.7%   +7.21%    17,804      82    +0.1668
+  random (500 draws, mean)                                       98,963   9.9%   -0.20%      -247                   
+  random 2.5-97.5%: B [61,288, 148,897], G [-6.42%, +5.35%]
+  (G uplift: % more units if the set is discounted, weighted by volume; B share: share of all products' predicted units;
+   vol pct: median volume percentile of the set's products;
+   mean tau_p: unweighted mean of the products' valuation effects, log scale)
+
+==============================================================================
+2b. RATIOS BETWEEN RULES (exact: extra ratio = volume ratio x effect ratio)
+==============================================================================
+  R0 vs R1: extra ratio 0.60 = volume ratio 2.41 x effect ratio 0.25  (volume and effect pull in opposite directions: volume favours R0)
+  R0 vs R2: extra ratio 0.51 = volume ratio 2.06 x effect ratio 0.25  (volume and effect pull in opposite directions: volume favours R0)
+  R0 vs V1: extra ratio -0.70 = volume ratio 0.36 x effect ratio -1.96  (log split not defined: a ratio is <= 0)
+  R1 vs random: extra ratio -14.13 = volume ratio 0.74 x effect ratio -19.21  (log split not defined: a ratio is <= 0)
+  R0 vs random: extra ratio -8.44 = volume ratio 1.77 x effect ratio -4.77  (log split not defined: a ratio is <= 0)
+
+==============================================================================
+3. RANKING SIGNALS vs VALUATION EFFECT AND VOLUME (products ranked in spring, eligible for R1 and R2, valued)
+==============================================================================
+  363 products; median scored selection-window events per product: A1 229, A2 239
+  spring effect (R0's signal)     : Spearman with valuation effect tau_p -0.004; with volume (base) +0.054
+  June pooled-stream mean (R1)    : Spearman with valuation effect tau_p +0.190; with volume (base) -0.093
+  June stratified mean (R2)       : Spearman with valuation effect tau_p +0.241; with volume (base) -0.050
+  spring sales (V1's signal)      : Spearman with valuation effect tau_p +0.047; with volume (base) +0.988
+  valuation effect tau_p vs volume: Spearman +0.031
+  split-half (A1, products with >= 15 scored events on even and on odd days): 359 products, Spearman even vs odd days +0.222
+  split-half (A2, products with >= 15 scored events on even and on odd days): 359 products, Spearman even vs odd days +0.304
+
+==============================================================================
+3b. HOW MANY OF EACH RULE's PRODUCTS ARE IN THE HINDSIGHT AND MAX SETS
+==============================================================================
+  R0 stale spring ranking                                   : in hindsight set  5, in MAX set  6 (of 51)
+  R1 pooled stream, June                                    : in hindsight set  9, in MAX set  9 (of 51)
+  R2 stratified streams, June                               : in hindsight set 11, in MAX set  9 (of 51)
+  hindsight (top k on the valuation estimates)              : in hindsight set 51, in MAX set 21 (of 51)
+  V1 top k by spring sales (exploratory)                    : in hindsight set  1, in MAX set 21 (of 51)
+  MAX top k by valuation extra units (exploratory, in-sample): in hindsight set 21, in MAX set 51 (of 51)
+
+==============================================================================
+5. CONCENTRATION: how much of each set's volume and extra units come from its largest products (by volume B)
+==============================================================================
+  all 522 products: volume per product mean 1,918, median 684, min 78, max 28,987; Gini 0.661; largest 5 products hold 12.0% of all volume, largest 10% hold 50.5%
+  rule                                                        top1 B  top5 B top5 extra  B w/o top5 extra w/o top5
+  R0 stale spring ranking                                      16.5%   60.3%      87.5%      69,540            206
+  R1 pooled stream, June                                       13.7%   44.6%      22.7%      40,353          2,141
+  R2 stratified streams, June                                  21.7%   53.8%      49.5%      39,279          1,631
+  hindsight (top k on the valuation estimates)                 51.0%   66.6%      57.8%      18,988          5,018
+  V1 top k by spring sales (exploratory)                        5.9%   24.5%     198.8%     370,228          2,331
+  MAX top k by valuation extra units (exploratory, in-sample)   11.7%   34.7%      40.2%     161,123         10,639
+  random (500 draws): top-5 share of B mean 47.7% [35.9, 61.8]; B without top 5 mean 51,401 [32,506, 77,919]; extra without top 5 mean 198 [-810, 1,338]
+
+==============================================================================
+5b. R0 vs R1 / R2 WITHOUT EACH SET's 5 LARGEST PRODUCTS (46 products each)
+==============================================================================
+  R0 vs R1: volume ratio 1.72 (all 51: 2.41); extra ratio 0.10 (all 51: 0.60)
+  R0 vs R2: volume ratio 1.77 (all 51: 2.06); extra ratio 0.13 (all 51: 0.51)
+Checks: 11 PASS, 0 FAIL. Run time 0.5 min. Send ch6_07b_log_placebo.txt back.

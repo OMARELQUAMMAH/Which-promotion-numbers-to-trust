@@ -1,0 +1,68 @@
+ch6_06_ch5_ladders_v1.py   started 2026-10-24 15:46:37   part: all   (sklearn 1.5.1)
+
+==============================================================================
+1. LOAD THE EVALUATION SPLIT
+==============================================================================
+Read C:\Users\info\Desktop\CCPE correction\eval_cache.pkl
+  [PASS] eval rows: 350000   (expected 350000)
+  [PASS] Ch 5 sample: rows with sales > 0: 335437   (expected 335437)
+  [PASS] Ch 5 sample: discounted (incl. zero-price rows): 167284   (expected 167284)
+  [PASS] Ch 5 sample: zero-price rows among them: 1300   (expected 1300)
+
+==============================================================================
+2. EXTENSIVE-MARGIN LADDER (any discount; log(1 + sales))
+==============================================================================
+  S0   reproduce Chapter 5 (sales > 0, 7 confounders incl. stock, Ch 5 AIPW) n   335,437  tau +0.1796  = +19.68%  store-cl. [+18.83, +20.54]  (iid [+19.18, +20.18])
+       Chapter 5 reported +19.7% [19.2, 20.2]; this run, Chapter 5's own (iid) CI: [19.2, 20.2]
+  [PASS] H5a gate: S0 reproduces Chapter 5 within 0.5 pp: 19.68   (expected 19.7 +/- 0.5)
+  [PASS] S0 iid CI lower bound (Ch 5: 19.2): 19.2   (expected 19.2 +/- 0.05)
+  [PASS] S0 iid CI upper bound (Ch 5: 20.2): 20.2   (expected 20.2 +/- 0.05)
+  S0b  drop the 1,300 zero-price rows                                 n   334,137  tau +0.1454  = +15.65%  store-cl. [+14.95, +16.35]  (iid [+15.20, +16.09])
+  S1   drop same-day stock                                            n   334,137  tau +0.1494  = +16.12%  store-cl. [+15.42, +16.82]  (iid [+15.67, +16.56])
+  [PASS] S2 rows = Chapter 4 evaluation events: 348700   (expected 348700)
+  S2   include rows with zero sales (Ch 4 sample)                     n   348,700  tau +0.1528  = +16.51%  store-cl. [+15.82, +17.20]  (iid [+16.07, +16.95])
+  [PASS] S3 covariates (Chapter 4: 48): 48   (expected 48)
+  S3   add Chapter 4's covariates (48)                                n   348,700  tau +0.1149  = +12.17%  store-cl. [+11.74, +12.60]  (iid [+11.88, +12.47])
+  S4   Chapter 4's overlap rule (0.1-0.9)                             n   161,887  tau +0.1410  = +15.14%  store-cl. [+14.62, +15.67]  (iid [+14.75, +15.53])
+  S5l  Chapter 4's batch AIPW, linear (cross-fitted, per-arm, overlap) n   161,805  tau +0.1441  = +15.50%  store-cl. [+14.98, +16.02]  (iid [+15.11, +15.89])
+  [PASS] S5 linear on sales units reproduces Chapter 4's batch estimate: 0.2626   (expected 0.2626 +/- 0.0002)
+  S5b  Chapter 4's batch AIPW, boosted (cross-fitted, per-arm, overlap) n   150,769  tau +0.1329  = +14.22%  store-cl. [+13.72, +14.72]  (iid [+13.87, +14.56])
+  [PASS] S5 boosted on sales units reproduces Chapter 4's batch estimate: 0.2762   (expected 0.2762 +/- 0.0002)
+
+==============================================================================
+2b. EXTENSIVE LADDER: PRE-REGISTERED DECISIONS
+==============================================================================
+  H5b (S0b -> S2 moves the estimate by more than 0.01): NOT SUPPORTED; change +0.0075 log points (upward; predicted downward)
+     contributions: zero-price rows (S0 -> S0b) -0.0343; stock (S0b -> S1) +0.0041; zero-sales rows (S1 -> S2) +0.0034; covariates (S2 -> S3) -0.0380; overlap (S3 -> S4) +0.0261; estimator (S4 -> S5 linear / boosted) +0.0031 / -0.0081
+  H5c (report only): S5 linear +0.1441, boosted +0.1329 vs Chapter 4's CausalStream on the same split +0.1366 (log scale)
+
+==============================================================================
+3. INTENSIVE-MARGIN LADDER (depth among discounted rows; contrast 0.008 -> 0.375)
+==============================================================================
+  I0   reproduce Chapter 5                          n   167,284  depth range [0.0010, 1.0000]  knots [0.001, 0.2008, 0.4006, 0.6004, 0.8002, 1.0]
+       spline 0.008 -> 0.375: -26.66%  store-cl. [-27.85, -25.44]   |   linear slope +1.2103 (SE 0.0446) -> +55.92% [+51.00, +61.01]
+  [PASS] I0 discounted rows: 167284   (expected 167284)
+  [PASS] I0 depth range max (Ch 5: 1.0000): 1.0   (expected 1.0)
+  [PASS] I0 linear slope (Ch 5 placebo section: +1.2103): 1.2103   (expected 1.2103 +/- 5e-05)
+  [PASS] I0 gate: spline contrast reproduces Chapter 5 -26.7% within 0.5 pp: -26.66   (expected -26.7 +/- 0.5)
+       curve at Chapter 5's grid (this run vs results file):  0.0030: +43.6/+43.6  0.0543: -6.3/-6.3  0.1055: -15.8/-15.8  0.1568: -9.9/-10.0  0.2080: -0.8/-0.8  0.2593: +2.1/+2.1  0.3105: +0.5/+0.5  0.3618: -1.0/-1.0  0.4130: +2.1/+2.1  0.4643: +11.1/+11.1  0.5155: +19.2/+19.2
+  [PASS] I0 curve: largest difference from the Chapter 5 results file (pp): 0.05   (expected 0.0 +/- 0.15)
+  I0b  drop the zero-price rows (depth 1.0)         n   165,984  depth range [0.0010, 0.7410]  knots [0.001, 0.149, 0.297, 0.445, 0.593, 0.741]
+       spline 0.008 -> 0.375: -25.32%  store-cl. [-26.58, -24.04]   |   linear slope +0.1227 (SE 0.0188) -> +4.61% [+3.20, +6.03]
+  I1   + product fixed effects                      n   165,984  depth range [0.0010, 0.7410]  knots [0.001, 0.149, 0.297, 0.445, 0.593, 0.741]
+       spline 0.008 -> 0.375: -4.14%  store-cl. [-6.16, -2.08]   |   linear slope +0.1823 (SE 0.0223) -> +6.92% [+5.22, +8.64]
+  I2   + store and date fixed effects               n   165,984  depth range [0.0010, 0.7410]  knots [0.001, 0.149, 0.297, 0.445, 0.593, 0.741]
+       spline 0.008 -> 0.375: +0.08%  store-cl. [-1.72, +1.91]   |   linear slope +0.2552 (SE 0.0189) -> +9.82% [+8.34, +11.32]
+  I3   as I2 on the 90-day sample S6                n 2,184,565  depth range [0.0010, 0.9900]  knots [0.001, 0.1988, 0.3966, 0.5944, 0.7922, 0.99]
+       spline 0.008 -> 0.375: +15.93%  store-cl. [+15.01, +16.85]   |   linear slope +0.7265 (SE 0.0096) -> +30.55% [+29.65, +31.46]
+
+==============================================================================
+3b. INTENSIVE LADDER: PRE-REGISTERED DECISION
+==============================================================================
+  H5d (with product FE, the 0.008 -> 0.375 contrast is positive, CI excluding 0): NOT SUPPORTED  (-4.14% [-6.16, -2.08])
+
+==============================================================================
+SAVE
+==============================================================================
+Checks: 16 PASS, 0 FAIL. Run time 11.9 min.
+Saved ch6_06_ladder_ext.csv / _int.csv, ch6_06_spline_curves.csv, ch6_06_results.json, ch6_06_log.txt. Send the log back.

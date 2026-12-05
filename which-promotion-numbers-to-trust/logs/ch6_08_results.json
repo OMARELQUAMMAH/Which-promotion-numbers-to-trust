@@ -1,0 +1,125 @@
+{
+  "script": "ch6_08_ablationA_semisynth_v1.py",
+  "started": "2026-10-24 17:42:03",
+  "replications": 100,
+  "truth": {
+    "rest": 0.1,
+    "high_1_12": 0.3,
+    "high_13_25": 0.15,
+    "change_day": 13
+  },
+  "machine": {
+    "platform": "Windows-11-10.0.22631-SP0",
+    "python": "3.12.7",
+    "numpy": "1.26.4"
+  },
+  "score_start_day": 4,
+  "k_high": 51,
+  "speed": {
+    "A1 pooled": 4762.234967917724,
+    "A2 high tier": 4761.116512881422,
+    "A2 rest": 4763.6219088934795
+  },
+  "truth_common": {
+    "high": 0.21175394165881675,
+    "rest": 0.1,
+    "delta": 0.11175394165881675
+  },
+  "n_common": 456087,
+  "summary": {
+    "A1": {
+      "bias_high": -0.019838425851895963,
+      "rmse_high": 0.019930827484796933,
+      "coverage_high": 0.0,
+      "bias_rest": 0.012607272123021124,
+      "rmse_rest": 0.012637973301473489,
+      "coverage_rest": 0.0,
+      "bias_delta": -0.03244569797491707,
+      "rmse_delta": 0.0325120292264021,
+      "median_delay": 2449.0,
+      "share_detected": 1.0,
+      "share_above_mid_at_change": 1.0,
+      "coverage2_high": 1.0,
+      "coverage2_rest": 1.0,
+      "mean_se_high": 0.005176619591173433,
+      "sd_tau_high": 0.0019266194676935712,
+      "own_rmse_high": 0.045027665379521055,
+      "own_coverage_high": 0.0
+    },
+    "A2": {
+      "bias_high": 0.026496719136612,
+      "rmse_high": 0.0265739274807094,
+      "coverage_high": 0.0,
+      "bias_rest": 0.011578650329372053,
+      "rmse_rest": 0.011613728334468389,
+      "coverage_rest": 0.0,
+      "bias_delta": 0.01491806880723992,
+      "rmse_delta": 0.015085890226880167,
+      "median_delay": 8007.0,
+      "share_detected": 1.0,
+      "share_above_mid_at_change": 1.0,
+      "coverage2_high": 0.3,
+      "coverage2_rest": 1.0,
+      "mean_se_high": 0.003898833854831595,
+      "sd_tau_high": 0.0020344251280200853,
+      "own_rmse_high": 0.031154548478829945,
+      "own_coverage_high": 0.0
+    }
+  },
+  "paired": {
+    "median_delay_A2_minus_A1": 5497.0,
+    "share_A2_earlier": 0.0,
+    "share_A2_smaller_error_high": 0.05
+  },
+  "decisions": {
+    "HA3_rmse_A2_lt_A1": false,
+    "HA3_coverage_A2_ge_90": false,
+    "HA4_median_delay_A2_lt_A1": false
+  },
+  "checks": [
+    {
+      "check": "S6 rows",
+      "value": 4394583,
+      "expected": 4394583,
+      "pass": true
+    },
+    {
+      "check": "covariates (Chapter 4)",
+      "value": 45,
+      "expected": 45,
+      "pass": true
+    },
+    {
+      "check": "June rows",
+      "value": 1220734,
+      "expected": 1220734,
+      "pass": true
+    },
+    {
+      "check": "Chapter 3 early part: ranked products",
+      "value": 508,
+      "expected": 508,
+      "pass": true
+    },
+    {
+      "check": "vectorised = single-outcome (largest |difference| of the means, float32 storage)",
+      "value": 0.0,
+      "expected": 0.0,
+      "pass": true
+    },
+    {
+      "check": "scored events = script 07's (pooled stream)",
+      "value": 0,
+      "expected": 0,
+      "pass": true
+    },
+    {
+      "check": "scored events = script 07's (stratified streams)",
+      "value": 0,
+      "expected": 0,
+      "pass": true
+    }
+  ],
+  "minutes": 10.6,
+  "finished": "2026-10-24 17:52:39"
+}

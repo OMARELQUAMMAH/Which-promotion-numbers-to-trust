@@ -1,0 +1,454 @@
+{
+  "script": "ch6_06_ch5_ladders_v1.py",
+  "part": "all",
+  "started": "2026-10-24 15:46:37",
+  "machine": {
+    "platform": "Windows-11-10.0.22631-SP0",
+    "python": "3.12.7",
+    "pandas": "2.2.2",
+    "numpy": "1.26.4",
+    "sklearn": "1.5.1",
+    "cpus": 8
+  },
+  "settings": {
+    "delta": 0.01,
+    "contrast_points": [
+      0.008,
+      0.375
+    ]
+  },
+  "samples": {
+    "eval_rows": 350000,
+    "ch5_rows": 335437,
+    "ch5_discounted": 167284,
+    "zero_price_with_sales": 1300
+  },
+  "H5": {
+    "H5a_gate": true,
+    "H5b": false,
+    "H5b_change": 0.0074544941761528205,
+    "H5b_direction": "up",
+    "I0_gate": true,
+    "H5d": false
+  },
+  "ext": [
+    {
+      "step": "S0",
+      "change": "reproduce Chapter 5 (sales > 0, 7 confounders incl. stock, Ch 5 AIPW)",
+      "rows": 335437,
+      "tau": 0.17964547579453238,
+      "se_iid": 0.0021235284017561548,
+      "se_store": 0.0036500106073214943,
+      "pct": 19.6792995816063,
+      "pct_ci_store": [
+        18.826166688063275,
+        20.53855768943784
+      ],
+      "pct_ci_iid": [
+        19.18221567170435,
+        20.178456723761016
+      ]
+    },
+    {
+      "step": "S0b",
+      "change": "drop the 1,300 zero-price rows",
+      "rows": 334137,
+      "tau": 0.14537000575169917,
+      "se_iid": 0.0019563676623031412,
+      "se_store": 0.0030943455306983478,
+      "pct": 15.646739070134231,
+      "pct_ci_store": [
+        14.947473804993905,
+        16.35025820788998
+      ],
+      "pct_ci_iid": [
+        15.204142995955362,
+        16.091035528342566
+      ]
+    },
+    {
+      "step": "S1",
+      "change": "drop same-day stock",
+      "rows": 334137,
+      "tau": 0.14943311839093584,
+      "se_iid": 0.0019589291782407354,
+      "se_store": 0.003070128588065788,
+      "pct": 16.117580690851053,
+      "pct_ci_store": [
+        15.420946801483804,
+        16.818419179030442
+      ],
+      "pct_ci_iid": [
+        15.672601896636461,
+        16.564271265764408
+      ]
+    },
+    {
+      "step": "S2",
+      "change": "include rows with zero sales (Ch 4 sample)",
+      "rows": 348700,
+      "tau": 0.152824499927852,
+      "se_iid": 0.0019265534358133397,
+      "se_store": 0.0030189038574024306,
+      "pct": 16.51204822699728,
+      "pct_ci_store": [
+        15.824676044034636,
+        17.203499683341473
+      ],
+      "pct_ci_iid": [
+        16.072923120614856,
+        16.95283462400523
+      ]
+    },
+    {
+      "step": "S3",
+      "change": "add Chapter 4's covariates (48)",
+      "rows": 348700,
+      "tau": 0.11485180099795425,
+      "se_iid": 0.0013431027814913457,
+      "se_store": 0.0019513389831718369,
+      "pct": 12.170718936728186,
+      "pct_ci_store": [
+        11.74252742513968,
+        12.600551255758784
+      ],
+      "pct_ci_iid": [
+        11.875819928089125,
+        12.466395284253796
+      ]
+    },
+    {
+      "step": "S4",
+      "change": "Chapter 4's overlap rule (0.1-0.9)",
+      "rows": 161887,
+      "tau": 0.1409785835015072,
+      "se_iid": 0.001718292527248972,
+      "se_store": 0.002321377967218737,
+      "pct": 15.139998876456406,
+      "pct_ci_store": [
+        14.617313287139622,
+        15.665068051790376
+      ],
+      "pct_ci_iid": [
+        14.752876496740463,
+        15.52842722549923
+      ]
+    },
+    {
+      "step": "S5l",
+      "change": "Chapter 4's batch AIPW, linear (cross-fitted, per-arm, overlap)",
+      "rows": 161805,
+      "tau": 0.14409254468430852,
+      "se_iid": 0.001711053177302703,
+      "se_store": 0.002300482690557735,
+      "pct": 15.499099185581567,
+      "pct_ci_store": [
+        14.979492295865438,
+        16.021054244649036
+      ],
+      "pct_ci_iid": [
+        15.112402775724409,
+        15.887094622387977
+      ],
+      "minutes": 0.2,
+      "units_check": 0.2625702236388616
+    },
+    {
+      "step": "S5b",
+      "change": "Chapter 4's batch AIPW, boosted (cross-fitted, per-arm, overlap)",
+      "rows": 150769,
+      "tau": 0.13291942426568318,
+      "se_iid": 0.001532914246279793,
+      "se_store": 0.002233108261020874,
+      "pct": 14.21579644064057,
+      "pct_ci_store": [
+        13.716978645227428,
+        14.716802292718455
+      ],
+      "pct_ci_iid": [
+        13.873148720812111,
+        14.559475197734795
+      ],
+      "minutes": 2.5,
+      "units_check": 0.27623197448166104
+    }
+  ],
+  "int": [
+    {
+      "step": "I0",
+      "change": "reproduce Chapter 5",
+      "rows": 167284,
+      "w_min": 0.0010000000000000009,
+      "w_max": 1.0,
+      "w_p5": 0.008000000000000007,
+      "w_p95": 0.375,
+      "knots": [
+        0.001,
+        0.2008,
+        0.4006,
+        0.6004,
+        0.8002,
+        1.0
+      ],
+      "spline_contrast_log": -0.31002517802843954,
+      "spline_se_store": 0.00838317711619941,
+      "spline_se_iid": 0.0053962293813414955,
+      "spline_pct": -26.657151029155724,
+      "spline_pct_ci_store": [
+        -27.85240287302232,
+        -25.442097736215885
+      ],
+      "linear_slope": 1.2103283258413036,
+      "linear_slope_se_store": 0.04464390790750168,
+      "linear_pct": 55.922748328228586,
+      "linear_pct_ci_store": [
+        50.99510600636634,
+        61.011201549824115
+      ]
+    },
+    {
+      "step": "I0b",
+      "change": "drop the zero-price rows (depth 1.0)",
+      "rows": 165984,
+      "w_min": 0.0010000000000000009,
+      "w_max": 0.741,
+      "w_p5": 0.008000000000000007,
+      "w_p95": 0.37,
+      "knots": [
+        0.001,
+        0.149,
+        0.297,
+        0.445,
+        0.593,
+        0.741
+      ],
+      "spline_contrast_log": -0.2919663831572126,
+      "spline_se_store": 0.008690927772488895,
+      "spline_se_iid": 0.005595110792606598,
+      "spline_pct": -25.320635960420713,
+      "spline_pct_ci_store": [
+        -26.58196716503609,
+        -24.037634924208064
+      ],
+      "linear_slope": 0.12267644798061297,
+      "linear_slope_se_store": 0.018782973427814407,
+      "linear_pct": 4.605114099154783,
+      "linear_pct_ci_store": [
+        3.201302485452051,
+        6.028021276569473
+      ]
+    },
+    {
+      "step": "I1",
+      "change": "+ product fixed effects",
+      "rows": 165984,
+      "w_min": 0.0010000000000000009,
+      "w_max": 0.741,
+      "w_p5": 0.008000000000000007,
+      "w_p95": 0.37,
+      "knots": [
+        0.001,
+        0.149,
+        0.297,
+        0.445,
+        0.593,
+        0.741
+      ],
+      "spline_contrast_log": -0.042275579946575936,
+      "spline_se_store": 0.010863742792828184,
+      "spline_se_iid": 0.006165929904415565,
+      "spline_pct": -4.139442830341289,
+      "spline_pct_ci_store": [
+        -6.1590178820911445,
+        -2.0764040029829567
+      ],
+      "linear_slope": 0.18227318374327317,
+      "linear_slope_se_store": 0.022272219785432378,
+      "linear_pct": 6.9182415173822065,
+      "linear_pct_ci_store": [
+        5.218968321185313,
+        8.644957763452975
+      ]
+    },
+    {
+      "step": "I2",
+      "change": "+ store and date fixed effects",
+      "rows": 165984,
+      "w_min": 0.0010000000000000009,
+      "w_max": 0.741,
+      "w_p5": 0.008000000000000007,
+      "w_p95": 0.37,
+      "knots": [
+        0.001,
+        0.149,
+        0.297,
+        0.445,
+        0.593,
+        0.741
+      ],
+      "spline_contrast_log": 0.000768317147567199,
+      "spline_se_store": 0.009254026192494788,
+      "spline_se_iid": 0.005572853777827471,
+      "spline_pct": 0.07686123787924437,
+      "spline_pct_ci_store": [
+        -1.7219592762610425,
+        1.908606250903122
+      ],
+      "linear_slope": 0.2551616287458448,
+      "linear_slope_se_store": 0.018862488366307904,
+      "linear_pct": 9.816907719576795,
+      "linear_pct_ci_store": [
+        8.336956596247646,
+        11.317075908220108
+      ]
+    },
+    {
+      "step": "I3",
+      "change": "as I2 on the 90-day sample S6",
+      "rows": 2184565,
+      "w_min": 0.0009999871253968395,
+      "w_max": 0.99,
+      "w_p5": 0.016000000000000014,
+      "w_p95": 0.383,
+      "knots": [
+        0.001,
+        0.1988,
+        0.3966,
+        0.5944,
+        0.7922,
+        0.99
+      ],
+      "spline_contrast_log": 0.14777731408033734,
+      "spline_se_store": 0.004049913349811337,
+      "spline_se_iid": 0.0013172532524489508,
+      "spline_pct": 15.925471791470613,
+      "spline_pct_ci_store": [
+        15.008917622786711,
+        16.849330363686832
+      ],
+      "linear_slope": 0.7264761757517653,
+      "linear_slope_se_store": 0.009622761108549658,
+      "linear_pct": 30.554001072050596,
+      "linear_pct_ci_store": [
+        29.65344691860816,
+        31.460810344832744
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "check": "eval rows",
+      "value": 350000,
+      "expected": 350000,
+      "tol": null,
+      "pass": true
+    },
+    {
+      "check": "Ch 5 sample: rows with sales > 0",
+      "value": 335437,
+      "expected": 335437,
+      "tol": null,
+      "pass": true
+    },
+    {
+      "check": "Ch 5 sample: discounted (incl. zero-price rows)",
+      "value": 167284,
+      "expected": 167284,
+      "tol": null,
+      "pass": true
+    },
+    {
+      "check": "Ch 5 sample: zero-price rows among them",
+      "value": 1300,
+      "expected": 1300,
+      "tol": null,
+      "pass": true
+    },
+    {
+      "check": "H5a gate: S0 reproduces Chapter 5 within 0.5 pp",
+      "value": 19.68,
+      "expected": 19.7,
+      "tol": 0.5,
+      "pass": true
+    },
+    {
+      "check": "S0 iid CI lower bound (Ch 5: 19.2)",
+      "value": 19.2,
+      "expected": 19.2,
+      "tol": 0.05,
+      "pass": true
+    },
+    {
+      "check": "S0 iid CI upper bound (Ch 5: 20.2)",
+      "value": 20.2,
+      "expected": 20.2,
+      "tol": 0.05,
+      "pass": true
+    },
+    {
+      "check": "S2 rows = Chapter 4 evaluation events",
+      "value": 348700,
+      "expected": 348700,
+      "tol": null,
+      "pass": true
+    },
+    {
+      "check": "S3 covariates (Chapter 4: 48)",
+      "value": 48,
+      "expected": 48,
+      "tol": null,
+      "pass": true
+    },
+    {
+      "check": "S5 linear on sales units reproduces Chapter 4's batch estimate",
+      "value": 0.2626,
+      "expected": 0.2626,
+      "tol": 0.0002,
+      "pass": true
+    },
+    {
+      "check": "S5 boosted on sales units reproduces Chapter 4's batch estimate",
+      "value": 0.2762,
+      "expected": 0.2762,
+      "tol": 0.0002,
+      "pass": true
+    },
+    {
+      "check": "I0 discounted rows",
+      "value": 167284,
+      "expected": 167284,
+      "tol": null,
+      "pass": true
+    },
+    {
+      "check": "I0 depth range max (Ch 5: 1.0000)",
+      "value": 1.0,
+      "expected": 1.0,
+      "tol": null,
+      "pass": true
+    },
+    {
+      "check": "I0 linear slope (Ch 5 placebo section: +1.2103)",
+      "value": 1.2103,
+      "expected": 1.2103,
+      "tol": 5e-05,
+      "pass": true
+    },
+    {
+      "check": "I0 gate: spline contrast reproduces Chapter 5 -26.7% within 0.5 pp",
+      "value": -26.66,
+      "expected": -26.7,
+      "tol": 0.5,
+      "pass": true
+    },
+    {
+      "check": "I0 curve: largest difference from the Chapter 5 results file (pp)",
+      "value": 0.05,
+      "expected": 0.0,
+      "tol": 0.15,
+      "pass": true
+    }
+  ],
+  "minutes": 11.9,
+  "finished": "2026-10-24 15:58:29"
+}

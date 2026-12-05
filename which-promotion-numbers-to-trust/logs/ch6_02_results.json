@@ -1,0 +1,264 @@
+{
+  "script": "ch6_02_fe_resid_v1.py",
+  "started": "2026-10-23 22:20:58",
+  "machine": {
+    "platform": "Windows-11-10.0.22631-SP0",
+    "python": "3.12.7",
+    "pandas": "2.2.2",
+    "numpy": "1.26.4"
+  },
+  "tol": 1e-09,
+  "convergence": {
+    "Y": {
+      "iterations": 106,
+      "largest_remaining_group_mean": 1.1902085985772059e-09,
+      "sd_before": 0.3839134337138865,
+      "sd_after": 0.26827777578407996,
+      "share_of_variance_kept": 0.48831804825901465,
+      "seconds": 43.3
+    },
+    "D": {
+      "iterations": 78,
+      "largest_remaining_group_mean": 1.025076106837059e-09,
+      "sd_before": 0.11501087493879558,
+      "sd_after": 0.08735574064128661,
+      "share_of_variance_kept": 0.5769060398222576,
+      "seconds": 31.1
+    },
+    "T": {
+      "iterations": 95,
+      "largest_remaining_group_mean": 1.32013183791931e-09,
+      "sd_before": 0.49985114701358535,
+      "sd_after": 0.40963994962759076,
+      "share_of_variance_kept": 0.6716193840029006,
+      "seconds": 37.1
+    },
+    "T10": {
+      "iterations": 87,
+      "largest_remaining_group_mean": 1.2843745257463801e-09,
+      "sd_before": 0.47779379430080465,
+      "sd_after": 0.3789907646757219,
+      "share_of_variance_kept": 0.6291819350912298,
+      "seconds": 33.6
+    },
+    "sale_amount": {
+      "iterations": 109,
+      "largest_remaining_group_mean": 1.956689459055151e-09,
+      "sd_before": 1.0432407942052577,
+      "sd_after": 0.7186681143114722,
+      "share_of_variance_kept": 0.47455617737822675,
+      "seconds": 41.7
+    },
+    "precpt": {
+      "iterations": 117,
+      "largest_remaining_group_mean": 4.058270140679573e-09,
+      "sd_before": 3.6645135095070027,
+      "sd_after": 2.1112200845233784,
+      "share_of_variance_kept": 0.33192071960009745,
+      "seconds": 46.1
+    },
+    "avg_temperature": {
+      "iterations": 116,
+      "largest_remaining_group_mean": 4.147093800218234e-09,
+      "sd_before": 3.587878233059873,
+      "sd_after": 0.7924056375245612,
+      "share_of_variance_kept": 0.048777520776689356,
+      "seconds": 47.0
+    },
+    "avg_humidity": {
+      "iterations": 103,
+      "largest_remaining_group_mean": 1.0368998898021193e-08,
+      "sd_before": 9.947012554751838,
+      "sd_after": 2.466921519463442,
+      "share_of_variance_kept": 0.06150711185999885,
+      "seconds": 40.3
+    },
+    "avg_wind_level": {
+      "iterations": 104,
+      "largest_remaining_group_mean": 1.2211364943300513e-09,
+      "sd_before": 0.3848627668551498,
+      "sd_after": 0.2161295591471943,
+      "share_of_variance_kept": 0.3153672126857293,
+      "seconds": 40.5
+    },
+    "activity_flag": {
+      "iterations": 81,
+      "largest_remaining_group_mean": 1.4411823722070159e-09,
+      "sd_before": 0.4847064497158526,
+      "sd_after": 0.3917902489172425,
+      "share_of_variance_kept": 0.653355645867794,
+      "seconds": 32.4
+    },
+    "holiday_flag": {
+      "iterations": 27,
+      "largest_remaining_group_mean": 1.3788003482235893e-09,
+      "sd_before": 0.4751852104793811,
+      "sd_after": 9.248917292075456e-10,
+      "share_of_variance_kept": 3.788401160279497e-18,
+      "seconds": 10.3
+    }
+  },
+  "A12_check": {
+    "depth": {
+      "coef": {
+        "avg_temperature": 0.0013394760709353804,
+        "avg_humidity": -0.0004925629677671748,
+        "precpt": 0.0011717409486850716,
+        "avg_wind_level": -0.0009337219089184657
+      },
+      "t": {
+        "avg_temperature": 4.644450742132422,
+        "avg_humidity": -4.541964084327765,
+        "precpt": 13.491363544980254,
+        "avg_wind_level": -2.82773775542454
+      },
+      "within_r2": 0.0008683268141261857,
+      "F": 80.56694472653777
+    },
+    "log sales": {
+      "coef": {
+        "avg_temperature": 0.000363666656558344,
+        "avg_humidity": 0.0005404115365279319,
+        "precpt": 0.0019272437006191971,
+        "avg_wind_level": -0.003579701867467787
+      },
+      "t": {
+        "avg_temperature": 0.5098736268141362,
+        "avg_humidity": 3.062149011491302,
+        "precpt": 11.458457827837545,
+        "avg_wind_level": -2.8608248634882454
+      },
+      "within_r2": 0.0003317387493972923,
+      "F": 87.49595334259473
+    }
+  },
+  "checks": [
+    {
+      "check": "rows",
+      "value": 4394583.0,
+      "expected": 4394583,
+      "status": "PASS"
+    },
+    {
+      "check": "products",
+      "value": 522.0,
+      "expected": 522,
+      "status": "PASS"
+    },
+    {
+      "check": "stores",
+      "value": 898.0,
+      "expected": 898,
+      "status": "PASS"
+    },
+    {
+      "check": "dates",
+      "value": 90.0,
+      "expected": 90,
+      "status": "PASS"
+    },
+    {
+      "check": "all variables converged (largest scaled group mean < 1e-9)",
+      "value": 1.0,
+      "expected": 1.0,
+      "status": "PASS"
+    },
+    {
+      "check": "SD of D before fixed effects",
+      "value": 0.11501087493879558,
+      "expected": 0.115,
+      "status": "PASS"
+    },
+    {
+      "check": "SD of D after fixed effects",
+      "value": 0.08735574064128661,
+      "expected": 0.0874,
+      "status": "PASS"
+    },
+    {
+      "check": "holiday_flag removed by the date fixed effect (SD after)",
+      "value": 9.248917292075456e-10,
+      "expected": 0.0,
+      "status": "APPROX-OK"
+    },
+    {
+      "check": "A12 depth: coefficient avg_temperature",
+      "value": 0.0013394760709353804,
+      "expected": 0.001339,
+      "status": "PASS"
+    },
+    {
+      "check": "A12 depth: coefficient avg_humidity",
+      "value": -0.0004925629677671748,
+      "expected": -0.000493,
+      "status": "PASS"
+    },
+    {
+      "check": "A12 depth: coefficient precpt",
+      "value": 0.0011717409486850716,
+      "expected": 0.001172,
+      "status": "PASS"
+    },
+    {
+      "check": "A12 depth: coefficient avg_wind_level",
+      "value": -0.0009337219089184657,
+      "expected": -0.000934,
+      "status": "PASS"
+    },
+    {
+      "check": "A12 depth: clustered t avg_temperature",
+      "value": 4.644450742132422,
+      "expected": 4.64,
+      "status": "APPROX-OK"
+    },
+    {
+      "check": "A12 depth: clustered t avg_humidity",
+      "value": -4.541964084327765,
+      "expected": -4.54,
+      "status": "APPROX-OK"
+    },
+    {
+      "check": "A12 depth: clustered t precpt",
+      "value": 13.491363544980254,
+      "expected": 13.49,
+      "status": "APPROX-OK"
+    },
+    {
+      "check": "A12 depth: clustered t avg_wind_level",
+      "value": -2.82773775542454,
+      "expected": -2.83,
+      "status": "APPROX-OK"
+    },
+    {
+      "check": "A12 depth: within R2",
+      "value": 0.0008683268141261857,
+      "expected": 0.00087,
+      "status": "PASS"
+    },
+    {
+      "check": "A12 depth: joint F (clustered)",
+      "value": 80.56694472653777,
+      "expected": 80.57,
+      "status": "APPROX-OK"
+    },
+    {
+      "check": "A12 log sales: within R2",
+      "value": 0.0003317387493972923,
+      "expected": 0.00033,
+      "status": "PASS"
+    },
+    {
+      "check": "A12 log sales: joint F (clustered)",
+      "value": 87.49595334259473,
+      "expected": 87.5,
+      "status": "APPROX-OK"
+    }
+  ],
+  "checks_summary": {
+    "pass": 13,
+    "fail": 0,
+    "approx_ok": 7,
+    "approx_diff": 0
+  },
+  "finished": "2026-10-23 22:27:56"
+}

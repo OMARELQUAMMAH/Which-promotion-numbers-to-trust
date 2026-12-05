@@ -1,0 +1,64 @@
+ch6_13_productaware_semisynth_v1.py   CONFIRMATORY (HP1-HP3)   started 2026-10-26 15:20:26   replications 100
+
+==============================================================================
+1. DATA, COVARIATES AND TIERS (as script 08)
+==============================================================================
+  [PASS] S6 rows: 4394583   (expected 4394583)
+  [PASS] covariates (Chapter 4): 45   (expected 45)
+  [PASS] June rows: 1220734   (expected 1220734)
+  [PASS] rows are in day order: 0   (expected 0)
+  [PASS] Chapter 3 early part: ranked products: 508   (expected 508)
+  persistence high tier: top 51 of 508; 13.33% of June events; scoring starts on 4 June
+
+==============================================================================
+2. SYNTHETIC OUTCOME (as script 08) AND ITS SYNTHETIC PAST FROM 28 MARCH
+==============================================================================
+  covariates in f: 15 of 45
+  control rows 534,743; R2 of f on control rows 0.561; residual SD 0.235
+  June synthetic outcomes: 1,220,734 x 100 (0.98 GB), exactly as script 08
+  [PASS] synthetic past ends where June begins: 3173849   (expected 3173849)
+  [PASS] encodings of replication 0 = single-outcome encodings (largest |difference|): 0.0   (expected 0.0 +/- 1e-09)
+  June encodings, replication 0: e0 mean 0.405, e1 mean 0.555, e_s mean 0.488
+
+==============================================================================
+3a. CHECKS: vectorised = single-outcome estimators (first 50,000 events, 3 replications)
+==============================================================================
+  [PASS] vectorised base = single-outcome base (largest |difference| of the means, float32 storage): 0.0   (expected 0.0 +/- 1e-05)
+  [PASS] vectorised PA = single-outcome PA (largest |difference| of the means, float32 storage): 0.0   (expected 0.0 +/- 1e-05)
+
+==============================================================================
+4a. BASE STREAMS A1 AND A2 (100 replications in one pass per stream; as script 08)
+==============================================================================
+  A1 pooled         : 1,220,734 events, scored  491,128, 2.7 min (7,610 events/s)
+  A2 high tier      :   162,692 events, scored   71,284, 0.4 min (7,693 events/s)
+  A2 rest           : 1,058,042 events, scored  408,816, 2.4 min (7,423 events/s)
+  [PASS] scored events = script 07's (pooled stream): 0   (expected 0)
+  [PASS] scored events = script 07's (stratified streams): 0   (expected 0)
+  common scored events 456,087 (high 64,757, rest 391,330); truth: high 0.2118, rest 0.1000, Delta 0.1118
+  A1    : high bias -0.0198, RMSE 0.0199, coverage 0% | rest bias +0.0126, RMSE 0.0126, coverage 0% | Delta bias -0.0324, RMSE 0.0325
+          two-way CI coverage: high 100%, rest 100% | mean store SE (high) 0.0052 vs SD over replications 0.0019 | own scored set: high RMSE 0.0450, coverage 0% | detection: median delay 2,449 events, detected in 100%, above the midpoint at the change in 100%
+  A2    : high bias +0.0265, RMSE 0.0266, coverage 0% | rest bias +0.0116, RMSE 0.0116, coverage 0% | Delta bias +0.0149, RMSE 0.0151
+          two-way CI coverage: high 30%, rest 100% | mean store SE (high) 0.0039 vs SD over replications 0.0020 | own scored set: high RMSE 0.0312, coverage 0% | detection: median delay 8,007 events, detected in 100%, above the midpoint at the change in 100%
+  [PASS] A1 and A2 reproduce script 08's results (largest |difference| over the summary): 0.0   (expected 0.0 +/- 1e-06)
+
+==============================================================================
+4b. PRODUCT-AWARE STREAMS A1-PA AND A2-PA (100 replications in one pass per stream)
+==============================================================================
+  A1-PA pooled      : 1,220,734 events, scored  491,128, 6.1 min (3,356 events/s)
+  [PASS] A1-PA scores exactly the events A1 scores: 0   (expected 0)
+  A1-PA : high bias +0.0266, RMSE 0.0266, coverage 0% | rest bias +0.0038, RMSE 0.0039, coverage 5% | Delta bias +0.0228, RMSE 0.0229
+          two-way CI coverage: high 65%, rest 100% | mean store SE (high) 0.0028 vs SD over replications 0.0019 | own scored set: high RMSE 0.0328, coverage 0% | detection: median delay 6,400 events, detected in 100%, above the midpoint at the change in 100%
+  A2-PA high tier   :   162,692 events, scored   71,284, 0.8 min (3,345 events/s)
+  A2-PA rest        : 1,058,042 events, scored  408,816, 5.2 min (3,386 events/s)
+  [PASS] A2-PA scores exactly the events A2 scores: 0   (expected 0)
+  A2-PA : high bias +0.0163, RMSE 0.0164, coverage 0% | rest bias +0.0051, RMSE 0.0052, coverage 0% | Delta bias +0.0112, RMSE 0.0114
+          two-way CI coverage: high 30%, rest 100% | mean store SE (high) 0.0026 vs SD over replications 0.0021 | own scored set: high RMSE 0.0156, coverage 0% | detection: median delay 5,352 events, detected in 100%, above the midpoint at the change in 100%
+  paired over replications: A1-PA's high-tier error smaller than A1's in 5% of reps; A2-PA's smaller than A2's in 100%
+
+==============================================================================
+5. PRE-REGISTERED DECISIONS (A1-PA against A1)
+==============================================================================
+  HP1: RMSE high A1-PA 0.0266 vs 0.5 x A1 0.0100 -> NOT SUPPORTED
+  HP2: coverage A1-PA high 0%, rest 5% (each >= 80%) -> NOT SUPPORTED
+  HP3: |bias Delta| A1-PA 0.0228 vs 0.5 x A1 0.0162 -> NOT SUPPORTED
+Checks: 14 PASS, 0 FAIL. Run time 19.5 min. Send ch6_13_log.txt back.

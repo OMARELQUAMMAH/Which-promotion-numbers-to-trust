@@ -1,0 +1,460 @@
+{
+  "script": "ch6_01_harmonise_v1.py",
+  "started": "2026-10-23 21:42:08",
+  "machine": {
+    "platform": "Windows-11-10.0.22631-SP0",
+    "python": "3.12.7",
+    "pandas": "2.2.2",
+    "numpy": "1.26.4"
+  },
+  "inputs": {
+    "train": "C:\\Users\\info\\Desktop\\CPS code\\freshretail_train_523.csv",
+    "eval_cache": "C:\\Users\\info\\Desktop\\CCPE correction\\eval_cache.pkl",
+    "eval_xlsx": "C:\\Users\\info\\Desktop\\eval_split FreshRetailNet-50K.xlsx"
+  },
+  "columns_in_file": [
+    "city_id",
+    "store_id",
+    "management_group_id",
+    "first_category_id",
+    "second_category_id",
+    "third_category_id",
+    "product_id",
+    "dt",
+    "sale_amount",
+    "stock_hour6_22_cnt",
+    "discount",
+    "holiday_flag",
+    "activity_flag",
+    "precpt",
+    "avg_temperature",
+    "avg_humidity",
+    "avg_wind_level"
+  ],
+  "columns_not_used": [],
+  "file": {
+    "rows": 4406490,
+    "products": 523,
+    "stores": 898,
+    "first_date": "2024-03-28",
+    "last_date": "2024-06-25",
+    "days": 90
+  },
+  "S6": {
+    "rows": 4394583,
+    "products": 522,
+    "stores": 898,
+    "cities": 18,
+    "excluded_products": [
+      267
+    ],
+    "excluded_rows": 368,
+    "rows_R_zero_dropped": 11539,
+    "rows_R_above_1_full_price": 34,
+    "share_T": 0.5122019540875664,
+    "share_T10": 0.3526462010161146,
+    "depth_mean_when_T": 0.1650629470041827,
+    "depth_median_when_T": 0.14300000000000002,
+    "depth_sd": 0.11501087493879558,
+    "share_zero_sales": 0.04437508632787229,
+    "mean_sales": 0.9576240116525284,
+    "mean_Y": 0.5841931836186479,
+    "first_date": "2024-03-28",
+    "last_date": "2024-06-25"
+  },
+  "ch4_full_sample_rederived": {
+    "rows": 4394951,
+    "share_any": 0.5121590661647877,
+    "share_md10": 0.3526166730869127
+  },
+  "diagnostics_S6": {
+    "rows_per_product": {
+      "min": 450,
+      "p25": 1350.0,
+      "median": 3510.0,
+      "p75": 10147.5,
+      "max": 70470,
+      "share_rows_largest_10pct_products": 0.4384511567991775,
+      "products_with_at_least_1500_rows": 376
+    },
+    "overlap": {
+      "product_share_T_p05": 0.04994539633091035,
+      "product_share_T_median": 0.42202676451543275,
+      "product_share_T_p95": 0.9245391414141414,
+      "products_share_T_in_0.1_0.9": 425,
+      "product_store_cells": 48830,
+      "cells_with_both_states": 45643,
+      "share_rows_in_cells_with_both_states": 0.9347310086076427
+    },
+    "depth_when_T": {
+      "p05": 0.017000000000000015,
+      "p25": 0.08499999999999996,
+      "p50": 0.14300000000000002,
+      "p75": 0.22699999999999998,
+      "p95": 0.385,
+      "share_ge_0.10": 0.6884905420642459
+    },
+    "positive_sales": {
+      "share_pos_T1": 0.9705235295528839,
+      "share_pos_T0": 0.9399809392214936,
+      "raw_difference_pp": 3.0542590331390285,
+      "within_product_difference_pp": 3.380042614151281,
+      "products_used": 522
+    },
+    "same_day_stock": {
+      "mean_stockout_hours_T1": 3.117622885636679,
+      "mean_stockout_hours_T0": 3.2436197006160934,
+      "within_product_difference_hours": 0.11015466442428494,
+      "products_used": 522
+    },
+    "by_month": {
+      "3": {
+        "rows": 195319.0,
+        "share_T": 0.4202458542179716,
+        "mean_Y": 0.5236264919144843,
+        "mean_depth_when_T": 0.1401780733752851
+      },
+      "4": {
+        "rows": 1464889.0,
+        "share_T": 0.48607846737875704,
+        "mean_Y": 0.5526477109585604,
+        "mean_depth_when_T": 0.16078056530036008
+      },
+      "5": {
+        "rows": 1513641.0,
+        "share_T": 0.5092290708298731,
+        "mean_Y": 0.5936833534755294,
+        "mean_depth_when_T": 0.16286098268695004
+      },
+      "6": {
+        "rows": 1220734.0,
+        "share_T": 0.561949613920805,
+        "mean_Y": 0.6199714378199622,
+        "mean_depth_when_T": 0.17495976262986232
+      }
+    }
+  },
+  "eval_split": {
+    "ch4_eval": {
+      "rows_raw": 350000,
+      "rows_R_zero": 1300,
+      "events": 348700,
+      "products": 863,
+      "rows_R_above_1": 0,
+      "share_any": 0.4929853742472039,
+      "share_md10": 0.3190306854029252
+    },
+    "ch5_candidates": {
+      "all rows, sales > 0": {
+        "rows": 335437,
+        "no_discount_R_eq_1": 168153,
+        "no_discount_R_ge_1": 168153,
+        "discounted_0_lt_R_lt_1": 165984,
+        "R_zero": 1300,
+        "products": 865
+      },
+      "R > 0 rows, sales > 0": {
+        "rows": 334137,
+        "no_discount_R_eq_1": 168153,
+        "no_discount_R_ge_1": 168153,
+        "discounted_0_lt_R_lt_1": 165984,
+        "R_zero": 0,
+        "products": 863
+      }
+    },
+    "ch5_base_matching": "all rows, sales > 0",
+    "ch5_sample": {
+      "rows": 335437,
+      "no_discount": 168153,
+      "discounted": 167284,
+      "depth_p05": 0.008000000000000007,
+      "depth_p95": 0.375,
+      "products": 865
+    },
+    "positive_sales": {
+      "share_pos_T1": 0.9655621742367834,
+      "share_pos_T0": 0.9511131473562751,
+      "within_product_difference_pp": 2.9223295062582744,
+      "products_used": 625
+    },
+    "same_day_stock": {
+      "mean_T1": 2.8710268521965747,
+      "mean_T0": 2.9353152786262133,
+      "within_product_difference_hours": -0.10779572399304242,
+      "products_used": 625
+    }
+  },
+  "sample_file": {
+    "name": "ch6_sample.parquet",
+    "rows": 4394583,
+    "columns": [
+      "order",
+      "dt",
+      "day",
+      "week",
+      "month",
+      "dow",
+      "product_id",
+      "store_id",
+      "city_id",
+      "management_group_id",
+      "first_category_id",
+      "second_category_id",
+      "third_category_id",
+      "sale_amount",
+      "Y",
+      "R",
+      "D",
+      "T",
+      "T10",
+      "holiday_flag",
+      "activity_flag",
+      "precpt",
+      "avg_temperature",
+      "avg_humidity",
+      "avg_wind_level",
+      "stock_hour6_22_cnt"
+    ]
+  },
+  "checks": [
+    {
+      "check": "rows in file",
+      "value": 4406490,
+      "expected": 4406490,
+      "pass": true
+    },
+    {
+      "check": "columns in file",
+      "value": 17,
+      "expected": 17,
+      "pass": true
+    },
+    {
+      "check": "products in file",
+      "value": 523,
+      "expected": 523,
+      "pass": true
+    },
+    {
+      "check": "stores in file",
+      "value": 898,
+      "expected": 898,
+      "pass": true
+    },
+    {
+      "check": "cities in file",
+      "value": 18,
+      "expected": 18,
+      "pass": true
+    },
+    {
+      "check": "first date",
+      "value": "2024-03-28",
+      "expected": "2024-03-28",
+      "pass": true
+    },
+    {
+      "check": "last date",
+      "value": "2024-06-25",
+      "expected": "2024-06-25",
+      "pass": true
+    },
+    {
+      "check": "days",
+      "value": 90,
+      "expected": 90,
+      "pass": true
+    },
+    {
+      "check": "rows with R == 0 (dropped)",
+      "value": 11539,
+      "expected": 11539,
+      "pass": true
+    },
+    {
+      "check": "rows with R > 1 (treated as full price)",
+      "value": 34,
+      "expected": 34,
+      "pass": true
+    },
+    {
+      "check": "rows after dropping R == 0 (= Chapter 4 full-sample events)",
+      "value": 4394951,
+      "expected": 4394951,
+      "pass": true
+    },
+    {
+      "check": "Ch 4 full sample: share treated, any discount (%)",
+      "value": 51.21590661647877,
+      "expected": 51.2,
+      "pass": true
+    },
+    {
+      "check": "Ch 4 full sample: share treated, markdown >= 10% (%)",
+      "value": 35.26166730869127,
+      "expected": 35.3,
+      "pass": true
+    },
+    {
+      "check": "products excluded by the 30/30 re-check",
+      "value": 1,
+      "expected": 1,
+      "pass": true
+    },
+    {
+      "check": "excluded product id",
+      "value": 267,
+      "expected": 267,
+      "pass": true
+    },
+    {
+      "check": "rows of the excluded product",
+      "value": 368,
+      "expected": 368,
+      "pass": true
+    },
+    {
+      "check": "S6 rows",
+      "value": 4394583,
+      "expected": 4394583,
+      "pass": true
+    },
+    {
+      "check": "S6 products",
+      "value": 522,
+      "expected": 522,
+      "pass": true
+    },
+    {
+      "check": "S6 stores",
+      "value": 898,
+      "expected": 898,
+      "pass": true
+    },
+    {
+      "check": "S6 cities",
+      "value": 18,
+      "expected": 18,
+      "pass": true
+    },
+    {
+      "check": "S6 share of rows discounted, T (%)",
+      "value": 51.22019540875664,
+      "expected": 51.22,
+      "pass": true
+    },
+    {
+      "check": "S6 mean depth when discounted (%)",
+      "value": 16.50629470041827,
+      "expected": 16.51,
+      "pass": true
+    },
+    {
+      "check": "S6 median depth when discounted (%)",
+      "value": 14.3,
+      "expected": 14.3,
+      "pass": true
+    },
+    {
+      "check": "S6 SD of depth D (before fixed effects)",
+      "value": 0.11501087493879558,
+      "expected": 0.115,
+      "pass": true
+    },
+    {
+      "check": "S6 share of rows with zero sales (%)",
+      "value": 4.437508632787229,
+      "expected": 4.44,
+      "pass": true
+    },
+    {
+      "check": "S6 mean sales per row",
+      "value": 0.9576240116525284,
+      "expected": 0.9576,
+      "pass": true
+    },
+    {
+      "check": "eval: rows in file",
+      "value": 350000,
+      "expected": 350000,
+      "pass": true
+    },
+    {
+      "check": "eval: rows with R == 0",
+      "value": 1300,
+      "expected": 1300,
+      "pass": true
+    },
+    {
+      "check": "eval: first date",
+      "value": "2024-06-26",
+      "expected": "2024-06-26",
+      "pass": true
+    },
+    {
+      "check": "eval: last date",
+      "value": "2024-07-02",
+      "expected": "2024-07-02",
+      "pass": true
+    },
+    {
+      "check": "Ch 4 eval: events after dropping R == 0",
+      "value": 348700,
+      "expected": 348700,
+      "pass": true
+    },
+    {
+      "check": "Ch 4 eval: products",
+      "value": 863,
+      "expected": 863,
+      "pass": true
+    },
+    {
+      "check": "Ch 4 eval: share any discount (%)",
+      "value": 49.298537424720394,
+      "expected": 49.3,
+      "pass": true
+    },
+    {
+      "check": "Ch 4 eval: share markdown >= 10% (%)",
+      "value": 31.903068540292516,
+      "expected": 31.9,
+      "pass": true
+    },
+    {
+      "check": "Ch 5: transactions with non-zero sales",
+      "value": 335437,
+      "expected": 335437,
+      "pass": true
+    },
+    {
+      "check": "Ch 5: no discount (W = 0, i.e. R >= 1)",
+      "value": 168153,
+      "expected": 168153,
+      "pass": true
+    },
+    {
+      "check": "Ch 5: discounted (W > 0)",
+      "value": 167284,
+      "expected": 167284,
+      "pass": true
+    },
+    {
+      "check": "Ch 5: depth P5 among discounted",
+      "value": 0.008000000000000007,
+      "expected": 0.008,
+      "pass": true
+    },
+    {
+      "check": "Ch 5: depth P95 among discounted",
+      "value": 0.375,
+      "expected": 0.375,
+      "pass": true
+    }
+  ],
+  "checks_summary": {
+    "pass": 39,
+    "fail": 0
+  },
+  "finished": "2026-10-23 21:43:26"
+}

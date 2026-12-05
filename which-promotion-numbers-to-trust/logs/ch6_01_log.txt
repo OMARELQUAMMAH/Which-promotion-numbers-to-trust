@@ -1,0 +1,116 @@
+ch6_01_harmonise_v1.py   started 2026-10-23 21:42:08
+Python 3.12.7, pandas 2.2.2, numpy 1.26.4
+
+==============================================================================
+1. LOAD THE 90-DAY PANEL (Chapter 3 file)
+==============================================================================
+Columns in file (17): ['city_id', 'store_id', 'management_group_id', 'first_category_id', 'second_category_id', 'third_category_id', 'product_id', 'dt', 'sale_amount', 'stock_hour6_22_cnt', 'discount', 'holiday_flag', 'activity_flag', 'precpt', 'avg_temperature', 'avg_humidity', 'avg_wind_level']
+Columns not used: none
+Loaded 4,406,490 rows in 35 s
+  [PASS] rows in file: 4,406,490   (expected 4,406,490)
+  [PASS] columns in file: 17   (expected 17)
+  [PASS] products in file: 523   (expected 523)
+  [PASS] stores in file: 898   (expected 898)
+  [PASS] cities in file: 18   (expected 18)
+  [PASS] first date: 2024-03-28   (expected 2024-03-28)
+  [PASS] last date: 2024-06-25   (expected 2024-06-25)
+  [PASS] days: 90   (expected 90)
+
+==============================================================================
+2. ONE CODING AND THE ANALYSIS SAMPLE S6
+==============================================================================
+Price ratio R in file: min 0.0000, max 1.0880, mean 0.9131, median 0.9900
+  [PASS] rows with R == 0 (dropped): 11,539   (expected 11,539)
+  [PASS] rows with R > 1 (treated as full price): 34   (expected 34)
+  [PASS] rows after dropping R == 0 (= Chapter 4 full-sample events): 4,394,951   (expected 4,394,951)
+  [PASS] Ch 4 full sample: share treated, any discount (%): 51.2   (expected 51.2)
+  [PASS] Ch 4 full sample: share treated, markdown >= 10% (%): 35.3   (expected 35.3)
+Products failing the 30/30 re-check: [267]  (discounted rows [0], full-price rows [368]; 368 rows)
+  [PASS] products excluded by the 30/30 re-check: 1   (expected 1)
+  [PASS] excluded product id: 267   (expected 267)
+  [PASS] rows of the excluded product: 368   (expected 368)
+
+Analysis sample S6 (identical to Chapter 3's analytical sample):
+  [PASS] S6 rows: 4,394,583   (expected 4,394,583)
+  [PASS] S6 products: 522   (expected 522)
+  [PASS] S6 stores: 898   (expected 898)
+  [PASS] S6 cities: 18   (expected 18)
+  [PASS] S6 share of rows discounted, T (%): 51.22   (expected 51.22)
+  [PASS] S6 mean depth when discounted (%): 16.51   (expected 16.51)
+  [PASS] S6 median depth when discounted (%): 14.30   (expected 14.30)
+  [PASS] S6 SD of depth D (before fixed effects): 0.1150   (expected 0.1150)
+  [PASS] S6 share of rows with zero sales (%): 4.44   (expected 4.44)
+  [PASS] S6 mean sales per row: 0.9576   (expected 0.9576)
+  S6 share markdown >= 10%, T10: 35.26%   mean Y = log(1+sales): 0.5842   rows with R > 1 kept as full price: 34
+
+==============================================================================
+3. DESCRIPTIVE DIAGNOSTICS ON S6 (how the three lenses differ; no estimation)
+==============================================================================
+3a. Rows per product (Chapter 3's forests use <= 300 rows per product per forest, i.e. about equal weight
+    per product; streaming and pooled estimators weight every row equally):
+    min 450, P25 1,350, median 3,510, P75 10,148, max 70,470
+    largest 10% of products (53) hold 43.8% of rows; products with >= 1,500 rows: 376 of 522
+3b. Overlap. Share of a product's rows that are discounted, across products:
+    P5 0.050, median 0.422, P95 0.925; products with share in [0.1, 0.9]: 425 of 522
+    product x store cells: 48,830; with both states: 45,643 (93.5% of cells, 93.5% of rows)
+3c. Depth among discounted rows: P5 0.017, P25 0.085, median 0.143, P75 0.227, P95 0.385; share with depth >= 0.10: 68.8%
+3d. Share of rows with positive sales, discounted vs full price (Chapter 5 kept only positive-sales rows):
+    raw: 97.05% vs 94.00% (difference +3.05 pp); within product: +3.38 pp (522 products)
+3e. Same-day stock-out hours (6:00-22:00), discounted vs full price (Chapter 5 adjusted for stock):
+    raw: 3.118 vs 3.244 hours; within product: +0.110 hours (522 products)
+3f. By month: rows, share discounted, mean depth when discounted, mean log(1+sales)
+    month 3: rows 195,319  share T 42.02%  depth 14.02%  mean Y 0.5236
+    month 4: rows 1,464,889  share T 48.61%  depth 16.08%  mean Y 0.5526
+    month 5: rows 1,513,641  share T 50.92%  depth 16.29%  mean Y 0.5937
+    month 6: rows 1,220,734  share T 56.19%  depth 17.50%  mean Y 0.6200
+
+==============================================================================
+4. EVALUATION SPLIT: re-derive the samples of Chapter 4 (main) and Chapter 5 (retail)
+==============================================================================
+Read C:\Users\info\Desktop\CCPE correction\eval_cache.pkl
+  [PASS] eval: rows in file: 350,000   (expected 350,000)
+  [PASS] eval: rows with R == 0: 1,300   (expected 1,300)
+  [PASS] eval: first date: 2024-06-26   (expected 2024-06-26)
+  [PASS] eval: last date: 2024-07-02   (expected 2024-07-02)
+  [PASS] Ch 4 eval: events after dropping R == 0: 348,700   (expected 348,700)
+  [PASS] Ch 4 eval: products: 863   (expected 863)
+  [PASS] Ch 4 eval: share any discount (%): 49.30   (expected 49.30)
+  [PASS] Ch 4 eval: share markdown >= 10% (%): 31.90   (expected 31.90)
+
+Chapter 5 retail sample = transactions with non-zero sales (reported: 335,437; no discount 168,153; discounted 167,284).
+  all rows, sales > 0   : rows 335,437; R == 1: 168,153; R >= 1: 168,153; 0 < R < 1: 165,984; R == 0: 1,300; products 865
+  R > 0 rows, sales > 0 : rows 334,137; R == 1: 168,153; R >= 1: 168,153; 0 < R < 1: 165,984; R == 0: 0; products 863
+  -> base that matches 335,437: all rows, sales > 0
+  [PASS] Ch 5: transactions with non-zero sales: 335,437   (expected 335,437)
+  [PASS] Ch 5: no discount (W = 0, i.e. R >= 1): 168,153   (expected 168,153)
+  [PASS] Ch 5: discounted (W > 0): 167,284   (expected 167,284)
+  [PASS] Ch 5: depth P5 among discounted: 0.008   (expected 0.008)
+  [PASS] Ch 5: depth P95 among discounted: 0.375   (expected 0.375)
+  eval split, share with positive sales, discounted vs full price: 96.56% vs 95.11%; within product +2.92 pp (625 products)
+  eval split, stock-out hours, discounted vs full price: 2.871 vs 2.935; within product -0.108 hours (625 products)
+
+==============================================================================
+5. TABLE 6.1  ONE DATASET, THREE LENSES
+==============================================================================
+Wrote ch6_01_harmonisation.csv and ch6_01_harmonisation.md (8 analyses)
+  Ch3-depth       rows re-derived here: 4394583   reported: 4,394,583 (forest sample 156,600; <= 300 rows per product per forest)
+  Ch3-binary      rows re-derived here: 4394583   reported: 4,394,583 (forest sample 156,600)
+  Ch4-eval        rows re-derived here: 348700   reported: 348,700 events (154,622 scored)
+  Ch4-full        rows re-derived here: 4394951   reported: 4,394,951 events (1,732,728 scored, 39.4%)
+  Ch4-full-md10   rows re-derived here: 4394951   reported: 4,394,951 events (852,252 scored, 19.4%)
+  Ch5-extensive   rows re-derived here: 335437   reported: 335,437
+  Ch5-intensive   rows re-derived here: 167284   reported: 167,284
+  Ch6-reference   rows re-derived here: 4394583   reported: (this script)
+
+==============================================================================
+6. SAVE
+==============================================================================
+Saved ch6_sample.parquet: 4,394,583 rows, 26 columns, stream order (date, then file order)
+  columns: ['order', 'dt', 'day', 'week', 'month', 'dow', 'product_id', 'store_id', 'city_id', 'management_group_id', 'first_category_id', 'second_category_id', 'third_category_id', 'sale_amount', 'Y', 'R', 'D', 'T', 'T10', 'holiday_flag', 'activity_flag', 'precpt', 'avg_temperature', 'avg_humidity', 'avg_wind_level', 'stock_hour6_22_cnt']
+
+==============================================================================
+SUMMARY
+==============================================================================
+Checks: 39 PASS, 0 FAIL
+Saved in C:\Users\info\Desktop\PILLAR 3\chapter6: ch6_sample.parquet, ch6_01_harmonisation.csv, ch6_01_harmonisation.md, ch6_01_results.json, ch6_01_log.txt
+Send ch6_01_log.txt (and ch6_01_results.json) back for checking.

@@ -1,0 +1,45 @@
+ch6_05_stream_v1.py   started 2026-10-24 15:16:34   part: batch
+
+==============================================================================
+1. LOAD
+==============================================================================
+  [PASS] S6 rows: 4394583   (expected 4394583)
+
+==============================================================================
+3. E1d BATCH AIPW (Chapter 4 code and covariates) ON E2's SCORED ROWS, any discount T
+==============================================================================
+  [PASS] stream file aligned with sample: True   (expected True)
+  E2 (from the stream file): +0.1241 (store-clustered SE 0.0013), 1,732,759 scored rows
+  covariate matrix 4,394,583 x 45 (float32, 0.79 GB)
+  [linear] fold 1/5  39 s
+  [linear] fold 2/5  69 s
+  [linear] fold 3/5  98 s
+  [linear] fold 4/5  127 s
+  [linear] fold 5/5  154 s
+  E1d batch linear, on E2's scored rows                +0.1179 (SE 0.0013) [+0.1154, +0.1205] = +12.52% [+12.23, +12.81]
+  (info) batch linear, its own overlap rows            +0.1263 (SE 0.0013) [+0.1238, +0.1287] = +13.46% [+13.18, +13.74]
+  [linear] own overlap rows 1,851,902; propensity outside clip 17.90%; 2.6 min
+  [boosted] fold 1/5  283 s
+  [boosted] fold 2/5  574 s
+  [boosted] fold 3/5  868 s
+  [boosted] fold 4/5  1163 s
+  [boosted] fold 5/5  1466 s
+  E1d batch boosted, on E2's scored rows               +0.1320 (SE 0.0012) [+0.1296, +0.1345] = +14.11% [+13.84, +14.39]
+  (info) batch boosted, its own overlap rows           +0.1267 (SE 0.0011) [+0.1246, +0.1289] = +13.51% [+13.27, +13.76]
+  [boosted] own overlap rows 1,758,332; propensity outside clip 21.22%; 24.5 min
+
+==============================================================================
+4. PRE-REGISTERED DECISIONS (H1 completion, H2; design v2.1)
+==============================================================================
+  H1_E2                                 : SUPPORTED
+  H1_E1d_boosted                        : SUPPORTED
+  H1_E1d_linear                         : SUPPORTED
+  H2_abs_gap_le_delta                   : SUPPORTED
+  H2_v1_rule_gap_within_E1d_halfwidth   : NOT SUPPORTED
+  H2 detail: E2 +0.1241 - E1d(boosted) +0.1320 = -0.0079 (delta 0.01; E1d half-width 0.0024); E2 - E1d(linear) = +0.0062
+
+==============================================================================
+SAVE
+==============================================================================
+Checks: 2 PASS, 0 FAIL. Run time 27.2 min.
+Saved ch6_05_results_batch.json and ch6_05_log_batch.txt. Send the log back.

@@ -1,0 +1,96 @@
+ch6_12_productaware_real_v1.py   PLACEBO RUN (sales shuffled within product)   started 2026-10-26 15:51:20
+
+==============================================================================
+1. LOAD S6, CHAPTER 4's 45 COVARIATES AND THE TIERS (as script 07)
+==============================================================================
+  [PASS] S6 rows: 4394583   (expected 4394583)
+  [PASS] placebo: shuffle stays within product: 0   (expected 0)
+  PLACEBO: sale_amount shuffled within product; covariates, encodings and outcomes below use the shuffled sales
+  [PASS] covariates (Chapter 4): 45   (expected 45)
+  [PASS] June rows (1-25 June): 1220734   (expected 1220734)
+  [PASS] Chapter 3 early part: ranked products: 508   (expected 508)
+  [PASS] scoring starts on (June day): 4   (expected 4)
+  June stream 1,220,734 events; persistence high tier: top 51 of 508 ranked products, 13.33% of June events
+
+==============================================================================
+2. ENCODINGS: product past mean of log(1 + sales) on full-price rows (e0) and on discounted rows (e1), store past mean (e_s); days before the current day from 28 March; shrinkage n / (n + 20)
+==============================================================================
+  June events: e0 mean 0.585 (SD 0.244), e1 mean 0.585 (SD 0.242), e_s mean 0.584 (SD 0.060)
+  [PASS] encodings are past-only (changing the first June day's outcomes leaves that day's encodings unchanged; |difference|): 0.0   (expected 0.0 +/- 1e-12)
+
+==============================================================================
+3. JUNE STREAMS: A1 and A2 (as script 07), A1-PA and A2-PA
+==============================================================================
+  A1 pooled             : 1,220,734 events, scored  488,988, 10,203 events/s
+  A2 high tier          :   162,692 events, scored   71,662, 8,787 events/s
+  A2 rest               : 1,058,042 events, scored  409,280, 10,058 events/s
+  A1-PA pooled          : 1,220,734 events, scored  488,988, 8,073 events/s
+  A2-PA high tier       :   162,692 events, scored   71,662, 8,894 events/s
+  A2-PA rest            : 1,058,042 events, scored  409,280, 8,609 events/s
+  [PASS] A1 scored events = script 07's: 0   (expected 0)
+  [PASS] A1 scores = script 07's (largest |difference|, float32 storage): 0.0   (expected 0.0 +/- 1e-06)
+  [PASS] A2 scored events = script 07's: 0   (expected 0)
+  [PASS] A2 scores = script 07's (largest |difference|, float32 storage): 0.0   (expected 0.0 +/- 1e-06)
+  [PASS] A1-PA scores exactly the events A1 scores (same propensity model): 0   (expected 0)
+  [PASS] A2-PA scores exactly the events A2 scores (same propensity model): 0   (expected 0)
+
+==============================================================================
+4. TIER EFFECTS AND GAPS (persistence tiers, events scored by every arm)
+==============================================================================
+  common scored events 457,112 (high 65,096, rest 392,016)
+  A1 high tier                                 -0.0157 =  -1.56% | store SE 0.0040 [-0.0236, -0.0078] | two-way SE 0.0207 [-0.0563, +0.0249]
+  A1 rest                                      -0.0076 =  -0.76% | store SE 0.0011 [-0.0097, -0.0055] | two-way SE 0.0034 [-0.0143, -0.0008]
+  A1 Delta = high - rest                       -0.0081 =  -0.81% | store SE 0.0042 [-0.0163, +0.0001] | two-way SE 0.0208 [-0.0489, +0.0327]
+  A1 all June (own scored set)                 -0.0098 =  -0.98% | store SE 0.0011 [-0.0119, -0.0077] | two-way SE 0.0042 [-0.0180, -0.0017]
+  A2 high tier                                 +0.0060 =  +0.60% | store SE 0.0041 [-0.0021, +0.0140] | two-way SE 0.0051 [-0.0040, +0.0159]
+  A2 rest                                      -0.0069 =  -0.69% | store SE 0.0012 [-0.0092, -0.0046] | two-way SE 0.0028 [-0.0125, -0.0013]
+  A2 Delta = high - rest                       +0.0129 =  +1.29% | store SE 0.0043 [+0.0044, +0.0213] | two-way SE 0.0058 [+0.0015, +0.0242]
+  A2 all June (own scored set)                 -0.0046 =  -0.46% | store SE 0.0011 [-0.0068, -0.0024] | two-way SE 0.0025 [-0.0096, +0.0004]
+  A1-PA high tier                              -0.0015 =  -0.15% | store SE 0.0038 [-0.0089, +0.0059] | two-way SE 0.0038 [-0.0089, +0.0059]
+  A1-PA rest                                   -0.0017 =  -0.17% | store SE 0.0010 [-0.0036, +0.0002] | two-way SE 0.0010 [-0.0036, +0.0002]
+  A1-PA Delta = high - rest                    +0.0002 =  +0.02% | store SE 0.0039 [-0.0075, +0.0079] | two-way SE 0.0039 [-0.0075, +0.0079]
+  A1-PA all June (own scored set)              -0.0020 =  -0.20% | store SE 0.0010 [-0.0039, -0.0000] | two-way SE 0.0010 [-0.0039, +0.0000]
+  A2-PA high tier                              -0.0005 =  -0.05% | store SE 0.0040 [-0.0084, +0.0073] | two-way SE 0.0040 [-0.0084, +0.0073]
+  A2-PA rest                                   -0.0018 =  -0.18% | store SE 0.0010 [-0.0038, +0.0002] | two-way SE 0.0010 [-0.0038, +0.0002]
+  A2-PA Delta = high - rest                    +0.0013 =  +0.13% | store SE 0.0042 [-0.0069, +0.0094] | two-way SE 0.0042 [-0.0069, +0.0094]
+  A2-PA all June (own scored set)              -0.0016 =  -0.16% | store SE 0.0010 [-0.0036, +0.0004] | two-way SE 0.0010 [-0.0036, +0.0004]
+  Delta(A2-PA) - Delta(A1-PA), paired          +0.0010 =  +0.10% | store SE 0.0016 [-0.0021, +0.0042] | two-way SE 0.0016 [-0.0021, +0.0042]
+  Delta(A1-PA) - Delta(A1), paired             +0.0083 =  +0.83% | store SE 0.0012 [+0.0060, +0.0107] | two-way SE 0.0187 [-0.0283, +0.0449]
+  Delta(A2-PA) - Delta(A2), paired             -0.0116 =  -1.15% | store SE 0.0009 [-0.0133, -0.0099] | two-way SE 0.0043 [-0.0200, -0.0032]
+  (descriptive) HA1_rule_on_A2-PA (Delta store CI excludes 0): no
+  (descriptive) HA2_rule_on_PA (DiD store CI excludes 0): no
+  (descriptive) HA1_rule_on_A2-PA, two-way: no
+  (descriptive) HA2_rule_on_PA, two-way: no
+
+==============================================================================
+4b. PRODUCT PERMUTATION REFERENCE (descriptive): pooled gap for 2,000 random sets of 51 ranked products, own scored set
+==============================================================================
+  A1    : observed -0.0111; random sets mean +0.0004, SD 0.0130, 2.5-97.5% [-0.0291, +0.0217]; one-sided p = 0.808
+  A1-PA : observed -0.0005; random sets mean -0.0003, SD 0.0034, 2.5-97.5% [-0.0068, +0.0064]; one-sided p = 0.527
+
+==============================================================================
+5. SPLIT-HALF RELIABILITY of June product means (even vs odd days of the selection window, >= 15 scored events in each half)
+==============================================================================
+  A1    : 359 products, Spearman even vs odd days +0.222
+  A2    : 359 products, Spearman even vs odd days +0.304
+  A1-PA : 359 products, Spearman even vs odd days -0.031
+  A2-PA : 359 products, Spearman even vs odd days +0.039
+  [PASS] split-half of A1 = 07b's: 0.222198   (expected 0.222198 +/- 1e-06)
+  [PASS] split-half of A2 = 07b's: 0.30438   (expected 0.30438 +/- 1e-06)
+
+==============================================================================
+6. PREDICTION: each signal (spring ranking; arms' product means over the selection window) vs the 15-25 June fixed-effect product slopes
+==============================================================================
+  [PASS] fixed-effect demeaning (15-25 June) converged: 1   (expected 1)
+  15-25 June: 522 products, 452 estimable (>= 5 discounted and >= 5 full-price rows); pooled fixed-effect slope -0.0031
+  spring : Spearman with the 15-25 June fixed-effect slope +0.002  (339 products with every signal, estimable)
+  A1     : Spearman with the 15-25 June fixed-effect slope -0.058  (339 products with every signal, estimable)
+  A2     : Spearman with the 15-25 June fixed-effect slope -0.010  (339 products with every signal, estimable)
+  A1-PA  : Spearman with the 15-25 June fixed-effect slope -0.039  (339 products with every signal, estimable)
+  A2-PA  : Spearman with the 15-25 June fixed-effect slope +0.029  (339 products with every signal, estimable)
+
+==============================================================================
+8. PRE-REGISTERED DECISION (placebo run: HP4)
+==============================================================================
+  HP4: split-half Spearman of A1-PA's product means on the placebo -0.031 (limit 0.10; A1 +0.222) -> SUPPORTED
+Checks: 16 PASS, 0 FAIL. Run time 10.0 min. Send ch6_12_log_placebo.txt back.

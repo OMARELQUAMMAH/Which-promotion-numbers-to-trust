@@ -1,0 +1,133 @@
+{
+ "script": "ch6_14_favorita_check_v2.py",
+ "started": "2026-11-21 16:00:14",
+ "machine": {
+  "platform": "Windows-11-10.0.22631-SP0",
+  "python": "3.12.7",
+  "pandas": "2.2.2",
+  "numpy": "1.26.4"
+ },
+ "rule": {
+  "selection_window": [
+   "2016-10-01",
+   "2016-12-31"
+  ],
+  "panel": [
+   "2017-01-01",
+   "2017-08-15"
+  ],
+  "coverage": 0.9,
+  "min_rows_per_arm": 30,
+  "max_rows": 6000000,
+  "seed": 42
+ },
+ "items": {
+  "all": 4100,
+  "perishable": 986,
+  "perishable_by_family": {
+   "PRODUCE": 306,
+   "DAIRY": 242,
+   "BREAD/BAKERY": 134,
+   "DELI": 91,
+   "MEATS": 84,
+   "POULTRY": 54,
+   "EGGS": 41,
+   "PREPARED FOODS": 26,
+   "SEAFOOD": 8
+  }
+ },
+ "train": {
+  "rows": 125497040,
+  "date_min": "2013-01-01",
+  "date_max": "2017-08-15",
+  "rows_by_year": {
+   "2013": 16322662,
+   "2014": 22271602,
+   "2015": 27864644,
+   "2016": 35229871,
+   "2017": 23808261
+  },
+  "promo_missing_by_year": {
+   "2013": 16322662,
+   "2014": 5334989
+  },
+  "kept_rows": 8425313
+ },
+ "selection": {
+  "pairs_in_window": 34159,
+  "pairs_kept": 14440,
+  "stores": 51,
+  "items": 905,
+  "stores_halved": false
+ },
+ "panel": {
+  "rows": 3125790,
+  "products": 842,
+  "stores": 51,
+  "pairs": 13770,
+  "filled_share": 0.07629367295947584,
+  "promoted_share": 0.1642919070059089,
+  "zero_sales_share": 0.07630998883482255,
+  "promo_missing_recorded": 0,
+  "negative_sales": 58,
+  "fractional_sales_rows": 953881,
+  "fractional_sales_products": 254,
+  "products_P1": 803,
+  "products_P2": 762,
+  "products_both": 746,
+  "product_promo_share_q": [
+   0.031101074791149947,
+   0.14010504913588614,
+   0.32364904552129203
+  ],
+  "item_day_any_promo": 0.2333075224711459,
+  "item_day_mixed": 0.14420249667772347,
+  "history_rows": 1266840,
+  "memory_gb": 1.94
+ },
+ "go": true,
+ "checks": [
+  {
+   "check": "items.csv has item_nbr, family, class, perishable",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "stores.csv has store_nbr, city, state, type, cluster",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "one row per store-item-day",
+   "pass": true,
+   "detail": "(duplicates 0)"
+  },
+  {
+   "check": "file reaches the end of the panel",
+   "pass": true,
+   "detail": "(last date 2017-08-15)"
+  },
+  {
+   "check": "1. promotion flag present on every recorded row",
+   "pass": true,
+   "detail": "(missing 0)"
+  },
+  {
+   "check": "2. promoted rows between 2% and 50%",
+   "pass": true,
+   "detail": "(16.43%)"
+  },
+  {
+   "check": "3. at least 100 products with >= 30/30 rows in both halves",
+   "pass": true,
+   "detail": "(746)"
+  },
+  {
+   "check": "4. filled rows at most 20%",
+   "pass": true,
+   "detail": "(7.63%)"
+  }
+ ],
+ "minutes": 9.9,
+ "peak_memory_gb": 1.94
+}

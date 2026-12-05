@@ -1,0 +1,72 @@
+ch6_05_stream_v1.py   started 2026-10-24 14:38:28   part: stream
+
+==============================================================================
+1. LOAD
+==============================================================================
+  [PASS] S6 rows: 4394583   (expected 4394583)
+
+==============================================================================
+2a. POSITIVITY DIAGNOSTIC OF SCRIPT 04's MAIN PROPENSITY (activity flag)
+==============================================================================
+  share of rows on activity days 37.73%; discounted on activity days 97.76%, on other days 23.02%
+  [PASS] script 04 scores aligned with sample: True   (expected True)
+  activity days: propensity > 0.99 62.46%; < 0.01 0.00%; in overlap [0.1, 0.9] 5.19%
+  other days   : propensity > 0.99 0.01%; < 0.01 0.10%; in overlap [0.1, 0.9] 59.21%
+  all rows     : propensity > 0.99 23.57%; < 0.01 0.06%
+
+==============================================================================
+2b. IDENTITY CHECK: recording copy vs Chapter 4's original estimator (first 200,000 events)
+==============================================================================
+  [PASS] covariates (as Chapter 4 full sample): 45   (expected 45)
+  original: log +0.099618, units +0.151520; copy: log +0.099618, units +0.151520
+  [PASS] copy = original (log), |difference|: 0.0   (expected 0.0 +/- 1e-12)
+  [PASS] copy = original (units), |difference|: 0.0   (expected 0.0 +/- 1e-12)
+  [PASS] copy = original: scored events: 67058   (expected 67058)
+
+==============================================================================
+2c. E2 CAUSALSTREAM ON S6, any discount T (main)
+==============================================================================
+  4,394,583 events, 45 covariates, treated share 51.22%
+  500,000/4,394,583  log +0.1013  units +0.1682  scored 176,013  (93 s)
+  1,000,000/4,394,583  log +0.1089  units +0.1763  scored 347,083  (187 s)
+  1,500,000/4,394,583  log +0.1104  units +0.1828  scored 515,918  (279 s)
+  2,000,000/4,394,583  log +0.1188  units +0.2120  scored 697,414  (358 s)
+  2,500,000/4,394,583  log +0.1203  units +0.2262  scored 896,473  (434 s)
+  3,000,000/4,394,583  log +0.1205  units +0.2357  scored 1,103,758  (540 s)
+  3,500,000/4,394,583  log +0.1191  units +0.2388  scored 1,320,228  (632 s)
+  4,000,000/4,394,583  log +0.1215  units +0.2502  scored 1,548,265  (723 s)
+  4,394,583/4,394,583  log +0.1241  units +0.2608  scored 1,732,759  (794 s)
+  [PASS] T: scored set identical for log and units: True   (expected True)
+  E2 T, log scale, store-clustered SE                  +0.1241 (SE 0.0013) [+0.1216, +0.1267] = +13.22% [+12.93, +13.51]
+                                                       streaming (Welford) SE 0.0005; clustering multiplies it by 2.53
+  E2 T, units: +0.2608 (streaming SE 0.0013; store-clustered 0.0030)
+  scored 1,732,759 of 4,394,583 events (39.4%); 5,533 events/s; 13.2 min
+  [PASS] T: mean of saved scores = running estimate: 3.927413949611491e-15   (expected 0.0 +/- 1e-09)
+  saved ch6_05_stream_T.parquet and ch6_05_trajectory_T.csv
+
+==============================================================================
+2c. E2 CAUSALSTREAM ON S6, markdown >= 10% T10 (sensitivity)
+==============================================================================
+  4,394,583 events, 45 covariates, treated share 35.26%
+  500,000/4,394,583  log +0.0419  units +0.0760  scored 78,946  (103 s)
+  1,000,000/4,394,583  log +0.0509  units +0.1098  scored 179,754  (196 s)
+  1,500,000/4,394,583  log +0.0597  units +0.1299  scored 282,116  (287 s)
+  2,000,000/4,394,583  log +0.0690  units +0.1686  scored 383,160  (376 s)
+  2,500,000/4,394,583  log +0.0712  units +0.1912  scored 490,110  (461 s)
+  3,000,000/4,394,583  log +0.0747  units +0.2100  scored 588,079  (543 s)
+  3,500,000/4,394,583  log +0.0756  units +0.2040  scored 690,163  (627 s)
+  4,000,000/4,394,583  log +0.0771  units +0.1978  scored 786,471  (707 s)
+  4,394,583/4,394,583  log +0.0767  units +0.1845  scored 852,251  (768 s)
+  [PASS] T10: scored set identical for log and units: True   (expected True)
+  E2 T10, log scale, store-clustered SE                +0.0767 (SE 0.0017) [+0.0733, +0.0802] = +7.98% [+7.61, +8.35]
+                                                       streaming (Welford) SE 0.0008; clustering multiplies it by 2.33
+  E2 T10, units: +0.1845 (streaming SE 0.0020; store-clustered 0.0043)
+  scored 852,251 of 4,394,583 events (19.4%); 5,723 events/s; 12.8 min
+  [PASS] T10: mean of saved scores = running estimate: 3.0531133177191805e-16   (expected 0.0 +/- 1e-09)
+  saved ch6_05_stream_T10.parquet and ch6_05_trajectory_T10.csv
+
+==============================================================================
+SAVE
+==============================================================================
+Checks: 10 PASS, 0 FAIL. Run time 28.0 min.
+Saved ch6_05_results_stream.json and ch6_05_log_stream.txt. Send the log back.

@@ -1,0 +1,206 @@
+ch6_09_ablationB_real_v2.py   started 2026-10-25 19:44:56
+
+==============================================================================
+0. DETECTOR COPY = CHAPTER 5: reproduce Table 5.4 on the Chapter 5 benchmark
+==============================================================================
+  [PASS] Table 5.4, label shift (50 seeds): diagnoses: {'label': 45, 'mixed': 5}   (expected {'label': 45, 'mixed': 5})
+  [PASS] Table 5.4, covariate shift (50 seeds): diagnoses: {'covariate': 50}   (expected {'covariate': 50})
+  [PASS] Table 5.4, mechanism shift (50 seeds): diagnoses: {'covariate': 5, 'mechanism': 45}   (expected {'covariate': 5, 'mechanism': 45})
+  [PASS] Table 5.4, mixed shift (50 seeds): diagnoses: {'mixed': 50}   (expected {'mixed': 50})
+  [PASS] Table 5.4, gradual shift (50 seeds): diagnoses: {'label': 1, 'mixed': 49}   (expected {'label': 1, 'mixed': 49})
+  [PASS] stationary streams (100): covariate / label / mechanism signal fired: [9, 0, 4]   (expected [9, 0, 4])
+  part 0: 76 s
+
+==============================================================================
+1. LOAD S6, BUILD CHAPTER 4's 45 COVARIATES, 7-DAY WINDOWS
+==============================================================================
+  [PASS] S6 rows: 4394583   (expected 4394583)
+  [PASS] covariates (Chapter 4): 45   (expected 45)
+  [PASS] first day: 2024-03-28   (expected 2024-03-28)
+  [PASS] last day: 2024-06-25   (expected 2024-06-25)
+  [PASS] windows: 13   (expected 13)
+  [PASS] windows are contiguous in stream order: 0   (expected 0)
+  W1  2024-03-28 to 2024-04-03 (7 days): 341,809 events; discounted 42.4%, activity 31.5%, holiday 28.6%
+  W2  2024-04-04 to 2024-04-10 (7 days): 341,810 events; discounted 45.1%, activity 33.2%, holiday 42.9%
+  W3  2024-04-11 to 2024-04-17 (7 days): 341,804 events; discounted 50.0%, activity 37.9%, holiday 28.6%
+  W4  2024-04-18 to 2024-04-24 (7 days): 341,810 events; discounted 50.5%, activity 38.8%, holiday 28.6%
+  W5  2024-04-25 to 2024-05-01 (7 days): 341,805 events; discounted 51.5%, activity 39.2%, holiday 42.9%
+  W6  2024-05-02 to 2024-05-08 (7 days): 341,726 events; discounted 49.6%, activity 36.1%, holiday 57.1%
+  W7  2024-05-09 to 2024-05-15 (7 days): 341,809 events; discounted 51.4%, activity 40.9%, holiday 28.6%
+  W8  2024-05-16 to 2024-05-22 (7 days): 341,808 events; discounted 51.9%, activity 37.3%, holiday 28.6%
+  W9  2024-05-23 to 2024-05-29 (7 days): 341,808 events; discounted 51.5%, activity 36.0%, holiday 28.6%
+  W10 2024-05-30 to 2024-06-05 (7 days): 341,810 events; discounted 52.0%, activity 37.3%, holiday 28.6%
+  W11 2024-06-06 to 2024-06-12 (7 days): 341,794 events; discounted 56.7%, activity 41.1%, holiday 42.9%
+  W12 2024-06-13 to 2024-06-19 (7 days): 341,810 events; discounted 58.7%, activity 42.9%, holiday 28.6%
+  W13 2024-06-20 to 2024-06-25 (6 days): 292,980 events; discounted 55.1%, activity 38.4%, holiday 33.3%
+  [PASS] last window has 6 days: 6   (expected 6)
+  covariates standardised with W1's means and SDs (0 constant in W1)
+
+==============================================================================
+2. CHECK: closed-form ridge = scikit-learn Ridge(alpha=1.0) on [X, A] (first 200,000 rows of W1)
+==============================================================================
+  [PASS] ridge coefficients and intercept, largest |difference|: 1.3562666362459084e-07   (expected 0.0 +/- 1e-06)
+
+==============================================================================
+3a. DETECTOR ON THE 12 CONSECUTIVE FULL-SIZE COMPARISONS (W_w as reference, W_{w+1} as test)
+==============================================================================
+  W1  -> W2 : covariate | KS(propensity) 0.0464 p=9.7e-321 | residual mean change -0.0199 (threshold 0.492, t-test p=7.1e-223) | KS(residuals) 0.0421 p=4.4e-263
+  W2  -> W3 : covariate | KS(propensity) 0.0528 p=0.0e+00 | residual mean change +0.0125 (threshold 0.528, t-test p=5.9e-81) | KS(residuals) 0.0300 p=8.2e-134
+  W3  -> W4 : covariate | KS(propensity) 0.0248 p=7.1e-92 | residual mean change -0.0114 (threshold 0.541, t-test p=3.0e-63) | KS(residuals) 0.0342 p=3.5e-174
+  W4  -> W5 : covariate | KS(propensity) 0.0355 p=2.4e-187 | residual mean change -0.0340 (threshold 0.566, t-test p=0.0e+00) | KS(residuals) 0.0681 p=0.0e+00
+  W5  -> W6 : covariate | KS(propensity) 0.0261 p=6.4e-102 | residual mean change -0.0089 (threshold 0.540, t-test p=4.2e-40) | KS(residuals) 0.0189 p=3.2e-53
+  W6  -> W7 : covariate | KS(propensity) 0.0441 p=2.1e-289 | residual mean change +0.0102 (threshold 0.545, t-test p=1.1e-53) | KS(residuals) 0.0143 p=5.8e-31
+  W7  -> W8 : covariate | KS(propensity) 0.0339 p=8.1e-171 | residual mean change +0.0066 (threshold 0.540, t-test p=5.7e-24) | KS(residuals) 0.0082 p=2.0e-10
+  W8  -> W9 : covariate | KS(propensity) 0.0163 p=8.3e-40 | residual mean change -0.0082 (threshold 0.537, t-test p=6.9e-36) | KS(residuals) 0.0083 p=1.2e-10
+  W9  -> W10: covariate | KS(propensity) 0.0241 p=1.8e-86 | residual mean change -0.0047 (threshold 0.547, t-test p=1.6e-12) | KS(residuals) 0.0134 p=4.5e-27
+  W10 -> W11: covariate | KS(propensity) 0.0365 p=8.8e-199 | residual mean change -0.0174 (threshold 0.548, t-test p=3.7e-144) | KS(residuals) 0.0335 p=3.9e-167
+  W11 -> W12: covariate | KS(propensity) 0.0560 p=0.0e+00 | residual mean change +0.0227 (threshold 0.570, t-test p=1.1e-230) | KS(residuals) 0.0388 p=3.5e-224
+  W12 -> W13: covariate | KS(propensity) 0.0474 p=6.4e-309 | residual mean change +0.0427 (threshold 0.579, t-test p=0.0e+00) | KS(residuals) 0.0733 p=0.0e+00
+
+==============================================================================
+3b. NULL REFERENCE: each window split at random into two halves (no shift by construction), full size
+==============================================================================
+  W1  half vs half: label     | KS(propensity) 0.0019 p=0.91 | residual mean change -0.0005, t-test p=0.59 | KS(residuals) p=0.13
+  W2  half vs half: label     | KS(propensity) 0.0027 p=0.58 | residual mean change -0.0005, t-test p=0.61 | KS(residuals) p=0.24
+  W3  half vs half: label     | KS(propensity) 0.0025 p=0.67 | residual mean change -0.0019, t-test p=0.04 | KS(residuals) p=0.06
+  W4  half vs half: label     | KS(propensity) 0.0032 p=0.33 | residual mean change -0.0018, t-test p=0.07 | KS(residuals) p=0.39
+  W5  half vs half: label     | KS(propensity) 0.0030 p=0.41 | residual mean change +0.0007, t-test p=0.46 | KS(residuals) p=0.33
+  W6  half vs half: label     | KS(propensity) 0.0040 p=0.13 | residual mean change +0.0011, t-test p=0.26 | KS(residuals) p=0.55
+  W7  half vs half: label     | KS(propensity) 0.0020 p=0.90 | residual mean change +0.0009, t-test p=0.31 | KS(residuals) p=0.33
+  W8  half vs half: label     | KS(propensity) 0.0046 p=0.05 | residual mean change +0.0001, t-test p=0.91 | KS(residuals) p=0.27
+  W9  half vs half: label     | KS(propensity) 0.0046 p=0.06 | residual mean change +0.0002, t-test p=0.82 | KS(residuals) p=0.94
+  W10 half vs half: label     | KS(propensity) 0.0029 p=0.46 | residual mean change +0.0007, t-test p=0.47 | KS(residuals) p=0.88
+  W11 half vs half: label     | KS(propensity) 0.0031 p=0.40 | residual mean change -0.0005, t-test p=0.60 | KS(residuals) p=0.60
+  W12 half vs half: label     | KS(propensity) 0.0021 p=0.85 | residual mean change -0.0002, t-test p=0.81 | KS(residuals) p=0.69
+  W13 half vs half: label     | KS(propensity) 0.0022 p=0.86 | residual mean change -0.0006, t-test p=0.59 | KS(residuals) p=0.62
+
+==============================================================================
+3c. SENSITIVITY: 200 subsamples of Chapter 5's sizes (2,000 reference, 3,000 test) per consecutive comparison
+==============================================================================
+  W1  -> W2 : firing rate covariate  81.0%, label   0.0%, mechanism  17.5% | diagnoses mixed 0% covariate 81% label 2% mechanism 18% -> mode covariate
+  W2  -> W3 : firing rate covariate  93.5%, label   0.0%, mechanism   4.5% | diagnoses mixed 0% covariate 94% label 2% mechanism 4% -> mode covariate
+  W3  -> W4 : firing rate covariate  34.5%, label   0.0%, mechanism  47.5% | diagnoses mixed 0% covariate 34% label 18% mechanism 48% -> mode mechanism
+  W4  -> W5 : firing rate covariate  44.0%, label   0.0%, mechanism  55.5% | diagnoses mixed 0% covariate 44% label 0% mechanism 56% -> mode mechanism
+  W5  -> W6 : firing rate covariate  42.0%, label   0.0%, mechanism  30.5% | diagnoses mixed 0% covariate 42% label 28% mechanism 30% -> mode covariate
+  W6  -> W7 : firing rate covariate  79.0%, label   0.0%, mechanism   5.0% | diagnoses mixed 0% covariate 79% label 16% mechanism 5% -> mode covariate
+  W7  -> W8 : firing rate covariate  63.5%, label   0.0%, mechanism  12.0% | diagnoses mixed 0% covariate 64% label 24% mechanism 12% -> mode covariate
+  W8  -> W9 : firing rate covariate  20.5%, label   0.0%, mechanism  16.0% | diagnoses mixed 0% covariate 20% label 64% mechanism 16% -> mode label
+  W9  -> W10: firing rate covariate  41.5%, label   0.0%, mechanism  15.5% | diagnoses mixed 0% covariate 42% label 43% mechanism 16% -> mode label
+  W10 -> W11: firing rate covariate  76.0%, label   0.0%, mechanism  18.0% | diagnoses mixed 0% covariate 76% label 6% mechanism 18% -> mode covariate
+  W11 -> W12: firing rate covariate  76.5%, label   0.0%, mechanism  13.5% | diagnoses mixed 0% covariate 76% label 10% mechanism 14% -> mode covariate
+  W12 -> W13: firing rate covariate  82.0%, label   0.0%, mechanism  18.0% | diagnoses mixed 0% covariate 82% label 0% mechanism 18% -> mode covariate
+  (95 s)
+
+==============================================================================
+4. POLICIES: models for W_{w+1} decided at the end of W_w
+==============================================================================
+  end of W2  P3 : reference g W1, f W1 vs W2: covariate -> refit g: yes, refit f: no   (W3 uses g from W2, f from W1)
+  end of W2  P3s: reference g W1, f W1 vs W2: covariate -> refit g: yes, refit f: no   (W3 uses g from W2, f from W1)
+  end of W2  P4 : held-out log-loss g (W1) 0.28344 vs refit 0.27336 (+3.55%) -> refit; held-out MSE f (W1) 0.072555 vs refit 0.069383 (+4.37%) -> refit
+  end of W3  P3 : reference g W2, f W1 vs W3: covariate -> refit g: yes, refit f: no   (W4 uses g from W3, f from W1)
+  end of W3  P3s: reference g W2, f W1 vs W3: covariate -> refit g: yes, refit f: no   (W4 uses g from W3, f from W1)
+  end of W3  P4 : held-out log-loss g (W2) 0.28870 vs refit 0.26700 (+7.52%) -> refit; held-out MSE f (W2) 0.076902 vs refit 0.073535 (+4.38%) -> refit
+  end of W4  P3 : reference g W3, f W1 vs W4: covariate -> refit g: yes, refit f: no   (W5 uses g from W4, f from W1)
+  end of W4  P3s: reference g W3, f W1 vs W4: mechanism -> refit g: no , refit f: yes  (W5 uses g from W3, f from W4)
+  end of W4  P4 : held-out log-loss g (W3) 0.27387 vs refit 0.26345 (+3.80%) -> refit; held-out MSE f (W3) 0.082946 vs refit 0.079997 (+3.56%) -> refit
+  end of W5  P3 : reference g W4, f W1 vs W5: covariate -> refit g: yes, refit f: no   (W6 uses g from W5, f from W1)
+  end of W5  P3s: reference g W3, f W4 vs W5: mechanism -> refit g: no , refit f: yes  (W6 uses g from W3, f from W5)
+  end of W5  P4 : held-out log-loss g (W4) 0.29288 vs refit 0.27288 (+6.83%) -> refit; held-out MSE f (W4) 0.076712 vs refit 0.072417 (+5.60%) -> refit
+  end of W6  P3 : reference g W5, f W1 vs W6: covariate -> refit g: yes, refit f: no   (W7 uses g from W6, f from W1)
+  end of W6  P3s: reference g W3, f W5 vs W6: covariate -> refit g: yes, refit f: no   (W7 uses g from W6, f from W5)
+  end of W6  P4 : held-out log-loss g (W5) 0.28565 vs refit 0.26605 (+6.86%) -> refit; held-out MSE f (W5) 0.080313 vs refit 0.074519 (+7.21%) -> refit
+  end of W7  P3 : reference g W6, f W1 vs W7: covariate -> refit g: yes, refit f: no   (W8 uses g from W7, f from W1)
+  end of W7  P3s: reference g W6, f W5 vs W7: covariate -> refit g: yes, refit f: no   (W8 uses g from W7, f from W5)
+  end of W7  P4 : held-out log-loss g (W6) 0.33171 vs refit 0.30738 (+7.33%) -> refit; held-out MSE f (W6) 0.075183 vs refit 0.072935 (+2.99%) -> refit
+  end of W8  P3 : reference g W7, f W1 vs W8: covariate -> refit g: yes, refit f: no   (W9 uses g from W8, f from W1)
+  end of W8  P3s: reference g W7, f W5 vs W8: covariate -> refit g: yes, refit f: no   (W9 uses g from W8, f from W5)
+  end of W8  P4 : held-out log-loss g (W7) 0.31045 vs refit 0.28865 (+7.02%) -> refit; held-out MSE f (W7) 0.074072 vs refit 0.072144 (+2.60%) -> refit
+  end of W9  P3 : reference g W8, f W1 vs W9: covariate -> refit g: yes, refit f: no   (W10 uses g from W9, f from W1)
+  end of W9  P3s: reference g W8, f W5 vs W9: mechanism -> refit g: no , refit f: yes  (W10 uses g from W8, f from W9)
+  end of W9  P4 : held-out log-loss g (W8) 0.30483 vs refit 0.29510 (+3.19%) -> refit; held-out MSE f (W8) 0.076059 vs refit 0.074782 (+1.68%) -> refit
+  end of W10 P3 : reference g W9, f W1 vs W10: covariate -> refit g: yes, refit f: no   (W11 uses g from W10, f from W1)
+  end of W10 P3s: reference g W8, f W9 vs W10: covariate -> refit g: yes, refit f: no   (W11 uses g from W10, f from W9)
+  end of W10 P4 : held-out log-loss g (W9) 0.31690 vs refit 0.29980 (+5.40%) -> refit; held-out MSE f (W9) 0.076056 vs refit 0.074925 (+1.49%) -> refit
+  end of W11 P3 : reference g W10, f W1 vs W11: covariate -> refit g: yes, refit f: no   (W12 uses g from W11, f from W1)
+  end of W11 P3s: reference g W10, f W9 vs W11: covariate -> refit g: yes, refit f: no   (W12 uses g from W11, f from W9)
+  end of W11 P4 : held-out log-loss g (W10) 0.34287 vs refit 0.32064 (+6.48%) -> refit; held-out MSE f (W10) 0.083262 vs refit 0.080775 (+2.99%) -> refit
+  end of W12 P3 : reference g W11, f W1 vs W12: covariate -> refit g: yes, refit f: no   (W13 uses g from W12, f from W1)
+  end of W12 P3s: reference g W11, f W9 vs W12: covariate -> refit g: yes, refit f: no   (W13 uses g from W12, f from W9)
+  end of W12 P4 : held-out log-loss g (W11) 0.32580 vs refit 0.30678 (+5.84%) -> refit; held-out MSE f (W11) 0.086828 vs refit 0.084162 (+3.07%) -> refit
+
+==============================================================================
+5. EVALUATION ON W2-W13: next-window losses (all events); effect on the common overlap set
+==============================================================================
+  W2  common set 36.0% | in-window tau +0.1227 (SE 0.0028) | P0 +0.1126 | P1 +0.1126 | P2 +0.1126 | P3 +0.1126 | P3s +0.1126 | P4 +0.1126
+       log-loss g: in-window 0.27366, P0 0.28379, P1 0.28379, P2 0.28379, P3 0.28379, P3s 0.28379, P4 0.28379
+       MSE f:      in-window 0.069776, P0 0.073037, P1 0.073037, P2 0.073037, P3 0.073037, P3s 0.073037, P4 0.073037
+  W3  common set 34.2% | in-window tau +0.1270 (SE 0.0028) | P0 +0.1244 | P1 +0.1233 | P2 +0.1252 | P3 +0.1194 | P3s +0.1194 | P4 +0.1252
+       log-loss g: in-window 0.26554, P0 0.29090, P1 0.28776, P2 0.28681, P3 0.28681, P3s 0.28681, P4 0.28681
+       MSE f:      in-window 0.073252, P0 0.076202, P1 0.075930, P2 0.076525, P3 0.076202, P3s 0.076202, P4 0.076525
+  W4  common set 34.7% | in-window tau +0.1035 (SE 0.0027) | P0 +0.1069 | P1 +0.0968 | P2 +0.0947 | P3 +0.0877 | P3s +0.0877 | P4 +0.0947
+       log-loss g: in-window 0.26357, P0 0.28708, P1 0.27439, P2 0.27368, P3 0.27368, P3s 0.27368, P4 0.27368
+       MSE f:      in-window 0.080123, P0 0.083878, P1 0.082635, P2 0.083171, P3 0.083878, P3s 0.083878, P4 0.083171
+  W5  common set 37.0% | in-window tau +0.1367 (SE 0.0024) | P0 +0.1494 | P1 +0.1542 | P2 +0.1667 | P3 +0.1553 | P3s +0.1524 | P4 +0.1667
+       log-loss g: in-window 0.27295, P0 0.29485, P1 0.28872, P2 0.29321, P3 0.29321, P3s 0.29406, P4 0.29321
+       MSE f:      in-window 0.073050, P0 0.077485, P1 0.076132, P2 0.077320, P3 0.077485, P3s 0.077320, P4 0.077320
+  W6  common set 36.2% | in-window tau +0.1493 (SE 0.0024) | P0 +0.1614 | P1 +0.1533 | P2 +0.1622 | P3 +0.1478 | P3s +0.1525 | P4 +0.1622
+       log-loss g: in-window 0.26725, P0 0.29404, P1 0.27956, P2 0.28764, P3 0.28764, P3s 0.28678, P4 0.28764
+       MSE f:      in-window 0.074199, P0 0.085715, P1 0.078624, P2 0.080008, P3 0.085715, P3s 0.080008, P4 0.080008
+  W7  common set 42.5% | in-window tau +0.1222 (SE 0.0025) | P0 +0.1319 | P1 +0.1264 | P2 +0.1037 | P3 +0.1151 | P3s +0.1035 | P4 +0.1037
+       log-loss g: in-window 0.30895, P0 0.33202, P1 0.32460, P2 0.33346, P3 0.33346, P3s 0.33346, P4 0.33346
+       MSE f:      in-window 0.072948, P0 0.077636, P1 0.075502, P2 0.075190, P3 0.077636, P3s 0.078089, P4 0.075190
+  W8  common set 38.8% | in-window tau +0.1286 (SE 0.0025) | P0 +0.1418 | P1 +0.1494 | P2 +0.1374 | P3 +0.1195 | P3s +0.1352 | P4 +0.1374
+       log-loss g: in-window 0.28877, P0 0.32362, P1 0.30468, P2 0.31016, P3 0.31016, P3s 0.31016, P4 0.31016
+       MSE f:      in-window 0.072238, P0 0.077523, P1 0.074492, P2 0.074130, P3 0.077523, P3s 0.075839, P4 0.074130
+  W9  common set 43.4% | in-window tau +0.1116 (SE 0.0022) | P0 +0.1315 | P1 +0.1233 | P2 +0.1111 | P3 +0.1095 | P3s +0.1135 | P4 +0.1111
+       log-loss g: in-window 0.29629, P0 0.32306, P1 0.30742, P2 0.30630, P3 0.30630, P3s 0.30630, P4 0.30630
+       MSE f:      in-window 0.074920, P0 0.081437, P1 0.077275, P2 0.076268, P3 0.081437, P3s 0.079933, P4 0.076268
+  W10 common set 45.2% | in-window tau +0.1190 (SE 0.0022) | P0 +0.1283 | P1 +0.0959 | P2 +0.1099 | P3 +0.0989 | P3s +0.0977 | P4 +0.1099
+       log-loss g: in-window 0.29978, P0 0.33183, P1 0.31897, P2 0.31708, P3 0.31708, P3s 0.32673, P4 0.31708
+       MSE f:      in-window 0.075007, P0 0.081477, P1 0.077579, P2 0.076164, P3 0.081477, P3s 0.076164, P4 0.076164
+  W11 common set 48.0% | in-window tau +0.1167 (SE 0.0022) | P0 +0.0986 | P1 +0.0825 | P2 +0.1027 | P3 +0.0778 | P3s +0.1016 | P4 +0.1027
+       log-loss g: in-window 0.32173, P0 0.37518, P1 0.36170, P2 0.34387, P3 0.34387, P3s 0.34387, P4 0.34387
+       MSE f:      in-window 0.081226, P0 0.092917, P1 0.086393, P2 0.083746, P3 0.092917, P3s 0.084346, P4 0.083746
+  W12 common set 44.0% | in-window tau +0.1487 (SE 0.0025) | P0 +0.1581 | P1 +0.1497 | P2 +0.1615 | P3 +0.1515 | P3s +0.1654 | P4 +0.1615
+       log-loss g: in-window 0.30669, P0 0.35698, P1 0.33555, P2 0.32558, P3 0.32558, P3s 0.32558, P4 0.32558
+       MSE f:      in-window 0.083950, P0 0.094796, P1 0.088165, P2 0.086578, P3 0.094796, P3s 0.087214, P4 0.086578
+  W13 common set 49.4% | in-window tau +0.1495 (SE 0.0024) | P0 +0.1629 | P1 +0.1517 | P2 +0.1501 | P3 +0.1348 | P3s +0.1569 | P4 +0.1501
+       log-loss g: in-window 0.32574, P0 0.37815, P1 0.34519, P2 0.34353, P3 0.34353, P3s 0.34353, P4 0.34353
+       MSE f:      in-window 0.095997, P0 0.102490, P1 0.100012, P2 0.099804, P3 0.102490, P3s 0.100462, P4 0.099804
+
+==============================================================================
+6. SUMMARY OVER W2-W13 (W2 uses the W1 models in every policy: a tie by construction)
+==============================================================================
+  P0 : mean log-loss g 0.32263 (below P0 in  0/12) | mean MSE f 0.083716 (below P0 in  0/12) | mean |tau - in-window| 0.0111 | SD of weekly tau 0.0214
+  P1 : mean log-loss g 0.30936 (below P0 in 11/12) | mean MSE f 0.080481 (below P0 in 11/12) | mean |tau - in-window| 0.0116 | SD of weekly tau 0.0255
+  P2 : mean log-loss g 0.30876 (below P0 in 10/12) | mean MSE f 0.080162 (below P0 in 10/12) | mean |tau - in-window| 0.0107 | SD of weekly tau 0.0262
+  P3 : mean log-loss g 0.30876 (below P0 in 10/12) | mean MSE f 0.083716 (below P0 in  0/12) | mean |tau - in-window| 0.0124 | SD of weekly tau 0.0246
+  P3s: mean log-loss g 0.30956 (below P0 in 10/12) | mean MSE f 0.081041 (below P0 in  8/12) | mean |tau - in-window| 0.0117 | SD of weekly tau 0.0265
+  P4 : mean log-loss g 0.30876 (below P0 in 10/12) | mean MSE f 0.080162 (below P0 in 10/12) | mean |tau - in-window| 0.0107 | SD of weekly tau 0.0262
+  in-window: mean log-loss 0.29091, mean MSE 0.077224, SD of weekly tau 0.0153
+  cost P0 : refits g  0, f  0; fitting time 0 s
+  cost P1 : refits g 11, f 11; fitting time 83 s
+  cost P2 : refits g 11, f 11; fitting time 19 s (single-window fits, at the measured mean time per fit)
+  cost P3 : refits g 11, f  0; fitting time 17 s (single-window fits, at the measured mean time per fit)
+  cost P3s: refits g  8, f  3; fitting time 13 s (single-window fits, at the measured mean time per fit)
+  cost P4 : refits g 11, f 11; fitting time 19 s (single-window fits, at the measured mean time per fit)
+  detector: mean time per full-size call about the cost of one propensity fit on a window (1.6 s) plus scoring
+
+==============================================================================
+7. PRE-REGISTERED DECISIONS
+==============================================================================
+  HB1: covariate signal fired in 12/12, label signal in 0/12 -> SUPPORTED
+  HB2 P1 g: mean 0.309361 vs P0 0.322626; better in 11/12 -> yes
+  HB2 P1 f: mean 0.080481 vs P0 0.083716; better in 11/12 -> yes
+  HB2 P2 g: mean 0.308758 vs P0 0.322626; better in 10/12 -> yes
+  HB2 P2 f: mean 0.080162 vs P0 0.083716; better in 10/12 -> yes
+  HB2 P3 g: mean 0.308758 vs P0 0.322626; better in 10/12 -> yes
+  HB2 P3 f: mean 0.083716 vs P0 0.083716; better in 0/12 -> no
+  HB2 overall: NOT SUPPORTED
+  HB3 f: P3 kept its outcome model in 11 windows [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]; mean MSE +4.80% vs P2 -> NOT SUPPORTED
+  HB3 g: P3 never kept an older propensity model -> not applicable
+  HB4: P3 mean |tau - in-window tau| 0.0124 -> NOT SUPPORTED
+  HB11 (not blind): P4 vs P2 mean MSE f +0.00%, mean log-loss g +0.00% -> SUPPORTED; P4 refits g 11, f 11 (P2: 11, 11); half-window fitting time 9 s
+  [PASS] version 1 numbers reproduced (largest |difference| over P0-P3s summaries): 0.0   (expected 0.0 +/- 1e-09)
+  [PASS] version 1 decisions reproduced: True   (expected True)
+Checks: 16 PASS, 0 FAIL. Run time 9.1 min. Send ch6_09_log_v2.txt back.

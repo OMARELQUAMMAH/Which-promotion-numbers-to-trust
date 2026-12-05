@@ -1,0 +1,250 @@
+{
+  "script": "ch6_03_depth_v1.py",
+  "started": "2026-10-23 22:35:55",
+  "machine": {
+    "platform": "Windows-11-10.0.22631-SP0",
+    "python": "3.12.7",
+    "pandas": "2.2.2",
+    "numpy": "1.26.4",
+    "sklearn": "1.5.1",
+    "cpus": 8
+  },
+  "settings": {
+    "folds": 5,
+    "fold_groups": "store (GroupKFold)",
+    "learner": "HistGradientBoostingRegressor",
+    "hgb": {
+      "max_iter": 100,
+      "learning_rate": 0.1,
+      "max_leaf_nodes": 31,
+      "min_samples_leaf": 200,
+      "early_stopping": false,
+      "random_state": 42
+    },
+    "n_boot": 2000,
+    "seed": 42,
+    "topk": 12
+  },
+  "main": {
+    "E3v": {
+      "tau": 0.8185699815652959,
+      "se": 0.0074564120522804,
+      "ci": [
+        0.8039554139428263,
+        0.8331845491877655
+      ],
+      "uplift": 8.53005987457378,
+      "uplift_ci": [
+        8.371563730504207,
+        8.688787823249843
+      ]
+    },
+    "E3r": {
+      "tau": 0.7286927745479157,
+      "se": 0.012446774275996466,
+      "ci": [
+        0.7042970969669626,
+        0.7530884521288688
+      ],
+      "uplift": 7.5589923871807185,
+      "uplift_ci": [
+        7.296914745321703,
+        7.821710165715845
+      ]
+    },
+    "E3p": {
+      "tau": 0.6830441530157797,
+      "se": 0.01775375739384378,
+      "ci": [
+        0.6482467885238459,
+        0.7178415175077135
+      ],
+      "uplift": 7.069119365665433,
+      "uplift_ci": [
+        6.697194523929384,
+        7.442340662181923
+      ]
+    },
+    "identity_E3v_minus_weighted_sum": 8.881784197001252e-16,
+    "gap_v_minus_p": 0.13552582854951623,
+    "gap_v_minus_p_cov_form": 0.13552582854951617,
+    "gap_r_minus_p": 0.045648621532136,
+    "gap_r_minus_p_cov_form": 0.045648621532136134,
+    "gap_v_minus_r": 0.08987720701738022,
+    "spearman_weight_v_vs_slope": 0.08440248154677667,
+    "spearman_rows_vs_slope": -0.009994722609344503,
+    "weight_v_share_top10pct_products": 0.625909915754892,
+    "rows_share_top10pct_products": 0.43845115679917757,
+    "E3v_linear_partialling_diagnostic": 0.8141428591815847
+  },
+  "E4": {
+    "median_tau": 0.5968834582975197,
+    "median_ci": [
+      0.5668998486586811,
+      0.6267202554344258
+    ],
+    "median_uplift": 6.150567231935122,
+    "median_uplift_ci": [
+      5.83276619405626,
+      6.467759490722891
+    ],
+    "uplift_quantiles_5_25_50_75_95": [
+      -6.983628932257135,
+      1.402855707824635,
+      6.150570183752624,
+      11.470181595296598,
+      27.88043225670668
+    ],
+    "n_positive": 424,
+    "n_ci_pos": 367,
+    "n_ci_neg": 43,
+    "n_hc1": 87
+  },
+  "H4": {
+    "products_compared": 522,
+    "spearman": 0.4776760722518554,
+    "pearson": 0.47604831989275426,
+    "top12_overlap": 3,
+    "top12_overlap_expected_by_chance": 0.27586206896551724,
+    "top12_overlap_p_hypergeom": 0.0018246640644089208,
+    "top12_common": [
+      3,
+      481,
+      546
+    ],
+    "c_descriptive": {
+      "top12_median_uplift": 48.6139404201766,
+      "all_mean_uplift": 7.652991513402092,
+      "ratio": 6.352279410612539,
+      "top12_products": [
+        280,
+        3,
+        481,
+        2,
+        683,
+        306,
+        829,
+        413,
+        439,
+        227,
+        656,
+        546
+      ]
+    }
+  },
+  "no_activity": {
+    "E3v": {
+      "tau": 0.7210940843751241,
+      "se": 0.006990962503211368,
+      "ci": [
+        0.7073917978688299,
+        0.7347963708814184
+      ],
+      "uplift": 7.477292685802972,
+      "uplift_ci": [
+        7.330125069740712,
+        7.624662093367873
+      ]
+    },
+    "E3r": {
+      "tau": 0.7221050480742941,
+      "se": 0.007746393426780442,
+      "ci": [
+        0.7069221169578044,
+        0.7372879791907838
+      ],
+      "uplift": 7.488158799195066,
+      "uplift_ci": [
+        7.325084097031742,
+        7.65148128461155
+      ]
+    },
+    "E3p": {
+      "tau": 0.7248752864015635,
+      "se": 0.012748061846228839,
+      "ci": [
+        0.699889085182955,
+        0.749861487620172
+      ],
+      "uplift": 7.517939705738352,
+      "uplift_ci": [
+        7.24962856153164,
+        7.786922095813886
+      ]
+    },
+    "identity_E3v_minus_weighted_sum": 1.1102230246251565e-16,
+    "gap_v_minus_p": -0.0037812020264393897,
+    "gap_v_minus_p_cov_form": -0.0037812020264393065,
+    "gap_r_minus_p": -0.002770238327269414,
+    "gap_r_minus_p_cov_form": -0.0027702383272693656,
+    "gap_v_minus_r": -0.0010109636991699755,
+    "spearman_weight_v_vs_slope": -0.007513913870235751,
+    "spearman_rows_vs_slope": -0.05066172586123669,
+    "weight_v_share_top10pct_products": 0.6148071344138769,
+    "rows_share_top10pct_products": 0.43845115679917757,
+    "spearman_slopes_main_vs_noact": 0.580035890460065
+  },
+  "decisions": {
+    "H1_E3v": true,
+    "H1_E3r": true,
+    "H1_E3p": true,
+    "H1_E4_median": true,
+    "H3_E3p_CI_overlaps_ch3": true,
+    "H4a_spearman_ge_0.5": false,
+    "H4b_top12_overlap_p_lt_0.05": true
+  },
+  "checks": [
+    {
+      "check": "rows",
+      "value": 4394583,
+      "expected": 4394583,
+      "pass": true
+    },
+    {
+      "check": "residual file aligned with sample (same order)",
+      "value": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "check": "products",
+      "value": 522,
+      "expected": 522,
+      "pass": true
+    },
+    {
+      "check": "Chapter 3 file: top 12 products, in order",
+      "value": [
+        3,
+        185,
+        182,
+        546,
+        4,
+        834,
+        835,
+        63,
+        832,
+        481,
+        144,
+        851
+      ],
+      "expected": [
+        3,
+        185,
+        182,
+        546,
+        4,
+        834,
+        835,
+        63,
+        832,
+        481,
+        144,
+        851
+      ],
+      "pass": true
+    }
+  ],
+  "minutes": 10.2,
+  "finished": "2026-10-23 22:46:08"
+}

@@ -1,0 +1,140 @@
+ch6_10_ablationB_semisynth_v2.py   started 2026-10-25 19:10:54   replications 30, subsamples 200
+
+==============================================================================
+1. DATA, COVARIATES AND WINDOWS (as script 09)
+==============================================================================
+  [PASS] S6 rows: 4394583   (expected 4394583)
+  [PASS] covariates (Chapter 4): 45   (expected 45)
+  [PASS] windows: 13   (expected 13)
+  [PASS] windows are contiguous in stream order: 0   (expected 0)
+  4,394,583 events in 13 windows; covariates standardised with W1's means and SDs (as script 09)
+
+==============================================================================
+2. SYNTHETIC OUTCOME: f = product + store effects + linear covariates, fitted on all real control rows
+==============================================================================
+  covariates in f: 17 of 45; control rows 2,143,669; R2 of f on control rows 0.577; residual SD 0.243
+  synthetic outcomes: 4,394,583 x 30 (0.53 GB); the same noise draws in all three conditions
+
+==============================================================================
+3. SHARED PIECES (depend only on X and T): propensity models, sums for the ridge fits, common sets
+==============================================================================
+  13 window, 11 expanding and 60 cross-fit propensity models; sums for the ridge fits (193 s)
+  P4 propensity decisions (shared): end of W2: refit (+3.55%), end of W3: refit (+7.52%), end of W4: refit (+3.80%), end of W5: refit (+6.83%), end of W6: refit (+6.86%), end of W7: refit (+7.33%), end of W8: refit (+7.02%), end of W9: refit (+3.19%), end of W10: refit (+5.40%), end of W11: refit (+6.48%), end of W12: refit (+5.84%)
+
+==============================================================================
+5. CHECKS: stats-based ridge and vectorised detector = single-replication versions (condition b, replication 0)
+==============================================================================
+  [PASS] ridge on W6 = scikit-learn Ridge (largest |difference|): 9.063840789719224e-08   (expected 0.0 +/- 1e-06)
+  [PASS] W6 -> W7 label signal, vectorised = single: False   (expected False)
+  [PASS] W6 -> W7 residual mean change, vectorised = single (|difference|): 5.7322768032275206e-08   (expected 0.0 +/- 1e-06)
+  condition b, replication 0, W6 -> W7: residual mean change +0.2985, label threshold 0.5450
+
+==============================================================================
+6. CONDITION a_null: tau 0.15 -> 0.15, level shift +0.00 from W7
+==============================================================================
+  W1  -> W2  full size: covariate signal fired; label fired in 0% of reps; residual mean change -0.0125 (threshold 0.552); diagnoses covariate 100%
+  W2  -> W3  full size: covariate signal fired; label fired in 0% of reps; residual mean change +0.0038 (threshold 0.547); diagnoses covariate 100%
+  W3  -> W4  full size: covariate signal fired; label fired in 0% of reps; residual mean change -0.0037 (threshold 0.545); diagnoses covariate 100%
+  W4  -> W5  full size: covariate signal fired; label fired in 0% of reps; residual mean change -0.0042 (threshold 0.545); diagnoses covariate 100%
+  W5  -> W6  full size: covariate signal fired; label fired in 0% of reps; residual mean change -0.0018 (threshold 0.545); diagnoses covariate 100%
+  W6  -> W7  full size: covariate signal fired; label fired in 0% of reps; residual mean change -0.0013 (threshold 0.545); diagnoses covariate 100%
+  W7  -> W8  full size: covariate signal fired; label fired in 0% of reps; residual mean change +0.0002 (threshold 0.545); diagnoses covariate 100%
+  W8  -> W9  full size: covariate signal fired; label fired in 0% of reps; residual mean change +0.0002 (threshold 0.544); diagnoses covariate 100%
+  W9  -> W10 full size: covariate signal fired; label fired in 0% of reps; residual mean change -0.0019 (threshold 0.545); diagnoses covariate 100%
+  W10 -> W11 full size: covariate signal fired; label fired in 0% of reps; residual mean change -0.0042 (threshold 0.547); diagnoses covariate 100%
+  W11 -> W12 full size: covariate signal fired; label fired in 0% of reps; residual mean change +0.0051 (threshold 0.548); diagnoses covariate 100%
+  W12 -> W13 full size: covariate signal fired; label fired in 0% of reps; residual mean change -0.0001 (threshold 0.549); diagnoses covariate 100%
+  (343 s)
+
+==============================================================================
+6. CONDITION b_label: tau 0.15 -> 0.15, level shift +0.30 from W7
+==============================================================================
+  W1  -> W2  full size: covariate signal fired; label fired in 0% of reps; residual mean change -0.0125 (threshold 0.552); diagnoses covariate 100%
+  W2  -> W3  full size: covariate signal fired; label fired in 0% of reps; residual mean change +0.0038 (threshold 0.547); diagnoses covariate 100%
+  W3  -> W4  full size: covariate signal fired; label fired in 0% of reps; residual mean change -0.0037 (threshold 0.545); diagnoses covariate 100%
+  W4  -> W5  full size: covariate signal fired; label fired in 0% of reps; residual mean change -0.0042 (threshold 0.545); diagnoses covariate 100%
+  W5  -> W6  full size: covariate signal fired; label fired in 0% of reps; residual mean change -0.0018 (threshold 0.545); diagnoses covariate 100%
+  W6  -> W7  full size: covariate signal fired; label fired in 0% of reps; residual mean change +0.2987 (threshold 0.545); diagnoses covariate 100%
+  W7  -> W8  full size: covariate signal fired; label fired in 0% of reps; residual mean change +0.0002 (threshold 0.545); diagnoses covariate 100%
+  W8  -> W9  full size: covariate signal fired; label fired in 0% of reps; residual mean change +0.0002 (threshold 0.544); diagnoses covariate 100%
+  W9  -> W10 full size: covariate signal fired; label fired in 0% of reps; residual mean change -0.0019 (threshold 0.545); diagnoses covariate 100%
+  W10 -> W11 full size: covariate signal fired; label fired in 0% of reps; residual mean change -0.0042 (threshold 0.547); diagnoses covariate 100%
+  W11 -> W12 full size: covariate signal fired; label fired in 0% of reps; residual mean change +0.0051 (threshold 0.548); diagnoses covariate 100%
+  W12 -> W13 full size: covariate signal fired; label fired in 0% of reps; residual mean change -0.0001 (threshold 0.549); diagnoses covariate 100%
+  (787 s)
+
+==============================================================================
+6. CONDITION c_effect: tau 0.15 -> 0.05, level shift +0.00 from W7
+==============================================================================
+  W1  -> W2  full size: covariate signal fired; label fired in 0% of reps; residual mean change -0.0125 (threshold 0.552); diagnoses covariate 100%
+  W2  -> W3  full size: covariate signal fired; label fired in 0% of reps; residual mean change +0.0038 (threshold 0.547); diagnoses covariate 100%
+  W3  -> W4  full size: covariate signal fired; label fired in 0% of reps; residual mean change -0.0037 (threshold 0.545); diagnoses covariate 100%
+  W4  -> W5  full size: covariate signal fired; label fired in 0% of reps; residual mean change -0.0042 (threshold 0.545); diagnoses covariate 100%
+  W5  -> W6  full size: covariate signal fired; label fired in 0% of reps; residual mean change -0.0018 (threshold 0.545); diagnoses covariate 100%
+  W6  -> W7  full size: covariate signal fired; label fired in 0% of reps; residual mean change -0.0527 (threshold 0.545); diagnoses covariate 100%
+  W7  -> W8  full size: covariate signal fired; label fired in 0% of reps; residual mean change +0.0002 (threshold 0.545); diagnoses covariate 100%
+  W8  -> W9  full size: covariate signal fired; label fired in 0% of reps; residual mean change +0.0002 (threshold 0.544); diagnoses covariate 100%
+  W9  -> W10 full size: covariate signal fired; label fired in 0% of reps; residual mean change -0.0019 (threshold 0.545); diagnoses covariate 100%
+  W10 -> W11 full size: covariate signal fired; label fired in 0% of reps; residual mean change -0.0042 (threshold 0.547); diagnoses covariate 100%
+  W11 -> W12 full size: covariate signal fired; label fired in 0% of reps; residual mean change +0.0051 (threshold 0.548); diagnoses covariate 100%
+  W12 -> W13 full size: covariate signal fired; label fired in 0% of reps; residual mean change -0.0001 (threshold 0.549); diagnoses covariate 100%
+  (315 s)
+
+==============================================================================
+7. ACCURACY OF THE WEEKLY EFFECT ESTIMATE (MAE against the truth, common set)
+==============================================================================
+  a_null:
+    P0       : W2-W6 MAE 0.0169 (bias +0.0118) | W7-W13 MAE 0.0110 (bias -0.0047)
+    P1       : W2-W6 MAE 0.0173 (bias +0.0082) | W7-W13 MAE 0.0111 (bias -0.0043)
+    P2       : W2-W6 MAE 0.0210 (bias +0.0049) | W7-W13 MAE 0.0141 (bias +0.0058)
+    P3       : W2-W6 MAE 0.0207 (bias +0.0030) | W7-W13 MAE 0.0187 (bias -0.0061)
+    P3s      : W2-W6 MAE 0.0199 (bias +0.0033) | W7-W13 MAE 0.0149 (bias +0.0016)
+    P4       : W2-W6 MAE 0.0202 (bias +0.0037) | W7-W13 MAE 0.0150 (bias -0.0013)
+    in-window: W2-W6 MAE 0.0097 (bias +0.0033) | W7-W13 MAE 0.0106 (bias -0.0001)
+  b_label:
+    P0       : W2-W6 MAE 0.0169 (bias +0.0118) | W7-W13 MAE 0.0528 (bias +0.0199)
+    P1       : W2-W6 MAE 0.0173 (bias +0.0082) | W7-W13 MAE 0.0189 (bias +0.0134)
+    P2       : W2-W6 MAE 0.0210 (bias +0.0049) | W7-W13 MAE 0.0239 (bias +0.0156)
+    P3       : W2-W6 MAE 0.0207 (bias +0.0030) | W7-W13 MAE 0.0713 (bias +0.0595)
+    P3s      : W2-W6 MAE 0.0199 (bias +0.0033) | W7-W13 MAE 0.0365 (bias +0.0301)
+    P4       : W2-W6 MAE 0.0202 (bias +0.0037) | W7-W13 MAE 0.0220 (bias +0.0132)
+    in-window: W2-W6 MAE 0.0097 (bias +0.0033) | W7-W13 MAE 0.0106 (bias -0.0001)
+  c_effect:
+    P0       : W2-W6 MAE 0.0169 (bias +0.0118) | W7-W13 MAE 0.0215 (bias -0.0213)
+    P1       : W2-W6 MAE 0.0173 (bias +0.0082) | W7-W13 MAE 0.0174 (bias -0.0133)
+    P2       : W2-W6 MAE 0.0210 (bias +0.0049) | W7-W13 MAE 0.0145 (bias +0.0011)
+    P3       : W2-W6 MAE 0.0207 (bias +0.0030) | W7-W13 MAE 0.0325 (bias -0.0286)
+    P3s      : W2-W6 MAE 0.0199 (bias +0.0033) | W7-W13 MAE 0.0246 (bias -0.0083)
+    P4       : W2-W6 MAE 0.0202 (bias +0.0037) | W7-W13 MAE 0.0177 (bias -0.0013)
+    in-window: W2-W6 MAE 0.0097 (bias +0.0033) | W7-W13 MAE 0.0106 (bias -0.0001)
+
+==============================================================================
+8. OUTCOME-MODEL REFITS AFTER THE SHIFT
+==============================================================================
+  a_null    P3 : refits the outcome model at the end of W7 in 0% of reps; at least once at the end of W7-W12 in 0%; at least once at the end of W2-W6 in 0%
+  a_null    P3s: refits the outcome model at the end of W7 in 0% of reps; at least once at the end of W7-W12 in 100%; at least once at the end of W2-W6 in 100%
+  a_null    P4 : refits the outcome model at the end of W7 in 0% of reps; at least once at the end of W7-W12 in 20%; at least once at the end of W2-W6 in 100%
+  b_label   P3 : refits the outcome model at the end of W7 in 0% of reps; at least once at the end of W7-W12 in 0%; at least once at the end of W2-W6 in 0%
+  b_label   P3s: refits the outcome model at the end of W7 in 0% of reps; at least once at the end of W7-W12 in 100%; at least once at the end of W2-W6 in 100%
+  b_label   P4 : refits the outcome model at the end of W7 in 100% of reps; at least once at the end of W7-W12 in 100%; at least once at the end of W2-W6 in 100%
+  c_effect  P3 : refits the outcome model at the end of W7 in 0% of reps; at least once at the end of W7-W12 in 0%; at least once at the end of W2-W6 in 0%
+  c_effect  P3s: refits the outcome model at the end of W7 in 0% of reps; at least once at the end of W7-W12 in 100%; at least once at the end of W2-W6 in 100%
+  c_effect  P4 : refits the outcome model at the end of W7 in 100% of reps; at least once at the end of W7-W12 in 100%; at least once at the end of W2-W6 in 100%
+
+==============================================================================
+9. PRE-REGISTERED DECISIONS
+==============================================================================
+  HB5: in (b), P3 refits the outcome model at the end of W7 in 0% of reps -> NOT SUPPORTED
+  HB6 (b_label): P3 post-shift MAE 0.0713 vs P0 0.0528 -> no
+  HB7 (b_label): P3 0.0713 vs 1.10 x P2 = 0.0263 -> no
+  HB6 (c_effect): P3 post-shift MAE 0.0325 vs P0 0.0215 -> no
+  HB7 (c_effect): P3 0.0325 vs 1.10 x P2 = 0.0160 -> no
+  HB8: in (b), P4 refits the outcome model at the end of W7 in 100% of reps -> SUPPORTED
+  HB9 (b_label): P4 0.0220 vs 1.10 x P2 = 0.0263 -> yes
+  HB10 (b_label): P4 0.0220 vs P3 0.0713 -> yes
+  HB9 (c_effect): P4 0.0177 vs 1.10 x P2 = 0.0160 -> no
+  HB10 (c_effect): P4 0.0177 vs P3 0.0325 -> yes
+  HB9 overall: NOT SUPPORTED; HB10 overall: SUPPORTED
+  P4 outcome-model refits (share of the 11 decisions x replications): a_null 12%, b_label 27%, c_effect 27%; propensity refits 11 of 11
+  HB6 overall: NOT SUPPORTED; HB7 overall: NOT SUPPORTED
+Checks: 7 PASS, 0 FAIL. Run time 33.9 min. Send ch6_10_log.txt back.

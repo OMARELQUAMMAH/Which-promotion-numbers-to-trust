@@ -1,0 +1,68 @@
+ch6_02_fe_resid_v1.py   started 2026-10-23 22:20:58
+
+==============================================================================
+1. LOAD ch6_sample.parquet
+==============================================================================
+Loaded 4,394,583 rows in 3 s
+  [PASS] rows: 4.39458e+06   (expected 4394583)
+Fixed effects: 522 products, 898 stores, 90 dates
+  [PASS] products: 522   (expected 522)
+  [PASS] stores: 898   (expected 898)
+  [PASS] dates: 90   (expected 90)
+
+==============================================================================
+2. REMOVE PRODUCT, STORE AND DATE MEANS
+==============================================================================
+  Y               :  106 sweeps, largest remaining mean 1.19e-09, SD 0.3839 -> 0.2683 (48.8% of variance kept)  43.4 s
+  D               :   78 sweeps, largest remaining mean 1.03e-09, SD 0.1150 -> 0.0874 (57.7% of variance kept)  31.2 s
+  T               :   95 sweeps, largest remaining mean 1.32e-09, SD 0.4999 -> 0.4096 (67.2% of variance kept)  37.1 s
+  T10             :   87 sweeps, largest remaining mean 1.28e-09, SD 0.4778 -> 0.3790 (62.9% of variance kept)  33.7 s
+  sale_amount     :  109 sweeps, largest remaining mean 1.96e-09, SD 1.0432 -> 0.7187 (47.5% of variance kept)  41.7 s
+  precpt          :  117 sweeps, largest remaining mean 4.06e-09, SD 3.6645 -> 2.1112 (33.2% of variance kept)  46.1 s
+  avg_temperature :  116 sweeps, largest remaining mean 4.15e-09, SD 3.5879 -> 0.7924 (4.9% of variance kept)  47.0 s
+  avg_humidity    :  103 sweeps, largest remaining mean 1.04e-08, SD 9.9470 -> 2.4669 (6.2% of variance kept)  40.4 s
+  avg_wind_level  :  104 sweeps, largest remaining mean 1.22e-09, SD 0.3849 -> 0.2161 (31.5% of variance kept)  40.5 s
+  activity_flag   :   81 sweeps, largest remaining mean 1.44e-09, SD 0.4847 -> 0.3918 (65.3% of variance kept)  32.4 s
+  holiday_flag    :   27 sweeps, largest remaining mean 1.38e-09, SD 0.4752 -> 0.0000 (0.0% of variance kept)  10.3 s
+Largest remaining group mean over all variables (scaled): 9.71e-10
+  [PASS] all variables converged (largest scaled group mean < 1e-9): 1   (expected 1.0)
+  [PASS] SD of D before fixed effects: 0.115011   (expected 0.115)
+  [PASS] SD of D after fixed effects: 0.0873557   (expected 0.0874)
+  [APPROX-OK] holiday_flag removed by the date fixed effect (SD after): 9.24892e-10   (expected 0.0)
+
+==============================================================================
+3. CHECK AGAINST CHAPTER 3 (A12 weather diagnostic, fixest)
+==============================================================================
+depth on weather | product + store + date FE:
+    avg_temperature  coef +0.001339  store-clustered t +4.64
+    avg_humidity     coef -0.000493  store-clustered t -4.54
+    precpt           coef +0.001172  store-clustered t +13.49
+    avg_wind_level   coef -0.000934  store-clustered t -2.83
+  [PASS] A12 depth: coefficient avg_temperature: 0.00133948   (expected 0.001339)
+  [PASS] A12 depth: coefficient avg_humidity: -0.000492563   (expected -0.000493)
+  [PASS] A12 depth: coefficient precpt: 0.00117174   (expected 0.001172)
+  [PASS] A12 depth: coefficient avg_wind_level: -0.000933722   (expected -0.000934)
+  [APPROX-OK] A12 depth: clustered t avg_temperature: 4.64445   (expected 4.64)
+  [APPROX-OK] A12 depth: clustered t avg_humidity: -4.54196   (expected -4.54)
+  [APPROX-OK] A12 depth: clustered t precpt: 13.4914   (expected 13.49)
+  [APPROX-OK] A12 depth: clustered t avg_wind_level: -2.82774   (expected -2.83)
+  [PASS] A12 depth: within R2: 0.000868327   (expected 0.00087)
+  [APPROX-OK] A12 depth: joint F (clustered): 80.5669   (expected 80.57)
+log sales on weather | product + store + date FE:
+    avg_temperature  coef +0.000364  store-clustered t +0.51
+    avg_humidity     coef +0.000540  store-clustered t +3.06
+    precpt           coef +0.001927  store-clustered t +11.46
+    avg_wind_level   coef -0.003580  store-clustered t -2.86
+  [PASS] A12 log sales: within R2: 0.000331739   (expected 0.00033)
+  [APPROX-OK] A12 log sales: joint F (clustered): 87.496   (expected 87.5)
+
+==============================================================================
+4. SAVE
+==============================================================================
+Saved ch6_02_fe_residuals.parquet: 4,394,583 rows, columns ['order', 'r_Y', 'r_D', 'r_T', 'r_T10', 'r_sale_amount', 'r_precpt', 'r_avg_temperature', 'r_avg_humidity', 'r_avg_wind_level', 'r_activity_flag', 'r_holiday_flag']
+
+==============================================================================
+SUMMARY
+==============================================================================
+Checks: {'pass': 13, 'fail': 0, 'approx_ok': 7, 'approx_diff': 0}
+Send ch6_02_log.txt back for checking.

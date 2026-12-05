@@ -1,0 +1,771 @@
+{
+  "script": "ch6_11b_targeting_estimability_v1.py",
+  "status": "EXPLORATORY (declared in prereg section 12 before running; does not change HT1-HT3)",
+  "started": "2026-10-26 01:50:51",
+  "machine": {
+    "platform": "Windows-11-10.0.22631-SP0",
+    "python": "3.12.7",
+    "pandas": "2.2.2",
+    "numpy": "1.26.4"
+  },
+  "rounds": {
+    "1": {
+      "test_rows": 1513641,
+      "products_estimable": 489,
+      "products_not_estimable": 33,
+      "extra_all": -122480.54557105259,
+      "extra_not_estimable": -94383.40112304175,
+      "k": {
+        "51": {
+          "registered": {
+            "EV": -130464.47242025158,
+            "E": 65916.69323370482,
+            "V": -231489.4412500333,
+            "random_mean": -11601.805942076237,
+            "random_p97_5": 76053.10306659953
+          },
+          "non_estimable_in_set": {
+            "EV": {
+              "count": 2,
+              "extra": 2825.0458490270553,
+              "products": [
+                2,
+                535
+              ]
+            },
+            "E": {
+              "count": 4,
+              "extra": 4955.707608290199,
+              "products": [
+                2,
+                97,
+                141,
+                243
+              ]
+            },
+            "V": {
+              "count": 1,
+              "extra": -85611.77605596428,
+              "products": [
+                783
+              ]
+            }
+          },
+          "non_estimable_as_zero": {
+            "EV": {
+              "extra": -133289.51826927863,
+              "ci": [
+                -410142.75021198357,
+                26731.83255489042
+              ]
+            },
+            "E": {
+              "extra": 60960.985625414614,
+              "ci": [
+                55805.33496048941,
+                69505.13689376769
+              ]
+            },
+            "V": {
+              "extra": -145877.665194069,
+              "ci": [
+                -425807.7169391248,
+                15620.809532435911
+              ]
+            },
+            "random": {
+              "mean": -4229.294111172654,
+              "p2_5": -224721.97442266718,
+              "p97_5": 73217.57748186798
+            },
+            "differences": {
+              "EV-E": {
+                "diff": -194250.50389469325,
+                "ci": [
+                  -468828.6714204228,
+                  -35831.62897986666
+                ]
+              },
+              "EV-V": {
+                "diff": 12588.146924790373,
+                "ci": [
+                  3125.4748003676386,
+                  23017.90525171907
+                ]
+              }
+            }
+          }
+        },
+        "26": {
+          "registered": {
+            "EV": 66286.8342356699,
+            "E": 48077.29815930926,
+            "V": 73897.73289621423,
+            "random_mean": -3324.3121697861116,
+            "random_p97_5": 61259.48406849915
+          },
+          "non_estimable_in_set": {
+            "EV": {
+              "count": 0,
+              "extra": 0.0,
+              "products": []
+            },
+            "E": {
+              "count": 3,
+              "extra": 4727.058004751143,
+              "products": [
+                2,
+                97,
+                141
+              ]
+            },
+            "V": {
+              "count": 0,
+              "extra": 0.0,
+              "products": []
+            }
+          },
+          "non_estimable_as_zero": {
+            "EV": {
+              "extra": 66286.8342356699,
+              "ci": [
+                51013.91639489459,
+                81390.57939605051
+              ]
+            },
+            "E": {
+              "extra": 43350.24015455812,
+              "ci": [
+                39188.59718414452,
+                51047.74808246436
+              ]
+            },
+            "V": {
+              "extra": 73897.73289621423,
+              "ci": [
+                56189.334195939955,
+                89660.1334011093
+              ]
+            },
+            "random": {
+              "mean": 1978.561648911095,
+              "p2_5": -220301.8059402543,
+              "p97_5": 60271.833140919
+            },
+            "differences": {
+              "EV-E": {
+                "diff": 22936.594081111776,
+                "ci": [
+                  6546.597394783988,
+                  37169.05848006542
+                ]
+              },
+              "EV-V": {
+                "diff": -7610.898660544335,
+                "ci": [
+                  -15629.598176462277,
+                  1243.5277881965915
+                ]
+              }
+            }
+          }
+        },
+        "102": {
+          "registered": {
+            "EV": -166823.25506979227,
+            "E": 103322.83819722872,
+            "V": -210478.3057567043,
+            "random_mean": -20923.438355593986,
+            "random_p97_5": 108134.26634778897
+          },
+          "non_estimable_in_set": {
+            "EV": {
+              "count": 5,
+              "extra": -72140.63000194498,
+              "products": [
+                2,
+                411,
+                535,
+                783,
+                797
+              ]
+            },
+            "E": {
+              "count": 7,
+              "extra": -75.12175280050133,
+              "products": [
+                2,
+                97,
+                141,
+                243,
+                280,
+                311,
+                535
+              ]
+            },
+            "V": {
+              "count": 3,
+              "extra": -104267.80516362053,
+              "products": [
+                223,
+                411,
+                783
+              ]
+            }
+          },
+          "non_estimable_as_zero": {
+            "EV": {
+              "extra": -94682.6250678473,
+              "ci": [
+                -372816.8790475349,
+                63610.17477944241
+              ]
+            },
+            "E": {
+              "extra": 103397.95995002921,
+              "ci": [
+                97114.9127142487,
+                112966.14568245587
+              ]
+            },
+            "V": {
+              "extra": -106210.5005930838,
+              "ci": [
+                -386706.50524429185,
+                54645.41008450829
+              ]
+            },
+            "random": {
+              "mean": -1755.854811609107,
+              "p2_5": -214187.60664715446,
+              "p97_5": 103920.6965370789
+            },
+            "differences": {
+              "EV-E": {
+                "diff": -198080.58501787652,
+                "ci": [
+                  -473691.64482299436,
+                  -38009.08776723783
+                ]
+              },
+              "EV-V": {
+                "diff": 11527.875525236494,
+                "ci": [
+                  3817.544452379162,
+                  18910.439140715043
+                ]
+              }
+            }
+          }
+        }
+      },
+      "secondary_k51": {
+        "registered": {
+          "EV": 259269.21302703014,
+          "E": 161310.30625416865,
+          "V": 228187.2287999466
+        },
+        "non_estimable_as_zero": {
+          "EV": 257175.63171348107,
+          "E": 158977.26204641734,
+          "V": 228187.2287999466
+        }
+      }
+    },
+    "2": {
+      "test_rows": 1220734,
+      "products_estimable": 475,
+      "products_not_estimable": 47,
+      "extra_all": 223422.10810061634,
+      "extra_not_estimable": -20331.719868868644,
+      "k": {
+        "51": {
+          "registered": {
+            "EV": 179502.40267296133,
+            "E": 78806.73219635132,
+            "V": 140932.47940529935,
+            "random_mean": 22129.83463213173,
+            "random_p97_5": 66252.67552596888
+          },
+          "non_estimable_in_set": {
+            "EV": {
+              "count": 1,
+              "extra": 9637.75234408497,
+              "products": [
+                638
+              ]
+            },
+            "E": {
+              "count": 3,
+              "extra": 10111.264881955685,
+              "products": [
+                141,
+                243,
+                638
+              ]
+            },
+            "V": {
+              "count": 2,
+              "extra": 15337.297019447404,
+              "products": [
+                638,
+                783
+              ]
+            }
+          },
+          "non_estimable_as_zero": {
+            "EV": {
+              "extra": 169864.65032887636,
+              "ci": [
+                158620.84915771574,
+                178994.03482618602
+              ]
+            },
+            "E": {
+              "extra": 68695.46731439565,
+              "ci": [
+                65076.36265875774,
+                72317.94271497909
+              ]
+            },
+            "V": {
+              "extra": 125595.18238585196,
+              "ci": [
+                115855.54484559635,
+                133170.3567202911
+              ]
+            },
+            "random": {
+              "mean": 24103.393283926496,
+              "p2_5": 5113.634103346693,
+              "p97_5": 67109.79239038561
+            },
+            "differences": {
+              "EV-E": {
+                "diff": 101169.18301448072,
+                "ci": [
+                  92156.9282481404,
+                  108350.33438483585
+                ]
+              },
+              "EV-V": {
+                "diff": 44269.4679430244,
+                "ci": [
+                  38077.364377661994,
+                  50211.770291041415
+                ]
+              }
+            }
+          }
+        },
+        "26": {
+          "registered": {
+            "EV": 134605.9477914064,
+            "E": 60743.24490052436,
+            "V": 120779.87738614879,
+            "random_mean": 10757.31624098295,
+            "random_p97_5": 50272.860067156784
+          },
+          "non_estimable_in_set": {
+            "EV": {
+              "count": 1,
+              "extra": 9637.75234408497,
+              "products": [
+                638
+              ]
+            },
+            "E": {
+              "count": 1,
+              "extra": 262.7688159931877,
+              "products": [
+                141
+              ]
+            },
+            "V": {
+              "count": 0,
+              "extra": 0.0,
+              "products": []
+            }
+          },
+          "non_estimable_as_zero": {
+            "EV": {
+              "extra": 124968.1954473214,
+              "ci": [
+                117328.12615019585,
+                132142.03899405658
+              ]
+            },
+            "E": {
+              "extra": 60480.47608453117,
+              "ci": [
+                57034.73602319453,
+                63862.815358114334
+              ]
+            },
+            "V": {
+              "extra": 120779.87738614879,
+              "ci": [
+                112465.22963652817,
+                127829.43170786518
+              ]
+            },
+            "random": {
+              "mean": 12542.878793690197,
+              "p2_5": -835.0548924032046,
+              "p97_5": 49846.39606128931
+            },
+            "differences": {
+              "EV-E": {
+                "diff": 64487.71936279023,
+                "ci": [
+                  58885.28763550103,
+                  70216.86048579159
+                ]
+              },
+              "EV-V": {
+                "diff": 4188.318061172613,
+                "ci": [
+                  -370.8656409323297,
+                  9126.658257762365
+                ]
+              }
+            }
+          }
+        },
+        "102": {
+          "registered": {
+            "EV": 227452.56004390048,
+            "E": 106746.77837672949,
+            "V": 182126.57575293802,
+            "random_mean": 44281.98877394514,
+            "random_p97_5": 97130.55853400397
+          },
+          "non_estimable_in_set": {
+            "EV": {
+              "count": 3,
+              "extra": 13657.003728767548,
+              "products": [
+                638,
+                783,
+                797
+              ]
+            },
+            "E": {
+              "count": 4,
+              "extra": 3437.01263272307,
+              "products": [
+                126,
+                141,
+                243,
+                638
+              ]
+            },
+            "V": {
+              "count": 3,
+              "extra": 14933.841639976183,
+              "products": [
+                136,
+                638,
+                783
+              ]
+            }
+          },
+          "non_estimable_as_zero": {
+            "EV": {
+              "extra": 213795.55631513288,
+              "ci": [
+                200694.2367298322,
+                224669.36983965943
+              ]
+            },
+            "E": {
+              "extra": 103309.7657440064,
+              "ci": [
+                97174.38038121678,
+                108371.67492198285
+              ]
+            },
+            "V": {
+              "extra": 167192.73411296183,
+              "ci": [
+                155314.44536734905,
+                176671.42822274964
+              ]
+            },
+            "random": {
+              "mean": 47401.02653626585,
+              "p2_5": 16260.002414088327,
+              "p97_5": 94541.5446863207
+            },
+            "differences": {
+              "EV-E": {
+                "diff": 110485.79057112648,
+                "ci": [
+                  102226.69578913605,
+                  117911.35830156648
+                ]
+              },
+              "EV-V": {
+                "diff": 46602.82220217105,
+                "ci": [
+                  40395.06742476346,
+                  52717.21586659446
+                ]
+              }
+            }
+          }
+        }
+      },
+      "secondary_k51": {
+        "registered": {
+          "EV": 512057.21533123835,
+          "E": 419491.9331055749,
+          "V": 528096.2264561943
+        },
+        "non_estimable_as_zero": {
+          "EV": 505718.70925674814,
+          "E": 417694.1883874541,
+          "V": 524358.0549737797
+        }
+      }
+    }
+  },
+  "checks": [
+    {
+      "check": "S6 rows",
+      "value": 4394583,
+      "expected": 4394583,
+      "pass": true
+    },
+    {
+      "check": "round 1: fixed-effect demeaning converged",
+      "value": 1,
+      "expected": 1,
+      "pass": true
+    },
+    {
+      "check": "round 1, k = 51: EV extra units = script 11",
+      "value": -130464.5,
+      "expected": -130464.5,
+      "pass": true
+    },
+    {
+      "check": "round 1, k = 51: E extra units = script 11",
+      "value": 65916.7,
+      "expected": 65916.7,
+      "pass": true
+    },
+    {
+      "check": "round 1, k = 51: V extra units = script 11",
+      "value": -231489.4,
+      "expected": -231489.4,
+      "pass": true
+    },
+    {
+      "check": "round 1, k = 51: random mean = script 11",
+      "value": -11601.8,
+      "expected": -11601.8,
+      "pass": true
+    },
+    {
+      "check": "round 1, k = 51: bootstrap CI of EV - E = script 11 (lower bound)",
+      "value": -467152.3,
+      "expected": -467152.3,
+      "pass": true
+    },
+    {
+      "check": "round 1, k = 26: EV extra units = script 11",
+      "value": 66286.8,
+      "expected": 66286.8,
+      "pass": true
+    },
+    {
+      "check": "round 1, k = 26: E extra units = script 11",
+      "value": 48077.3,
+      "expected": 48077.3,
+      "pass": true
+    },
+    {
+      "check": "round 1, k = 26: V extra units = script 11",
+      "value": 73897.7,
+      "expected": 73897.7,
+      "pass": true
+    },
+    {
+      "check": "round 1, k = 26: random mean = script 11",
+      "value": -3324.3,
+      "expected": -3324.3,
+      "pass": true
+    },
+    {
+      "check": "round 1, k = 26: bootstrap CI of EV - E = script 11 (lower bound)",
+      "value": -116.0,
+      "expected": -116.0,
+      "pass": true
+    },
+    {
+      "check": "round 1, k = 102: EV extra units = script 11",
+      "value": -166823.3,
+      "expected": -166823.3,
+      "pass": true
+    },
+    {
+      "check": "round 1, k = 102: E extra units = script 11",
+      "value": 103322.8,
+      "expected": 103322.8,
+      "pass": true
+    },
+    {
+      "check": "round 1, k = 102: V extra units = script 11",
+      "value": -210478.3,
+      "expected": -210478.3,
+      "pass": true
+    },
+    {
+      "check": "round 1, k = 102: random mean = script 11",
+      "value": -20923.4,
+      "expected": -20923.4,
+      "pass": true
+    },
+    {
+      "check": "round 1, k = 102: bootstrap CI of EV - E = script 11 (lower bound)",
+      "value": -540692.6,
+      "expected": -540692.6,
+      "pass": true
+    },
+    {
+      "check": "round 1: secondary (AIPW) EV extra units from ch6_11_products.csv = script 11",
+      "value": 259269.2,
+      "expected": 259269.2,
+      "pass": true
+    },
+    {
+      "check": "round 1: secondary (AIPW) E extra units from ch6_11_products.csv = script 11",
+      "value": 161310.3,
+      "expected": 161310.3,
+      "pass": true
+    },
+    {
+      "check": "round 1: secondary (AIPW) V extra units from ch6_11_products.csv = script 11",
+      "value": 228187.2,
+      "expected": 228187.2,
+      "pass": true
+    },
+    {
+      "check": "round 2: fixed-effect demeaning converged",
+      "value": 1,
+      "expected": 1,
+      "pass": true
+    },
+    {
+      "check": "round 2, k = 51: EV extra units = script 11",
+      "value": 179502.4,
+      "expected": 179502.4,
+      "pass": true
+    },
+    {
+      "check": "round 2, k = 51: E extra units = script 11",
+      "value": 78806.7,
+      "expected": 78806.7,
+      "pass": true
+    },
+    {
+      "check": "round 2, k = 51: V extra units = script 11",
+      "value": 140932.5,
+      "expected": 140932.5,
+      "pass": true
+    },
+    {
+      "check": "round 2, k = 51: random mean = script 11",
+      "value": 22129.8,
+      "expected": 22129.8,
+      "pass": true
+    },
+    {
+      "check": "round 2, k = 51: bootstrap CI of EV - E = script 11 (lower bound)",
+      "value": 91663.2,
+      "expected": 91663.2,
+      "pass": true
+    },
+    {
+      "check": "round 2, k = 26: EV extra units = script 11",
+      "value": 134605.9,
+      "expected": 134605.9,
+      "pass": true
+    },
+    {
+      "check": "round 2, k = 26: E extra units = script 11",
+      "value": 60743.2,
+      "expected": 60743.2,
+      "pass": true
+    },
+    {
+      "check": "round 2, k = 26: V extra units = script 11",
+      "value": 120779.9,
+      "expected": 120779.9,
+      "pass": true
+    },
+    {
+      "check": "round 2, k = 26: random mean = script 11",
+      "value": 10757.3,
+      "expected": 10757.3,
+      "pass": true
+    },
+    {
+      "check": "round 2, k = 26: bootstrap CI of EV - E = script 11 (lower bound)",
+      "value": 66950.2,
+      "expected": 66950.2,
+      "pass": true
+    },
+    {
+      "check": "round 2, k = 102: EV extra units = script 11",
+      "value": 227452.6,
+      "expected": 227452.6,
+      "pass": true
+    },
+    {
+      "check": "round 2, k = 102: E extra units = script 11",
+      "value": 106746.8,
+      "expected": 106746.8,
+      "pass": true
+    },
+    {
+      "check": "round 2, k = 102: V extra units = script 11",
+      "value": 182126.6,
+      "expected": 182126.6,
+      "pass": true
+    },
+    {
+      "check": "round 2, k = 102: random mean = script 11",
+      "value": 44282.0,
+      "expected": 44282.0,
+      "pass": true
+    },
+    {
+      "check": "round 2, k = 102: bootstrap CI of EV - E = script 11 (lower bound)",
+      "value": 107613.3,
+      "expected": 107613.3,
+      "pass": true
+    },
+    {
+      "check": "round 2: secondary (AIPW) EV extra units from ch6_11_products.csv = script 11",
+      "value": 512057.2,
+      "expected": 512057.2,
+      "pass": true
+    },
+    {
+      "check": "round 2: secondary (AIPW) E extra units from ch6_11_products.csv = script 11",
+      "value": 419491.9,
+      "expected": 419491.9,
+      "pass": true
+    },
+    {
+      "check": "round 2: secondary (AIPW) V extra units from ch6_11_products.csv = script 11",
+      "value": 528096.2,
+      "expected": 528096.2,
+      "pass": true
+    }
+  ],
+  "minutes": 5.4,
+  "finished": "2026-10-26 01:56:13"
+}

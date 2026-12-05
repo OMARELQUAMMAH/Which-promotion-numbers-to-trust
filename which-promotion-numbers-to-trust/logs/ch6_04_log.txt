@@ -1,0 +1,109 @@
+ch6_04_binary_batch_v1.py   started 2026-10-24 00:53:26   part: all   (sklearn 1.5.1, 8 CPUs)
+
+==============================================================================
+1. LOAD
+==============================================================================
+  [PASS] rows: 4394583   (expected 4394583)
+  [PASS] residual file aligned with sample (same order): True   (expected True)
+  [PASS] share treated T (%): 51.22   (expected 51.22)
+  [PASS] share treated T10 (%): 35.26   (expected 35.26)
+4,394,583 rows, 522 products, 898 stores, 90 days
+Store-grouped fold sizes for E1c (test rows; must equal script 03's): 879,099, 878,821, 878,739, 878,738, 879,186
+Random row fold sizes for AIPW (test rows): 878,917, 878,917, 878,917, 878,916, 878,916
+
+==============================================================================
+2. FEATURES
+==============================================================================
+  city: 18 levels (categorical)
+  cat1: 29 levels (categorical)
+  cat2: 71 levels (categorical)
+
+==============================================================================
+3. CROSS-FITTED AIPW, MAIN (any discount T, activity in)
+==============================================================================
+    fixed-effect encoding of Y, fold 1: 80 sweeps
+    fixed-effect encoding of T, fold 1: 70 sweeps
+  [main] fold 1/5: 3,515,666 train / 878,917 test rows, 229 s
+    fixed-effect encoding of Y, fold 2: 81 sweeps
+    fixed-effect encoding of T, fold 2: 70 sweeps
+  [main] fold 2/5: 3,515,666 train / 878,917 test rows, 270 s
+    fixed-effect encoding of Y, fold 3: 81 sweeps
+    fixed-effect encoding of T, fold 3: 70 sweeps
+  [main] fold 3/5: 3,515,666 train / 878,917 test rows, 297 s
+    fixed-effect encoding of Y, fold 4: 81 sweeps
+    fixed-effect encoding of T, fold 4: 70 sweeps
+  [main] fold 4/5: 3,515,667 train / 878,916 test rows, 243 s
+    fixed-effect encoding of Y, fold 5: 80 sweeps
+    fixed-effect encoding of T, fold 5: 70 sweeps
+  [main] fold 5/5: 3,515,667 train / 878,916 test rows, 241 s
+  [main] propensity: AUC (out of fold) 0.963; quantiles 1/5/25/50/75/95/99%: 0.015 / 0.024 / 0.108 / 0.395 / 0.988 / 0.998 / 0.999
+  [main] outside [0.01, 0.99]: 23.64%; overlap [0.1, 0.9]: 1,706,516 rows (38.8%)
+  [main] naive difference: all rows +0.1167; overlap rows +0.1482
+  [main] E1a ATE, all rows (clipped)           +0.1227 (SE 0.0008) [+0.1210, +0.1243] = +13.05% [+12.87, +13.23] 
+  [main] E1b ATE, overlap population           +0.1216 (SE 0.0010) [+0.1195, +0.1236] = +12.93% [+12.70, +13.16] 
+  saved ch6_04_scores_main.parquet
+
+==============================================================================
+4. SENSITIVITY: ACTIVITY FLAG OUT (T)
+==============================================================================
+  [no activity] fold 1/5: 3,515,666 train / 878,917 test rows, 174 s
+  [no activity] fold 2/5: 3,515,666 train / 878,917 test rows, 177 s
+  [no activity] fold 3/5: 3,515,666 train / 878,917 test rows, 177 s
+  [no activity] fold 4/5: 3,515,667 train / 878,916 test rows, 174 s
+  [no activity] fold 5/5: 3,515,667 train / 878,916 test rows, 175 s
+  [no activity] propensity: AUC (out of fold) 0.904; quantiles 1/5/25/50/75/95/99%: 0.024 / 0.046 / 0.234 / 0.499 / 0.807 / 0.981 / 0.993
+  [no activity] outside [0.01, 0.99]: 1.92%; overlap [0.1, 0.9]: 3,127,771 rows (71.2%)
+  [no activity] naive difference: all rows +0.1167; overlap rows +0.1252
+  [no activity] E1a ATE, all rows (clipped)    +0.1313 (SE 0.0009) [+0.1296, +0.1329] = +14.03% [+13.83, +14.22] 
+  [no activity] E1b ATE, overlap population    +0.1256 (SE 0.0009) [+0.1239, +0.1274] = +13.39% [+13.19, +13.59] 
+
+==============================================================================
+5. SENSITIVITY: MARKDOWN >= 10% (T10), activity in
+==============================================================================
+    fixed-effect encoding of T10, fold 1: 62 sweeps
+  [T10] fold 1/5: 3,515,666 train / 878,917 test rows, 204 s
+    fixed-effect encoding of T10, fold 2: 62 sweeps
+  [T10] fold 2/5: 3,515,666 train / 878,917 test rows, 205 s
+    fixed-effect encoding of T10, fold 3: 62 sweeps
+  [T10] fold 3/5: 3,515,666 train / 878,917 test rows, 205 s
+    fixed-effect encoding of T10, fold 4: 62 sweeps
+  [T10] fold 4/5: 3,515,667 train / 878,916 test rows, 202 s
+    fixed-effect encoding of T10, fold 5: 62 sweeps
+  [T10] fold 5/5: 3,515,667 train / 878,916 test rows, 208 s
+  [T10] propensity: AUC (out of fold) 0.991; quantiles 1/5/25/50/75/95/99%: 0.001 / 0.001 / 0.004 / 0.017 / 0.917 / 0.996 / 0.998
+  [T10] outside [0.01, 0.99]: 52.26%; overlap [0.1, 0.9]: 643,664 rows (14.6%)
+  [T10] naive difference: all rows +0.0957; overlap rows +0.1087
+  [T10] E1a ATE, all rows (clipped)            +0.0418 (SE 0.0008) [+0.0402, +0.0434] = +4.27% [+4.10, +4.43] 
+  [T10] E1b ATE, overlap population            +0.0973 (SE 0.0014) [+0.0945, +0.1001] = +10.22% [+9.91, +10.53] 
+  reversed coding T' = 1{R > 0.9} with the same fits: max |psi' + psi| = 3.6e-13 (so the reversed estimate is exactly -0.0418)
+
+==============================================================================
+6. E1c PARTIALLY LINEAR DML ON FIXED-EFFECT RESIDUALS
+==============================================================================
+  [r_Y] partialled (5 folds)
+  [r_T] partialled (5 folds)
+  [T] E1c variance-weighted (PLR)              +0.1187 (SE 0.0011) [+0.1165, +0.1209] = +12.60% [+12.35, +12.85] 
+  [T] row-weighted product slopes (descr.)     +0.0939 (SE 0.0013) [+0.0913, +0.0964] = +9.84% [+9.56, +10.12] 
+  [T] product-weighted slopes (descr.)         +0.0987 (SE 0.0023) [+0.0942, +0.1031] = +10.37% [+9.88, +10.86] 
+  [T] identity theta - sum(w_i tau_i) = -1.8e-16; covariates explain 45.1% of the FE-residual treatment variance; Spearman(weight, slope) -0.030
+  saved ch6_04_product_binary_slopes.csv
+  [r_T10] partialled (5 folds)
+  [T10] E1c variance-weighted (PLR)            +0.0978 (SE 0.0013) [+0.0953, +0.1003] = +10.28% [+10.00, +10.55] 
+  [T10] row-weighted product slopes (descr.)   +0.0650 (SE 0.0043) [+0.0566, +0.0734] = +6.71% [+5.82, +7.61] 
+  [T10] product-weighted slopes (descr.)       +0.0809 (SE 0.0065) [+0.0682, +0.0935] = +8.42% [+7.06, +9.80] 
+  [T10] identity theta - sum(w_i tau_i) = -3.6e-16; covariates explain 66.5% of the FE-residual treatment variance; Spearman(weight, slope) +0.012
+
+==============================================================================
+7. PRE-REGISTERED DECISIONS (H1, binary part; design v2.1)
+==============================================================================
+  H1_E1a    : SUPPORTED
+  H1_E1b    : SUPPORTED
+  H1_E1c    : SUPPORTED
+  Weighting comparison (no test): E1a - E1b = +0.0011
+  Weighting comparison (no test): E1a - E1c = +0.0040
+  H1 is completed by script 05 (E1d, E2). Reported values of Chapters 3-5 are compared in the chapter, not here.
+
+==============================================================================
+8. SAVE
+==============================================================================
+Saved ch6_04_results.json, ch6_04_log.txt. Checks: 4 PASS, 0 FAIL. Run time 61.2 min. Send ch6_04_log.txt back.

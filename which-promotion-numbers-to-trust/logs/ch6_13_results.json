@@ -1,0 +1,207 @@
+{
+  "script": "ch6_13_productaware_semisynth_v1.py",
+  "started": "2026-10-26 15:20:26",
+  "replications": 100,
+  "truth": {
+    "rest": 0.1,
+    "high_1_12": 0.3,
+    "high_13_25": 0.15,
+    "change_day": 13
+  },
+  "machine": {
+    "platform": "Windows-11-10.0.22631-SP0",
+    "python": "3.12.7",
+    "numpy": "1.26.4"
+  },
+  "score_start_day": 4,
+  "k_high": 51,
+  "speed": {
+    "A1 pooled": 7610.39763028331,
+    "A2 high tier": 7692.873437802514,
+    "A2 rest": 7423.3366067840925,
+    "A1-PA pooled": 3356.324959667662,
+    "A2-PA high tier": 3345.421529938072,
+    "A2-PA rest": 3386.0265810472993
+  },
+  "truth_common": {
+    "high": 0.21175394165881675,
+    "rest": 0.1,
+    "delta": 0.11175394165881675
+  },
+  "n_common": 456087,
+  "summary": {
+    "A1": {
+      "bias_high": -0.019838425851895963,
+      "rmse_high": 0.019930827484796933,
+      "coverage_high": 0.0,
+      "bias_rest": 0.012607272123021124,
+      "rmse_rest": 0.012637973301473489,
+      "coverage_rest": 0.0,
+      "bias_delta": -0.03244569797491707,
+      "rmse_delta": 0.0325120292264021,
+      "median_delay": 2449.0,
+      "share_detected": 1.0,
+      "share_above_mid_at_change": 1.0,
+      "coverage2_high": 1.0,
+      "coverage2_rest": 1.0,
+      "mean_se_high": 0.005176619591173433,
+      "sd_tau_high": 0.0019266194676935712,
+      "own_rmse_high": 0.045027665379521055,
+      "own_coverage_high": 0.0
+    },
+    "A2": {
+      "bias_high": 0.026496719136612,
+      "rmse_high": 0.0265739274807094,
+      "coverage_high": 0.0,
+      "bias_rest": 0.011578650329372053,
+      "rmse_rest": 0.011613728334468389,
+      "coverage_rest": 0.0,
+      "bias_delta": 0.01491806880723992,
+      "rmse_delta": 0.015085890226880167,
+      "median_delay": 8007.0,
+      "share_detected": 1.0,
+      "share_above_mid_at_change": 1.0,
+      "coverage2_high": 0.3,
+      "coverage2_rest": 1.0,
+      "mean_se_high": 0.003898833854831595,
+      "sd_tau_high": 0.0020344251280200853,
+      "own_rmse_high": 0.031154548478829945,
+      "own_coverage_high": 0.0
+    },
+    "A1-PA": {
+      "bias_high": 0.026559162829112443,
+      "rmse_high": 0.02662691419680849,
+      "coverage_high": 0.0,
+      "bias_rest": 0.0037817828876350185,
+      "rmse_rest": 0.0039022798647252053,
+      "coverage_rest": 0.05,
+      "bias_delta": 0.022777379941477494,
+      "rmse_delta": 0.022870632240381394,
+      "median_delay": 6400.5,
+      "share_detected": 1.0,
+      "share_above_mid_at_change": 1.0,
+      "coverage2_high": 0.65,
+      "coverage2_rest": 1.0,
+      "mean_se_high": 0.0028114173425976318,
+      "sd_tau_high": 0.0019078332574611544,
+      "own_rmse_high": 0.03277722455298775,
+      "own_coverage_high": 0.0
+    },
+    "A2-PA": {
+      "bias_high": 0.01627321620338637,
+      "rmse_high": 0.016400719974069538,
+      "coverage_high": 0.0,
+      "bias_rest": 0.005115535751267164,
+      "rmse_rest": 0.005209073624941601,
+      "coverage_rest": 0.0,
+      "bias_delta": 0.011157680452119179,
+      "rmse_delta": 0.011386862532981852,
+      "median_delay": 5352.0,
+      "share_detected": 1.0,
+      "share_above_mid_at_change": 1.0,
+      "coverage2_high": 0.3,
+      "coverage2_rest": 1.0,
+      "mean_se_high": 0.002643124393270664,
+      "sd_tau_high": 0.0020513730473717584,
+      "own_rmse_high": 0.015577857009763902,
+      "own_coverage_high": 0.0
+    }
+  },
+  "paired": {
+    "share_A1PA_smaller_error_high_than_A1": 0.05,
+    "share_A2PA_smaller_error_high_than_A2": 1.0
+  },
+  "decisions": {
+    "HP1_rmse_high_A1PA_le_half_A1": false,
+    "HP2_coverage_A1PA_high_and_rest_ge_80": false,
+    "HP3_abs_bias_delta_A1PA_le_half_A1": false
+  },
+  "checks": [
+    {
+      "check": "S6 rows",
+      "value": 4394583,
+      "expected": 4394583,
+      "pass": true
+    },
+    {
+      "check": "covariates (Chapter 4)",
+      "value": 45,
+      "expected": 45,
+      "pass": true
+    },
+    {
+      "check": "June rows",
+      "value": 1220734,
+      "expected": 1220734,
+      "pass": true
+    },
+    {
+      "check": "rows are in day order",
+      "value": 0,
+      "expected": 0,
+      "pass": true
+    },
+    {
+      "check": "Chapter 3 early part: ranked products",
+      "value": 508,
+      "expected": 508,
+      "pass": true
+    },
+    {
+      "check": "synthetic past ends where June begins",
+      "value": 3173849,
+      "expected": 3173849,
+      "pass": true
+    },
+    {
+      "check": "encodings of replication 0 = single-outcome encodings (largest |difference|)",
+      "value": 0.0,
+      "expected": 0.0,
+      "pass": true
+    },
+    {
+      "check": "vectorised base = single-outcome base (largest |difference| of the means, float32 storage)",
+      "value": 0.0,
+      "expected": 0.0,
+      "pass": true
+    },
+    {
+      "check": "vectorised PA = single-outcome PA (largest |difference| of the means, float32 storage)",
+      "value": 0.0,
+      "expected": 0.0,
+      "pass": true
+    },
+    {
+      "check": "scored events = script 07's (pooled stream)",
+      "value": 0,
+      "expected": 0,
+      "pass": true
+    },
+    {
+      "check": "scored events = script 07's (stratified streams)",
+      "value": 0,
+      "expected": 0,
+      "pass": true
+    },
+    {
+      "check": "A1 and A2 reproduce script 08's results (largest |difference| over the summary)",
+      "value": 0.0,
+      "expected": 0.0,
+      "pass": true
+    },
+    {
+      "check": "A1-PA scores exactly the events A1 scores",
+      "value": 0,
+      "expected": 0,
+      "pass": true
+    },
+    {
+      "check": "A2-PA scores exactly the events A2 scores",
+      "value": 0,
+      "expected": 0,
+      "pass": true
+    }
+  ],
+  "minutes": 19.5,
+  "finished": "2026-10-26 15:39:58"
+}

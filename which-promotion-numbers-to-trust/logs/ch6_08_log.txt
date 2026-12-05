@@ -1,0 +1,55 @@
+ch6_08_ablationA_semisynth_v1.py   started 2026-10-24 17:42:03   replications 100
+
+==============================================================================
+1. DATA, COVARIATES AND TIERS (as script 07)
+==============================================================================
+  [PASS] S6 rows: 4394583   (expected 4394583)
+  [PASS] covariates (Chapter 4): 45   (expected 45)
+  [PASS] June rows: 1220734   (expected 1220734)
+  [PASS] Chapter 3 early part: ranked products: 508   (expected 508)
+Persistence high tier: top 51 of 508; 13.33% of June events
+Scoring starts on 4 June (learning events: pooled 146,490, high 19,524, rest 126,966)
+
+==============================================================================
+2. SYNTHETIC OUTCOME: f = product + store effects + linear covariates, fitted on real June control rows
+==============================================================================
+  covariates in f: 15 of 45 (the rest are constant or absorbed by product effects)
+  control rows 534,743; R2 of f on control rows 0.561; residual SD 0.235
+  products / stores never seen at full price in June get effect 0: 37 products, 0 stores
+  synthetic outcomes: 1,220,734 x 100 (0.98 GB)
+
+==============================================================================
+3a. CHECK: vectorised estimator = single-outcome estimator (first 50,000 events, 3 replications)
+==============================================================================
+  [PASS] vectorised = single-outcome (largest |difference| of the means, float32 storage): 0.0   (expected 0.0 +/- 1e-05)
+
+==============================================================================
+3b. STREAMS (100 replications in one pass per stream)
+==============================================================================
+  A1 pooled         : 1,220,734 events, scored  491,128, 4.3 min (4,762 events/s)
+  A2 high tier      :   162,692 events, scored   71,284, 0.6 min (4,761 events/s)
+  A2 rest           : 1,058,042 events, scored  408,816, 3.7 min (4,764 events/s)
+  [PASS] scored events = script 07's (pooled stream): 0   (expected 0)
+  [PASS] scored events = script 07's (stratified streams): 0   (expected 0)
+
+==============================================================================
+4. METRICS ON THE COMMON SCORED SET
+==============================================================================
+  common scored events 456,087 (high 64,757, rest 391,330); truth on the common set: high 0.2118, rest 0.1000, Delta 0.1118
+  A1: high bias -0.0198, RMSE 0.0199, coverage 0% | rest bias +0.0126, RMSE 0.0126, coverage 0% | Delta bias -0.0324, RMSE 0.0325
+      two-way CI coverage: high 100%, rest 100% | mean store SE (high) 0.0052 vs SD over replications 0.0019 | own scored set: high RMSE 0.0450, coverage 0%
+      detection: median delay 2,449 scored high-tier events after 13 June; detected in 100% of reps; windowed estimate above the midpoint at the change in 100%
+  A2: high bias +0.0265, RMSE 0.0266, coverage 0% | rest bias +0.0116, RMSE 0.0116, coverage 0% | Delta bias +0.0149, RMSE 0.0151
+      two-way CI coverage: high 30%, rest 100% | mean store SE (high) 0.0039 vs SD over replications 0.0020 | own scored set: high RMSE 0.0312, coverage 0%
+      detection: median delay 8,007 scored high-tier events after 13 June; detected in 100% of reps; windowed estimate above the midpoint at the change in 100%
+  paired over replications (same noise in both arms): delay A2 - A1 median +5,497 events, A2 earlier in 0% of reps; A2's high-tier error smaller in 5%
+  note: X, T and the order are fixed across replications (only the noise changes), so the SD over replications is the noise part
+  of the sampling variance; the clustered SEs also include the design part.
+
+==============================================================================
+5. PRE-REGISTERED DECISIONS
+==============================================================================
+  HA3_rmse_A2_lt_A1           : NOT SUPPORTED
+  HA3_coverage_A2_ge_90       : NOT SUPPORTED
+  HA4_median_delay_A2_lt_A1   : NOT SUPPORTED
+Checks: 7 PASS, 0 FAIL. Run time 10.6 min. Send ch6_08_log.txt back.

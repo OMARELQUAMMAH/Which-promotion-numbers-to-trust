@@ -1,0 +1,69 @@
+ch6_16_favorita_stream_v1.py   started 2026-11-21 16:52:50   part: all
+
+==============================================================================
+1. LOAD F6 IN STREAM ORDER (date, store, item) AND BUILD THE COVARIATES
+==============================================================================
+  [PASS] F6 rows = script 14's count: 3125790   (expected 3125790)
+  3,125,790 events; 40 covariates: type=B, type=C, type=D, type=E, cluster=10, cluster=11, cluster=12, cluster=13, cluster=14, cluster=15, cluster=17, cluster=2, cluster=3, cluster=4, cluster=5, cluster=6, cluster=7, cluster=8, cluster=9, family=DAIRY, family=DELI, family=EGGS, family=MEATS, family=POULTRY, family=PREPARED FOODS, family=PRODUCE, family=SEAFOOD, dow=1, dow=2, dow=3, dow=4, dow=5, dow=6, holiday_national, holiday_regional, holiday_local, oil, product_past_mean_sales, store_past_mean_sales, product_past_promo_share
+  oil price: 101 calendar days without a price (forward-filled); events with no past value for a product or store mean: 0.000%
+  treated share 16.43%; stores 51; first event 2017-01-01 00:00:00
+
+==============================================================================
+2a. IDENTITY CHECK: recording copy vs Chapter 4's original estimator (first 200,000 events)
+==============================================================================
+  original: log +0.432325; copy: log +0.432325
+  [PASS] copy = original (log), |difference|: 0.0   (expected 0.0 +/- 1e-12)
+  [PASS] copy = original: scored events: 72108   (expected 72108)
+
+==============================================================================
+2b. E2-F: CAUSALSTREAM ON F6 (on promotion, log(1 + sales))
+==============================================================================
+  500,000/3,125,790  log +0.4129  scored 216,988  (82 s)
+  1,000,000/3,125,790  log +0.4450  scored 465,557  (168 s)
+  1,500,000/3,125,790  log +0.4585  scored 722,010  (247 s)
+  2,000,000/3,125,790  log +0.4729  scored 995,554  (326 s)
+  2,500,000/3,125,790  log +0.4756  scored 1,263,154  (408 s)
+  3,000,000/3,125,790  log +0.4811  scored 1,526,121  (482 s)
+  3,125,790/3,125,790  log +0.4794  scored 1,581,983  (501 s)
+  E2-F, log scale, store-clustered SE                  +0.4794 (SE 0.0075) [+0.4647, +0.4940] = +61.51% [+59.16, +63.89]
+                                                       streaming (Welford) SE 0.0015; clustering multiplies it by 4.97
+  scored 1,581,983 of 3,125,790 events (50.6%); 6,239 events/s; 8.4 min
+  [PASS] mean of saved scores = running estimate: 2.3869795029440866e-15   (expected 0.0 +/- 1e-09)
+  online propensity: < 0.1 49.2%, in [0.1, 0.9] 50.6%, > 0.9 0.2%
+  saved ch6_16_stream.parquet and ch6_16_trajectory.csv
+
+==============================================================================
+3. E1d-F: BATCH AIPW (Chapter 4 code) ON E2-F's SCORED EVENTS
+==============================================================================
+  [PASS] stream file aligned with F6 in stream order: True   (expected True)
+  E2-F (from the stream file): +0.4794 (store-clustered SE 0.0075), 1,581,983 scored events
+  covariate matrix 3,125,790 x 40 (float32, 0.50 GB)
+  [linear] fold 1/5  20 s; memory 2.45 GB
+  [linear] fold 2/5  37 s; memory 3.13 GB
+  [linear] fold 3/5  52 s; memory 3.13 GB
+  [linear] fold 4/5  65 s; memory 3.13 GB
+  [linear] fold 5/5  78 s; memory 3.14 GB
+  E1d-F batch linear, on E2-F's scored events          +0.4730 (SE 0.0098) [+0.4539, +0.4922] = +60.49% [+57.44, +63.59]
+  (info) batch linear, its own overlap events          +0.4842 (SE 0.0097) [+0.4652, +0.5031] = +62.28% [+59.24, +65.39]
+  [linear] own overlap events 1,689,362; propensity outside clip 0.03%; 1.3 min
+  [boosted] fold 1/5  189 s; memory 3.14 GB
+  [boosted] fold 2/5  372 s; memory 3.14 GB
+  [boosted] fold 3/5  558 s; memory 3.14 GB
+  [boosted] fold 4/5  747 s; memory 3.14 GB
+  [boosted] fold 5/5  933 s; memory 3.14 GB
+  E1d-F batch boosted, on E2-F's scored events         +0.6543 (SE 0.0088) [+0.6370, +0.6715] = +92.38% [+89.08, +95.73]
+  (info) batch boosted, its own overlap events         +0.4976 (SE 0.0085) [+0.4809, +0.5143] = +64.47% [+61.75, +67.24]
+  [boosted] own overlap events 954,479; propensity outside clip 26.81%; 15.6 min
+
+==============================================================================
+4. PRE-REGISTERED DECISION (HF3) AND DESCRIPTIVES
+==============================================================================
+  HF3 (streaming = batch): NOT SUPPORTED
+      E2-F +0.4794 - E1d-F (boosted) +0.6543 = -0.1749; |gap| 0.1749 vs delta 0.01
+  (descriptive) E2-F - E1d-F (linear) = +0.0063; direction: E2-F positive, E1d-F boosted positive, linear positive; store-clustered 95% CIs: E2-F [+0.4647, +0.4940], boosted [+0.6370, +0.6715]
+
+==============================================================================
+SAVE
+==============================================================================
+Checks: 5 PASS, 0 FAIL. Run time 27.2 min; peak memory 3.14 GB.
+Saved ch6_16_results.json and ch6_16_log.txt. Send the log back.

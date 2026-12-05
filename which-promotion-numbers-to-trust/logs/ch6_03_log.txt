@@ -1,0 +1,84 @@
+ch6_03_depth_v1.py   started 2026-10-23 22:35:55   (sklearn 1.5.1, 8 CPUs)
+
+==============================================================================
+1. LOAD
+==============================================================================
+  [PASS] rows: 4394583   (expected 4394583)
+  [PASS] residual file aligned with sample (same order): True   (expected True)
+  [PASS] products: 522   (expected 522)
+4,394,583 rows, 522 products, 898 stores
+Main covariates (residualised): ['r_precpt', 'r_avg_temperature', 'r_avg_humidity', 'r_avg_wind_level', 'r_activity_flag']; holiday dropped (removed by the date fixed effect, SD after FE 9.2e-10)
+
+==============================================================================
+2-3. MAIN SPECIFICATION (weather + activity)
+==============================================================================
+  [main] fold 1/5: 3,515,484 train rows, 879,099 test rows, 83 s
+  [main] fold 2/5: 3,515,762 train rows, 878,821 test rows, 67 s
+  [main] fold 3/5: 3,515,844 train rows, 878,739 test rows, 70 s
+  [main] fold 4/5: 3,515,845 train rows, 878,738 test rows, 66 s
+  [main] fold 5/5: 3,515,397 train rows, 879,186 test rows, 67 s
+  [main] share of residual depth variance explained by covariates (out of fold): 0.57203; of residual log-sales variance: 0.03940
+  [main] diagnostic: linear partialling instead of boosting gives E3v tau +0.8141
+  [main] E3v variance-weighted : tau +0.8186 (SE 0.0075) = uplift +8.53% [+8.37, +8.69] per 10 pp
+  [main] E3r row-weighted      : tau +0.7287 (SE 0.0124) = uplift +7.56% [+7.30, +7.82] per 10 pp
+  [main] E3p product-weighted  : tau +0.6830 (SE 0.0178) = uplift +7.07% [+6.70, +7.44] per 10 pp
+  [main] identity check E3v - sum(w_i tau_i) = 8.88e-16
+  [main] gaps (tau scale): E3v - E3p = +0.1355 (= sum (w_i - 1/P)(tau_i - mean) = +0.1355); E3r - E3p = +0.0456 (+0.0456); E3v - E3r = +0.0899
+  [main] Spearman(weight w_i, slope) = +0.084; Spearman(rows, slope) = -0.010; top 10% of products hold 62.6% of the variance weight and 43.8% of rows
+
+==============================================================================
+4. E4 PRODUCT SLOPES
+==============================================================================
+Median product slope: tau +0.5969 [bootstrap 95% CI +0.5669, +0.6267] = uplift +6.15% [+5.83, +6.47]
+Uplift quantiles 5/25/50/75/95%: -6.98 / +1.40 / +6.15 / +11.47 / +27.88
+Products with positive slope: 424 of 522; CI excludes 0: 367 positive, 43 negative; SE type: 87 products with < 10 stores use HC1
+Cross-check: bootstrap CI of E3p (tau) [+0.6491, +0.7195] vs analytic [+0.6482, +0.7178]
+
+==============================================================================
+5. CHAPTER 3 PRODUCT EFFECTS
+==============================================================================
+Read C:\Users\info\Desktop\CPS code\ijrdm_final_product_effects_ensemble.csv: 522 rows; columns ['product_id', 'tau', 'n_scores', 'n_stores_scores', 'se', 'lo', 'hi', 'uplift_10pct', 'uplift_10pct_lo', 'uplift_10pct_hi', 'ci_excludes_0', 'top22_count', 'tau_f1', 'tau_f2', 'tau_f3', 'tau_f4', 'tau_f5', 'n_rows', 'n_stores', 'n_cities', 'first_category_id', 'second_category_id', 'third_category_id', 'promo_share', 'mean_depth_when_promo', 'zero_sales_share', 'sales_cv', 'fullprice_mean_sales', 'mean_sales', 'tau_single', 'rank_single', 'rank']
+Columns used: product = product_id, effect = tau  (set CH3_PRODUCT_COL / CH3_EFFECT_COL at the top to override)
+  [PASS] Chapter 3 file: top 12 products, in order: [3, 185, 182, 546, 4, 834, 835, 63, 832, 481, 144, 851]   (expected [3, 185, 182, 546, 4, 834, 835, 63, 832, 481, 144, 851])
+Products in both: 522
+Spearman(E4 slope, Chapter 3 effect) = 0.478; Pearson = 0.476
+Top-12 overlap: 3 of 12 (chance 0.28); hypergeometric p = 1.82e-03; common: [3, 481, 546]
+E4 top 12 (in-sample): [280, 3, 481, 2, 683, 306, 829, 413, 439, 227, 656, 546]
+H4c (descriptive only): median uplift of E4's top 12 = +48.61% vs mean of all products +7.65% (ratio 6.35)
+
+==============================================================================
+6. SENSITIVITY: ACTIVITY FLAG OUT (weather only)
+==============================================================================
+  [no activity] fold 1/5: 3,515,484 train rows, 879,099 test rows, 50 s
+  [no activity] fold 2/5: 3,515,762 train rows, 878,821 test rows, 48 s
+  [no activity] fold 3/5: 3,515,844 train rows, 878,739 test rows, 50 s
+  [no activity] fold 4/5: 3,515,845 train rows, 878,738 test rows, 49 s
+  [no activity] fold 5/5: 3,515,397 train rows, 879,186 test rows, 49 s
+  [no activity] share of residual depth variance explained by covariates (out of fold): 0.00597; of residual log-sales variance: 0.00376
+  [no activity] E3v variance-weighted : tau +0.7211 (SE 0.0070) = uplift +7.48% [+7.33, +7.62] per 10 pp
+  [no activity] E3r row-weighted      : tau +0.7221 (SE 0.0077) = uplift +7.49% [+7.33, +7.65] per 10 pp
+  [no activity] E3p product-weighted  : tau +0.7249 (SE 0.0127) = uplift +7.52% [+7.25, +7.79] per 10 pp
+  [no activity] identity check E3v - sum(w_i tau_i) = 1.11e-16
+  [no activity] gaps (tau scale): E3v - E3p = -0.0038 (= sum (w_i - 1/P)(tau_i - mean) = -0.0038); E3r - E3p = -0.0028 (-0.0028); E3v - E3r = -0.0010
+  [no activity] Spearman(weight w_i, slope) = -0.008; Spearman(rows, slope) = -0.051; top 10% of products hold 61.5% of the variance weight and 43.8% of rows
+  Spearman of product slopes, main vs no activity: 0.580
+
+==============================================================================
+7. PRE-REGISTERED DECISIONS (design v2, approved 23 Oct 2026)
+==============================================================================
+  H1_E3v                          : SUPPORTED
+  H1_E3r                          : SUPPORTED
+  H1_E3p                          : SUPPORTED
+  H1_E4_median                    : SUPPORTED
+  H3_E3p_CI_overlaps_ch3          : SUPPORTED
+  H4a_spearman_ge_0.5             : NOT SUPPORTED
+  H4b_top12_overlap_p_lt_0.05     : SUPPORTED
+  H3 detail: E3p uplift [+6.70, +7.44] vs Chapter 3 [7.06, 7.53]; weighting gaps E3p - E3r = -0.49 pp, E3r - E3v = -0.97 pp (uplift scale)
+  H4c: descriptive only (not a test), see section 5.
+  H1 is completed by scripts 04 (E1a-E1c) and 05 (E1d, E2).
+
+==============================================================================
+8. SAVE
+==============================================================================
+Saved ch6_03_product_slopes.csv, ch6_03_results.json, ch6_03_log.txt in C:\Users\info\Desktop\PILLAR 3\chapter6
+Checks: 4 PASS, 0 FAIL.  Run time 10.2 min.  Send ch6_03_log.txt back.

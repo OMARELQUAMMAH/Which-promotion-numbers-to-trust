@@ -1,0 +1,123 @@
+ch6_07_ablationA_real_v1.py   PLACEBO RUN (sales shuffled within product)   started 2026-10-24 17:28:28
+
+==============================================================================
+1. LOAD S6 AND BUILD CHAPTER 4's 45 COVARIATES (past-only history from 28 March)
+==============================================================================
+  [PASS] S6 rows: 4394583   (expected 4394583)
+  [PASS] placebo: shuffle stays within product: 0   (expected 0)
+  PLACEBO: sale_amount shuffled within product; covariates and outcomes below use the shuffled sales
+  [PASS] covariates (Chapter 4): 45   (expected 45)
+  [PASS] June rows (1-25 June): 1220734   (expected 1220734)
+June stream: 1,220,734 events, 522 products, 898 stores, days 1-25; share discounted 56.19%
+
+==============================================================================
+2. TIERS FROM CHAPTER 3's MARCH-MAY PRODUCT EFFECTS
+==============================================================================
+Read C:\Users\info\Desktop\CPS code\ijrdm_final_part_early_MarMay_product_effects.csv: 508 rows; columns ['product_id', 'tau', 'n_scores', 'n_stores', 'se']
+Columns used: product = product_id, effect = tau
+  [PASS] Chapter 3 early part: ranked products: 508   (expected 508)
+Persistence high tier: top 51 of 508 ranked products; 13.33% of June events (51 of them sold in June)
+Subcategory high tier: top 102 of 508; 22.20% of June events
+June events of products not ranked in spring (in the rest tier): 0.44%
+Scoring starts on 4 June for every stream; learning events per stream: {'pooled': 146490, 'pers_high': 19524, 'pers_rest': 126966, 'sub_high': 32526, 'sub_rest': 113964}
+
+==============================================================================
+3a. IDENTITY CHECK (first 50,000 June events, Chapter 4's event-count warm-up)
+==============================================================================
+  [PASS] recording copy = original estimator, |difference|: 0.0   (expected 0.0 +/- 1e-12)
+
+==============================================================================
+3b. STREAMS (A1 pooled; A2 one stream per tier)
+==============================================================================
+  A1 pooled             : 1,220,734 events, scored  488,988, 5,602 events/s
+  A2 persistence: high tier:   162,692 events, scored   71,662, 5,686 events/s
+  A2 persistence: rest  : 1,058,042 events, scored  409,280, 5,561 events/s
+  A2 subcategory: high tier:   271,035 events, scored  140,417, 5,616 events/s
+  A2 subcategory: rest  :   949,699 events, scored  345,232, 5,579 events/s
+  saved ch6_07_scores_placebo.parquet
+
+==============================================================================
+4. TIER EFFECTS AND THE GAP, PERSISTENCE TIERS (main, tested)
+==============================================================================
+  common scored events: 457,112 (high 65,096, rest 392,016); A1 own 488,988; A2 own 480,942
+  A1 high tier (common set)                      -0.0157 =  -1.56% | store SE 0.0040 [-0.0236, -0.0078] | two-way SE 0.0207 [-0.0563, +0.0249]
+  A1 rest (common set)                           -0.0076 =  -0.76% | store SE 0.0011 [-0.0097, -0.0055] | two-way SE 0.0034 [-0.0143, -0.0008]
+  A1 Delta = high - rest (common set)            -0.0081 =  -0.81% | store SE 0.0042 [-0.0163, +0.0001] | two-way SE 0.0208 [-0.0489, +0.0327]
+    (A1 own scored set) high                     -0.0192 =  -1.90% | store SE 0.0036 [-0.0263, -0.0121] | two-way SE 0.0192 [-0.0568, +0.0184]
+    (A1 own scored set) rest                     -0.0081 =  -0.80% | store SE 0.0011 [-0.0102, -0.0060] | two-way SE 0.0034 [-0.0148, -0.0014]
+    (A1 own scored set) Delta                    -0.0111 =  -1.10% | store SE 0.0038 [-0.0185, -0.0037] | two-way SE 0.0193 [-0.0489, +0.0268]
+    (A1 own scored set) all June                 -0.0098 =  -0.98% | store SE 0.0011 [-0.0119, -0.0077] | two-way SE 0.0042 [-0.0180, -0.0017]
+  A2 high tier (common set)                      +0.0060 =  +0.60% | store SE 0.0041 [-0.0021, +0.0140] | two-way SE 0.0051 [-0.0040, +0.0159]
+  A2 rest (common set)                           -0.0069 =  -0.69% | store SE 0.0012 [-0.0092, -0.0046] | two-way SE 0.0028 [-0.0125, -0.0013]
+  A2 Delta = high - rest (common set)            +0.0129 =  +1.29% | store SE 0.0043 [+0.0044, +0.0213] | two-way SE 0.0058 [+0.0015, +0.0242]
+    (A2 own scored set) high                     +0.0070 =  +0.70% | store SE 0.0040 [-0.0009, +0.0148] | two-way SE 0.0043 [-0.0015, +0.0154]
+    (A2 own scored set) rest                     -0.0066 =  -0.66% | store SE 0.0011 [-0.0089, -0.0044] | two-way SE 0.0028 [-0.0121, -0.0012]
+    (A2 own scored set) Delta                    +0.0136 =  +1.37% | store SE 0.0042 [+0.0054, +0.0218] | two-way SE 0.0051 [+0.0035, +0.0236]
+    (A2 own scored set) all June                 -0.0046 =  -0.46% | store SE 0.0011 [-0.0068, -0.0024] | two-way SE 0.0025 [-0.0096, +0.0004]
+  Delta_A2 - Delta_A1 (paired, common set)       +0.0210 =  +2.12% | store SE 0.0019 [+0.0173, +0.0247] | two-way SE 0.0179 [-0.0141, +0.0560]
+
+==============================================================================
+4. TIER EFFECTS AND THE GAP, SUBCATEGORY TIERS (secondary, not tested)
+==============================================================================
+  common scored events: 458,575 (high 129,532, rest 329,043); A1 own 488,988; A2 own 485,649
+  A1 high tier (common set)                      -0.0115 =  -1.14% | store SE 0.0025 [-0.0163, -0.0067] | two-way SE 0.0113 [-0.0337, +0.0107]
+  A1 rest (common set)                           -0.0087 =  -0.87% | store SE 0.0011 [-0.0109, -0.0065] | two-way SE 0.0040 [-0.0166, -0.0008]
+  A1 Delta = high - rest (common set)            -0.0028 =  -0.28% | store SE 0.0027 [-0.0080, +0.0025] | two-way SE 0.0120 [-0.0262, +0.0207]
+    (A1 own scored set) high                     -0.0110 =  -1.09% | store SE 0.0023 [-0.0155, -0.0064] | two-way SE 0.0107 [-0.0319, +0.0099]
+    (A1 own scored set) rest                     -0.0093 =  -0.93% | store SE 0.0011 [-0.0116, -0.0071] | two-way SE 0.0039 [-0.0170, -0.0017]
+    (A1 own scored set) Delta                    -0.0016 =  -0.16% | store SE 0.0026 [-0.0066, +0.0034] | two-way SE 0.0113 [-0.0238, +0.0206]
+    (A1 own scored set) all June                 -0.0098 =  -0.98% | store SE 0.0011 [-0.0119, -0.0077] | two-way SE 0.0042 [-0.0180, -0.0017]
+  A2 high tier (common set)                      -0.0062 =  -0.61% | store SE 0.0025 [-0.0110, -0.0013] | two-way SE 0.0069 [-0.0197, +0.0074]
+  A2 rest (common set)                           -0.0079 =  -0.79% | store SE 0.0012 [-0.0102, -0.0056] | two-way SE 0.0034 [-0.0146, -0.0012]
+  A2 Delta = high - rest (common set)            +0.0017 =  +0.17% | store SE 0.0028 [-0.0037, +0.0072] | two-way SE 0.0077 [-0.0133, +0.0168]
+    (A2 own scored set) high                     -0.0065 =  -0.65% | store SE 0.0024 [-0.0112, -0.0019] | two-way SE 0.0066 [-0.0194, +0.0064]
+    (A2 own scored set) rest                     -0.0075 =  -0.74% | store SE 0.0012 [-0.0097, -0.0052] | two-way SE 0.0033 [-0.0139, -0.0010]
+    (A2 own scored set) Delta                    +0.0009 =  +0.09% | store SE 0.0026 [-0.0043, +0.0061] | two-way SE 0.0073 [-0.0135, +0.0153]
+    (A2 own scored set) all June                 -0.0072 =  -0.72% | store SE 0.0011 [-0.0093, -0.0051] | two-way SE 0.0030 [-0.0131, -0.0013]
+  Delta_A2 - Delta_A1 (paired, common set)       +0.0045 =  +0.45% | store SE 0.0009 [+0.0028, +0.0062] | two-way SE 0.0091 [-0.0132, +0.0223]
+
+==============================================================================
+4b. PRODUCT PERMUTATION REFERENCE (descriptive): pooled gap for 2,000 random sets of ranked products, A1 own scored set
+==============================================================================
+  persistence  (k = 51): observed -0.0111; random sets: mean +0.0004, SD 0.0130, 2.5-97.5% [-0.0291, +0.0217]; one-sided p = 0.808
+  subcategory  (k = 102): observed -0.0016; random sets: mean -0.0001, SD 0.0106, 2.5-97.5% [-0.0226, +0.0180]; one-sided p = 0.584
+
+==============================================================================
+5. SEPARATION DAY (persistence tiers, common set): first day from which Delta's 95% CI excludes 0 to 25 June
+==============================================================================
+  A1: separation day never June; with two-way CIs: never
+  A2: separation day 12 June (186,474 common events); with two-way CIs: 15
+
+==============================================================================
+6. DECOMPOSITION OF THE POOLED ESTIMATE, first half vs second half of June (A1 own scored set, persistence)
+==============================================================================
+  first half: pooled -0.0104 (high share 15.75%, high -0.0209, rest -0.0084); second half: pooled -0.0093 (high share 15.62%, high -0.0174, rest -0.0078)
+  change +0.0011 = within-tier +0.0011 + tier mix +0.0000  (check +0.0011)
+
+==============================================================================
+7. STALENESS: spring effects vs June product means (products with >= 30 scored June events)
+==============================================================================
+  A1: 430 products; Spearman(spring effect, June product mean) = -0.034
+  A2: 430 products; Spearman(spring effect, June product mean) = -0.006
+
+==============================================================================
+8. DECISION VALUE: select on 4-14 June, value on 15-25 June (persistence tiers, k = 51)
+==============================================================================
+  valuation: 537,130 rows, 522 products; batch ATE -0.0027; total extra units if every product is discounted -1,285
+  R0 stale spring ranking                       :  51 products (51 sold in the valuation window), extra units 1,654
+  R1 pooled stream, June                        :  51 products (51 sold in the valuation window), extra units 2,768
+  R2 stratified streams, June                   :  51 products (51 sold in the valuation window), extra units 3,231
+  hindsight (top k on the valuation estimates)  :  51 products (51 sold in the valuation window), extra units 11,876
+  random (500 draws)                            : mean -247 [2.5-97.5%: -6,455, 5,727]
+  eligible products for R1 / R2 (>= 30 scored events in the selection window): 383 / 376
+  overlaps: R0-R1 6, R0-R2 9, R1-R2 38
+
+==============================================================================
+9. PRE-REGISTERED DECISIONS (persistence tiers, common set)  -- PLACEBO RUN: true effect 0, shown for reference only
+==============================================================================
+  HA1_DeltaA2_gt0           : SUPPORTED   (registered, store-clustered CI)
+  HA2_DeltaA2_gt_DeltaA1    : SUPPORTED   (registered, store-clustered CI)
+  HA1 with two-way CI       : yes   (v1.2, descriptive)
+  HA2 with two-way CI       : no   (v1.2, descriptive)
+  product permutation, persistence: one-sided p = 0.808   (v1.2, descriptive)
+Checks: 6 PASS, 0 FAIL. Run time 12.2 min. Send ch6_07_log_placebo.txt back.

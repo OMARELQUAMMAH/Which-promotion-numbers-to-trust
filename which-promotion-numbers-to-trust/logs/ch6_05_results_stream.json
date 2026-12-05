@@ -1,0 +1,168 @@
+{
+  "script": "ch6_05_stream_v1.py",
+  "part": "stream",
+  "started": "2026-10-24 14:38:28",
+  "machine": {
+    "platform": "Windows-11-10.0.22631-SP0",
+    "python": "3.12.7",
+    "pandas": "2.2.2",
+    "numpy": "1.26.4",
+    "sklearn": "1.5.1",
+    "cpus": 8
+  },
+  "settings": {
+    "warmup": 10000,
+    "clip": 0.01,
+    "overlap": 0.1,
+    "ridge": 1.0,
+    "refresh": 500,
+    "delta": 0.01
+  },
+  "positivity_diagnostic": {
+    "share_activity_days": 0.37728198557178233,
+    "share_T_on_activity_days": 0.9776416965772555,
+    "share_T_on_other_days": 0.23020909995154545,
+    "activity days: pi>0.99": 0.6246157260839434,
+    "activity days: pi<0.01": 0.0,
+    "activity days: in overlap": 0.05192952701361945,
+    "other days: pi>0.99": 9.537430944980351e-05,
+    "other days: pi<0.01": 0.0010421744465549411,
+    "other days: in overlap": 0.5921308520908899,
+    "all: pi>0.99": 0.23571565265691877,
+    "all: pi<0.01": 0.0006489808020465195
+  },
+  "E2": {
+    "T": {
+      "events": 4394583,
+      "covariates": 45,
+      "treated_share": 0.5122019540875664,
+      "seconds": 794.2,
+      "events_per_sec": 5533.0,
+      "n_scored": 1732759,
+      "share_scored": 0.39429429367928653,
+      "log": {
+        "ate": 0.12414461315960458,
+        "se_streaming": 0.0005150169939971186,
+        "se_store_clustered": 0.0013016118254984205,
+        "check_mean_of_saved_scores": 0.12414461315960065,
+        "summary": {
+          "tau": 0.12414461315960458,
+          "se": 0.0013016118254984205,
+          "ci": [
+            0.12159345398162767,
+            0.12669577233758147
+          ],
+          "pct": 13.217958722847811,
+          "pct_ci": [
+            12.929489809853912,
+            13.507164505492897
+          ]
+        }
+      },
+      "units": {
+        "ate": 0.2608328958721632,
+        "se_streaming": 0.0012699634462635786,
+        "se_store_clustered": 0.0030494738847409034,
+        "check_mean_of_saved_scores": 0.2608328958721648
+      }
+    },
+    "T10": {
+      "events": 4394583,
+      "covariates": 45,
+      "treated_share": 0.3526462010161146,
+      "seconds": 767.9,
+      "events_per_sec": 5722.5,
+      "n_scored": 852251,
+      "share_scored": 0.19393216603259059,
+      "log": {
+        "ate": 0.07673996957943785,
+        "se_streaming": 0.0007513374946324842,
+        "se_store_clustered": 0.0017494016598969216,
+        "check_mean_of_saved_scores": 0.07673996957943754,
+        "summary": {
+          "tau": 0.07673996957943785,
+          "se": 0.0017494016598969216,
+          "ci": [
+            0.07331114232603989,
+            0.08016879683283581
+          ],
+          "pct": 7.976126910805159,
+          "pct_ci": [
+            7.606529429204523,
+            8.346993853461093
+          ]
+        }
+      },
+      "units": {
+        "ate": 0.18445098550295347,
+        "se_streaming": 0.0020126074731035234,
+        "se_store_clustered": 0.004347098177794728,
+        "check_mean_of_saved_scores": 0.18445098550295053
+      }
+    }
+  },
+  "checks": [
+    {
+      "check": "S6 rows",
+      "value": 4394583,
+      "expected": 4394583,
+      "pass": true
+    },
+    {
+      "check": "script 04 scores aligned with sample",
+      "value": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "check": "covariates (as Chapter 4 full sample)",
+      "value": 45,
+      "expected": 45,
+      "pass": true
+    },
+    {
+      "check": "copy = original (log), |difference|",
+      "value": 0.0,
+      "expected": 0.0,
+      "pass": true
+    },
+    {
+      "check": "copy = original (units), |difference|",
+      "value": 0.0,
+      "expected": 0.0,
+      "pass": true
+    },
+    {
+      "check": "copy = original: scored events",
+      "value": 67058,
+      "expected": 67058,
+      "pass": true
+    },
+    {
+      "check": "T: scored set identical for log and units",
+      "value": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "check": "T: mean of saved scores = running estimate",
+      "value": 3.927413949611491e-15,
+      "expected": 0.0,
+      "pass": true
+    },
+    {
+      "check": "T10: scored set identical for log and units",
+      "value": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "check": "T10: mean of saved scores = running estimate",
+      "value": 3.0531133177191805e-16,
+      "expected": 0.0,
+      "pass": true
+    }
+  ],
+  "minutes": 28.0,
+  "finished": "2026-10-24 15:06:26"
+}

@@ -1,0 +1,83 @@
+ch6_14_favorita_check_v2.py   STRUCTURE ONLY (no promotion-sales comparison)   started 2026-11-21 16:00:14
+
+==============================================================================
+1. FILES
+==============================================================================
+  unpacking .\train.csv.7z ... (a few minutes)
+  unpacked in 130 s
+  unpacking .\items.csv.7z ...
+  unpacked in 0 s
+  unpacking .\stores.csv.7z ...
+  unpacked in 0 s
+  unpacking .\holidays_events.csv.7z ...
+  unpacked in 0 s
+  unpacking .\oil.csv.7z ...
+  unpacked in 0 s
+  train.csv                 4997.5 MB   .\train.csv
+  items.csv                    0.1 MB   .\items.csv
+  stores.csv                   0.0 MB   .\stores.csv
+  holidays_events.csv          0.0 MB   .\holidays_events.csv
+  oil.csv                      0.0 MB   .\oil.csv
+  items.csv: 4,100 items, columns ['item_nbr', 'family', 'class', 'perishable']
+  stores.csv: 54 stores, columns ['store_nbr', 'city', 'state', 'type', 'cluster']
+  [PASS] items.csv has item_nbr, family, class, perishable 
+  [PASS] stores.csv has store_nbr, city, state, type, cluster 
+  perishable items: 986 of 4,100 (24.0%)
+  perishable items by family: PRODUCE 306, DAIRY 242, BREAD/BAKERY 134, DELI 91, MEATS 84, POULTRY 54, EGGS 41, PREPARED FOODS 26, SEAFOOD 8
+
+==============================================================================
+2. READ train.csv IN CHUNKS (keep perishable items from 1 Oct 2016)
+==============================================================================
+  chunk 1: 5,000,000 rows read; 0 kept; 148 s; memory 0.71 GB
+  chunk 6: 30,000,000 rows read; 0 kept; 230 s; memory 1.52 GB
+  chunk 11: 55,000,000 rows read; 0 kept; 310 s; memory 1.86 GB
+  chunk 16: 80,000,000 rows read; 0 kept; 378 s; memory 1.86 GB
+  chunk 21: 105,000,000 rows read; 3,186,779 kept; 456 s; memory 1.94 GB
+  chunk 26: 125,497,040 rows read; 8,425,313 kept; 515 s; memory 1.94 GB
+  train.csv: 125,497,040 rows, dates 2013-01-01 to 2017-08-15
+  rows by year: 2013 16,322,662, 2014 22,271,602, 2015 27,864,644, 2016 35,229,871, 2017 23,808,261
+  promotion flag missing by year: 2013 16,322,662, 2014 5,334,989
+  kept (perishable, 2016-10-01 to 2017-08-15): 8,425,313 rows
+  [PASS] one row per store-item-day (duplicates 0)
+  [PASS] file reaches the end of the panel (last date 2017-08-15)
+
+==============================================================================
+3. PAIR SELECTION (1 Oct-31 Dec 2016: recorded sales on at least 90% of the 92 days)
+==============================================================================
+  pairs with any record in the window: 34,159; kept (>= 83 of 92 days): 14,440
+  stores 51, items 905
+  panel: 2017-01-01 to 2017-08-15, 227 days; size before the product rule = 3,277,880 rows
+
+==============================================================================
+4. PANEL F6 (full grid; missing days filled with sales 0, promotion 0, flagged)
+==============================================================================
+  rows 3,277,880; filled 7.68%; promotion flag missing on recorded rows 0; negative sales 58 (set to 0)
+  recorded rows with non-integer sales (sold by weight): 953,881 (31.52% of recorded rows); products with any non-integer sale: 254 of 905
+  those products by family: PRODUCE 115, MEATS 77, POULTRY 49, DELI 8, SEAFOOD 3, BREAD/BAKERY 1, PREPARED FOODS 1
+  negative-sales rows (returns) by family: PRODUCE 24, DAIRY 17, DELI 5, MEATS 3, BREAD/BAKERY 3, POULTRY 3, EGGS 2, PREPARED FOODS 1
+  products with >= 30 promoted and >= 30 non-promoted rows: 842 of 905
+
+==============================================================================
+5. STRUCTURE OF F6 (no comparison of sales by promotion)
+==============================================================================
+  rows 3,125,790; products 842; stores 51; pairs 13,770; days 227
+  filled rows 7.63%; promoted rows 16.43%; zero-sales rows 7.63%; mean log(1 + sales) 2.1282
+  by month (rows; promoted %): 2017-01 426,870; 16.0 | 2017-02 385,560; 15.7 | 2017-03 426,870; 18.7 | 2017-04 413,100; 14.0 | 2017-05 426,870; 16.6 | 2017-06 413,100; 17.9 | 2017-07 426,870; 16.9 | 2017-08 206,550; 14.7
+  products with >= 30/30 rows in P1: 803; in P2: 762; in both: 746
+  product promoted share: P5 0.031, median 0.140, P95 0.324; products with share in [0.1, 0.9]: 713
+  item-day cells: 191,134; with any store promoting 23.3%; with some stores promoting and others not 14.4%
+  history rows (1 Oct-31 Dec 2016, same pairs): 1,266,840; filled 3.85%
+  holidays and events in the panel by locale: Local 16, National 12, Regional 2
+  oil price: 227 dated rows from 2016-10-01, missing values 9 (forward-filled in scripts 16-17)
+
+==============================================================================
+6. GO / NO-GO (pre-registration section 4)
+==============================================================================
+  [PASS] 1. promotion flag present on every recorded row (missing 0)
+  [PASS] 2. promoted rows between 2% and 50% (16.43%)
+  [PASS] 3. at least 100 products with >= 30/30 rows in both halves (746)
+  [PASS] 4. filled rows at most 20% (7.63%)
+  DECISION: GO
+
+Saved fav_f6.parquet (3,125,790 rows), fav_f6_history.parquet, fav_14_meta.json
+Checks: 8 PASS, 0 FAIL. Run time 9.9 min; peak memory 1.94 GB. Send ch6_14_log.txt back.

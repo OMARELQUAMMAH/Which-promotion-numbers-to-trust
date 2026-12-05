@@ -1,0 +1,360 @@
+{
+  "script": "ch6_07b_decision_explore_v3.py",
+  "status": "EXPLORATORY (post hoc, not pre-registered)",
+  "run": "placebo",
+  "started": "2026-10-25 21:28:41",
+  "machine": {
+    "platform": "Windows-11-10.0.22631-SP0",
+    "python": "3.12.7",
+    "pandas": "2.2.2",
+    "numpy": "1.26.4",
+    "sklearn": "1.5.1"
+  },
+  "k": 51,
+  "B_all": 1001447.7898838628,
+  "G_all": -0.0012829850340007587,
+  "rules": {
+    "R0 stale spring ranking": {
+      "products_valued": 51,
+      "B": 175186.5601748143,
+      "B_share": 0.1749332935221022,
+      "G": 0.009438695759459248,
+      "extra": 1653.5326426362722,
+      "mean_tau_unweighted": -0.0045549969710902555,
+      "median_volume_percentile": 0.5747126436781609,
+      "mean_spring_tau": 2.407483730583393
+    },
+    "R1 pooled stream, June": {
+      "products_valued": 51,
+      "B": 72782.31146483414,
+      "B_share": 0.07267709030869662,
+      "G": 0.03803345084618936,
+      "extra": 2768.162465569814,
+      "mean_tau_unweighted": 0.011992266099264669,
+      "median_volume_percentile": 0.4885057471264368,
+      "mean_spring_tau": 0.6778785620726382
+    },
+    "R2 stratified streams, June": {
+      "products_valued": 51,
+      "B": 84996.28528378096,
+      "B_share": 0.08487340642455052,
+      "G": 0.038018737806941906,
+      "extra": 3231.451484768103,
+      "mean_tau_unweighted": 0.024117561528631433,
+      "median_volume_percentile": 0.46934865900383144,
+      "mean_spring_tau": 0.8078335016227542
+    },
+    "hindsight (top k on the valuation estimates)": {
+      "products_valued": 51,
+      "B": 56837.924986865924,
+      "B_share": 0.056755754579534676,
+      "G": 0.20895215644450876,
+      "extra": 11876.406993836863,
+      "mean_tau_unweighted": 0.2473781945599203,
+      "median_volume_percentile": 0.3160919540229885,
+      "mean_spring_tau": 0.7014186147923628
+    },
+    "V1 top k by spring sales (exploratory)": {
+      "products_valued": 51,
+      "B": 490263.07160432125,
+      "B_share": 0.4895542998414093,
+      "G": -0.004811986046093624,
+      "extra": -2359.139059474993,
+      "mean_tau_unweighted": -0.002083022213631871,
+      "median_volume_percentile": 0.9521072796934866,
+      "mean_spring_tau": 1.039294591768111
+    },
+    "MAX top k by valuation extra units (exploratory, in-sample)": {
+      "products_valued": 51,
+      "B": 246861.58862742307,
+      "B_share": 0.24650470161410154,
+      "G": 0.07212317993987741,
+      "extra": 17804.44277681963,
+      "mean_tau_unweighted": 0.16677054396410498,
+      "median_volume_percentile": 0.8160919540229885,
+      "mean_spring_tau": 0.7199298258658032
+    },
+    "random (500 draws, mean)": {
+      "products_valued": 51,
+      "B": 98963.40556978434,
+      "B_share": 0.09882033448919095,
+      "G": -0.0019795175576031217,
+      "extra": -246.76609615004196,
+      "mean_tau_unweighted": null,
+      "median_volume_percentile": null,
+      "mean_spring_tau": null,
+      "B_2_5": 61288.19301184772,
+      "B_97_5": 148896.89237062092,
+      "G_2_5": -0.06424574700107714,
+      "G_97_5": 0.05345593683418786
+    }
+  },
+  "ratios": {
+    "R0 stale spring ranking | R1 pooled stream, June": {
+      "ratio": 0.5973394492566028,
+      "volume_ratio": 2.4069936314053217,
+      "effect_ratio": 0.24816827159939203
+    },
+    "R0 stale spring ranking | R2 stratified streams, June": {
+      "ratio": 0.5116996651289455,
+      "volume_ratio": 2.061108430679188,
+      "effect_ratio": 0.24826431133481291
+    },
+    "R0 stale spring ranking | V1 top k by spring sales (exploratory)": {
+      "ratio": -0.7009051187530473,
+      "volume_ratio": 0.3573317476299804,
+      "effect_ratio": -1.9614969098095354
+    },
+    "R1 pooled stream, June | random (500 draws, mean)": {
+      "ratio": -14.130501824489015,
+      "volume_ratio": 0.7354467143262514,
+      "effect_ratio": -19.213495076164804
+    },
+    "R0 stale spring ranking | random (500 draws, mean)": {
+      "ratio": -8.44070617755969,
+      "volume_ratio": 1.7702155576212562,
+      "effect_ratio": -4.768179864435249
+    }
+  },
+  "reliability": {
+    "n_products": 363,
+    "tau_spring": {
+      "spearman_with_valuation_effect": -0.004316125863087189,
+      "spearman_with_volume": 0.054308574398981235
+    },
+    "sel_A1": {
+      "spearman_with_valuation_effect": 0.18974496121658355,
+      "spearman_with_volume": -0.09318180563785788
+    },
+    "sel_A2": {
+      "spearman_with_valuation_effect": 0.24100736029415087,
+      "spearman_with_volume": -0.049573982019989055
+    },
+    "spring_sales": {
+      "spearman_with_valuation_effect": 0.0468371407597927,
+      "spearman_with_volume": 0.9884312071655117
+    },
+    "valuation_effect_vs_volume": 0.030642637121793326,
+    "split_half_A1": {
+      "products": 359,
+      "spearman_even_vs_odd_days": 0.2221982747441424
+    },
+    "split_half_A2": {
+      "products": 359,
+      "spearman_even_vs_odd_days": 0.3043797948989278
+    }
+  },
+  "overlaps": {
+    "R0 stale spring ranking": {
+      "with_hindsight": 5,
+      "with_max": 6
+    },
+    "R1 pooled stream, June": {
+      "with_hindsight": 9,
+      "with_max": 9
+    },
+    "R2 stratified streams, June": {
+      "with_hindsight": 11,
+      "with_max": 9
+    },
+    "hindsight (top k on the valuation estimates)": {
+      "with_hindsight": 51,
+      "with_max": 21
+    },
+    "V1 top k by spring sales (exploratory)": {
+      "with_hindsight": 1,
+      "with_max": 21
+    },
+    "MAX top k by valuation extra units (exploratory, in-sample)": {
+      "with_hindsight": 21,
+      "with_max": 51
+    }
+  },
+  "volume_skew": {
+    "products": 522,
+    "mean": 1918.4823560993543,
+    "median": 683.6078685591183,
+    "max": 28987.322278132204,
+    "min": 78.18562872423807,
+    "top5_share": 0.11986147905232308,
+    "top10pct_share": 0.5049681889246099,
+    "gini": 0.6611122854571239
+  },
+  "concentration": {
+    "R0 stale spring ranking": {
+      "top1_share_B": 0.165465445803642,
+      "top5_share_B": 0.6030520673817349,
+      "top5_share_extra": 0.8754884947328967,
+      "B_without_top5": 69539.94288389783,
+      "extra_without_top5": 205.8838383429342,
+      "top5_products": [
+        4,
+        300,
+        215,
+        834,
+        596
+      ]
+    },
+    "R1 pooled stream, June": {
+      "top1_share_B": 0.13735965078167736,
+      "top5_share_B": 0.44557267464783373,
+      "top5_share_extra": 0.22668104906306785,
+      "B_without_top5": 40352.5022783963,
+      "extra_without_top5": 2140.6724938974394,
+      "top5_products": [
+        6,
+        19,
+        119,
+        363,
+        201
+      ]
+    },
+    "R2 stratified streams, June": {
+      "top1_share_B": 0.21743332216434846,
+      "top5_share_B": 0.5378772755434474,
+      "top5_share_extra": 0.495394068851731,
+      "B_without_top5": 39278.71492402724,
+      "extra_without_top5": 1630.6095854318653,
+      "top5_products": [
+        70,
+        6,
+        19,
+        119,
+        363
+      ]
+    },
+    "hindsight (top k on the valuation estimates)": {
+      "top1_share_B": 0.5099996575320189,
+      "top5_share_B": 0.6659339331946691,
+      "top5_share_extra": 0.5775095587523695,
+      "B_without_top5": 18987.622045738735,
+      "extra_without_top5": 5017.668431262581,
+      "top5_products": [
+        4,
+        521,
+        144,
+        452,
+        317
+      ]
+    },
+    "V1 top k by spring sales (exploratory)": {
+      "top1_share_B": 0.0591260569213892,
+      "top5_share_B": 0.24483796606658778,
+      "top5_share_extra": 1.9879245818661784,
+      "B_without_top5": 370228.05831516127,
+      "extra_without_top5": 2330.6514688960033,
+      "top5_products": [
+        4,
+        300,
+        117,
+        215,
+        580
+      ]
+    },
+    "MAX top k by valuation extra units (exploratory, in-sample)": {
+      "top1_share_B": 0.11742338060491637,
+      "top5_share_B": 0.3473148387372293,
+      "top5_share_extra": 0.4024719769139422,
+      "B_without_top5": 161122.89578287338,
+      "extra_without_top5": 10638.653494581877,
+      "top5_products": [
+        4,
+        70,
+        834,
+        122,
+        631
+      ]
+    },
+    "random (500 draws)": {
+      "top5_share_B_mean": 0.4767573218954836,
+      "top5_share_B_2_5": 0.3591107032222123,
+      "top5_share_B_97_5": 0.6175828335058906,
+      "B_without_top5_mean": 51400.88581205799,
+      "B_without_top5_2_5": 32505.803622028652,
+      "B_without_top5_97_5": 77919.35685005254,
+      "extra_without_top5_mean": 197.6643417752476,
+      "extra_without_top5_2_5": -809.9582613083791,
+      "extra_without_top5_97_5": 1338.1442577878447
+    }
+  },
+  "without_top5": {
+    "R1 pooled stream, June": {
+      "volume_ratio": 1.7233117887989748,
+      "extra_ratio": 0.09617717746636222
+    },
+    "R2 stratified streams, June": {
+      "volume_ratio": 1.7704230654796564,
+      "extra_ratio": 0.12626188401094557
+    }
+  },
+  "checks": [
+    {
+      "check": "S6 rows",
+      "value": 4394583,
+      "expected": 4394583,
+      "pass": true
+    },
+    {
+      "check": "placebo: shuffle stays within product",
+      "value": 0,
+      "expected": 0,
+      "pass": true
+    },
+    {
+      "check": "covariates (Chapter 4)",
+      "value": 45,
+      "expected": 45,
+      "pass": true
+    },
+    {
+      "check": "June rows (1-25 June)",
+      "value": 1220734,
+      "expected": 1220734,
+      "pass": true
+    },
+    {
+      "check": "Chapter 3 early part: ranked products",
+      "value": 508,
+      "expected": 508,
+      "pass": true
+    },
+    {
+      "check": "ch6_07_scores_placebo.parquet rows in June order",
+      "value": 0,
+      "expected": 0,
+      "pass": true
+    },
+    {
+      "check": "extra units, R0 stale spring ranking = script 07",
+      "value": 1653.5,
+      "expected": 1653.5,
+      "pass": true
+    },
+    {
+      "check": "extra units, R1 pooled stream, June = script 07",
+      "value": 2768.2,
+      "expected": 2768.2,
+      "pass": true
+    },
+    {
+      "check": "extra units, R2 stratified streams, June = script 07",
+      "value": 3231.5,
+      "expected": 3231.5,
+      "pass": true
+    },
+    {
+      "check": "extra units, hindsight (top k on the valuation estimates) = script 07",
+      "value": 11876.4,
+      "expected": 11876.4,
+      "pass": true
+    },
+    {
+      "check": "extra units, random mean = script 07",
+      "value": -246.8,
+      "expected": -246.8,
+      "pass": true
+    }
+  ],
+  "minutes": 0.5,
+  "finished": "2026-10-25 21:29:11"
+}

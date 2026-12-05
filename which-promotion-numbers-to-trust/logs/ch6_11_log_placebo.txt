@@ -1,0 +1,180 @@
+ch6_11_targeting_v2.py   PLACEBO RUN (sales shuffled within product)   started 2026-10-25 19:00:40
+
+==============================================================================
+1. LOAD S6; CHAPTER 4's 45 COVARIATES (for the secondary AIPW) AND THE SIX EXOGENOUS COVARIATES (for the main estimator)
+==============================================================================
+  [PASS] S6 rows: 4394583   (expected 4394583)
+  [PASS] placebo: shuffle stays within product: 0   (expected 0)
+  PLACEBO: sale_amount shuffled within product; covariates and outcomes below use the shuffled sales
+  [PASS] covariates (Chapter 4): 45   (expected 45)
+  [PASS] June rows (1-25 June): 1220734   (expected 1220734)
+  [PASS] rows are in date order: 0   (expected 0)
+  (check against script 07 skipped in this run)
+
+==============================================================================
+3. MAIN: fixed-effect product slopes (amendment v1.1) | ROUND 1 (confirmatory): select on 2024-03-28 to 2024-04-30, test on 2024-05-01 to 2024-05-31
+==============================================================================
+  selection rows 1,660,208; test rows 1,513,641
+  [PASS] round 1 selection window: fixed-effect demeaning converged (iterations < 2000): 1   (expected 1)
+  [PASS] round 1 selection window: product slopes add up to the pooled fixed-effect slope (Proposition 6.2; |difference|): 2.439454888092385e-19   (expected 0.0 +/- 1e-10)
+  selection window: pooled fixed-effect slope -0.0002; 1 covariate(s) absorbed by the fixed effects; 522 products with estimates (93 s)
+  eligible products (>= 30 rows, >= 5 discounted and >= 5 full-price): 509
+  [PASS] round 1 test month: fixed-effect demeaning converged (iterations < 2000): 1   (expected 1)
+  test month: pooled fixed-effect slope -0.0009; 522 products valued; total extra units if every valued product is discounted -16,712 (88 s)
+  k = 51 (main):
+    EV       : extra units     -3,930 [bootstrap -10,212, 4,644] | share of predicted sales  29.1% | uplift per unit  -0.45% | top-5 share of extra   nan% | in hindsight set  12 | -21.4% of hindsight
+    E        : extra units     -1,798 [bootstrap -4,933, 3,733] | share of predicted sales   5.1% | uplift per unit  -1.18% | top-5 share of extra   nan% | in hindsight set   6 |  -9.8% of hindsight
+    V        : extra units    -15,543 [bootstrap -30,565, -1,625] | share of predicted sales  50.4% | uplift per unit  -1.04% | top-5 share of extra   nan% | in hindsight set  17 | -84.7% of hindsight
+    hindsight: extra units     18,360 [bootstrap 11,608, 24,175] | share of predicted sales  20.5% | uplift per unit  +3.01% | top-5 share of extra   9.2% | in hindsight set  51 | 100.0% of hindsight
+    random   : mean -1,771 [2.5-97.5%: -11,215, 2,937]
+    EV-E: -2,132 [bootstrap 95% CI -8,578, +4,392]
+    EV-V: +11,613 [bootstrap 95% CI -2,329, +28,827]
+    overlaps: EV-E 13, EV-V 20, E-V 3
+  k = 26 (secondary):
+    EV       : extra units     -4,350 [bootstrap -10,584, 3,172] | share of predicted sales  17.8% | uplift per unit  -0.82% | top-5 share of extra   nan% | in hindsight set   5 | -30.3% of hindsight
+    E        : extra units     -2,094 [bootstrap -5,112, 2,606] | share of predicted sales   1.3% | uplift per unit  -5.49% | top-5 share of extra   nan% | in hindsight set   0 | -14.6% of hindsight
+    V        : extra units    -16,325 [bootstrap -29,983, -2,004] | share of predicted sales  34.5% | uplift per unit  -1.59% | top-5 share of extra   nan% | in hindsight set   5 | -113.6% of hindsight
+    hindsight: extra units     14,367 [bootstrap 7,879, 20,011] | share of predicted sales  12.6% | uplift per unit  +3.84% | top-5 share of extra  13.8% | in hindsight set  26 | 100.0% of hindsight
+    random   : mean -833 [2.5-97.5%: -9,347, 2,616]
+    EV-E: -2,255 [bootstrap 95% CI -7,487, +3,389]
+    EV-V: +11,975 [bootstrap 95% CI -1,983, +27,064]
+    overlaps: EV-E 4, EV-V 7, E-V 0
+  k = 102 (secondary):
+    EV       : extra units     -1,839 [bootstrap -10,581, 7,729] | share of predicted sales  37.0% | uplift per unit  -0.17% | top-5 share of extra   nan% | in hindsight set  30 |  -8.1% of hindsight
+    E        : extra units     -4,066 [bootstrap -9,125, 2,036] | share of predicted sales  10.3% | uplift per unit  -1.33% | top-5 share of extra   nan% | in hindsight set  17 | -17.9% of hindsight
+    V        : extra units    -16,442 [bootstrap -33,519, 143] | share of predicted sales  70.0% | uplift per unit  -0.79% | top-5 share of extra   nan% | in hindsight set  39 | -72.3% of hindsight
+    hindsight: extra units     22,741 [bootstrap 14,559, 29,239] | share of predicted sales  32.2% | uplift per unit  +2.37% | top-5 share of extra   4.4% | in hindsight set 102 | 100.0% of hindsight
+    random   : mean -3,275 [2.5-97.5%: -12,800, 3,518]
+    EV-E: +2,227 [bootstrap 95% CI -5,738, +8,486]
+    EV-V: +14,603 [bootstrap 95% CI -890, +31,494]
+    overlaps: EV-E 54, EV-V 39, E-V 8
+  signal effect (E)          : Spearman with test-month effect -0.008, with test-month volume -0.024  (509 products)
+  signal expected sales (V)  : Spearman with test-month effect +0.008, with test-month volume +0.999  (509 products)
+  signal effect x sales (EV) : Spearman with test-month effect -0.004, with test-month volume -0.017  (509 products)
+
+==============================================================================
+3. MAIN: fixed-effect product slopes (amendment v1.1) | ROUND 2 (repeat (idea formed partly on 15-25 June)): select on 2024-03-28 to 2024-05-31, test on 2024-06-01 to 2024-06-25
+==============================================================================
+  selection rows 3,173,849; test rows 1,220,734
+  [PASS] round 2 selection window: fixed-effect demeaning converged (iterations < 2000): 1   (expected 1)
+  [PASS] round 2 selection window: product slopes add up to the pooled fixed-effect slope (Proposition 6.2; |difference|): 4.87890977618477e-19   (expected 0.0 +/- 1e-10)
+  selection window: pooled fixed-effect slope -0.0004; 1 covariate(s) absorbed by the fixed effects; 522 products with estimates (182 s)
+  eligible products (>= 30 rows, >= 5 discounted and >= 5 full-price): 521
+  [PASS] round 2 test month: fixed-effect demeaning converged (iterations < 2000): 1   (expected 1)
+  test month: pooled fixed-effect slope -0.0019; 522 products valued; total extra units if every valued product is discounted -5,740 (67 s)
+  k = 51 (main):
+    EV       : extra units     -3,911 [bootstrap -11,731, 2,163] | share of predicted sales  27.4% | uplift per unit  -0.60% | top-5 share of extra   nan% | in hindsight set  14 | -27.0% of hindsight
+    E        : extra units       -247 [bootstrap -4,500, 2,034] | share of predicted sales   2.1% | uplift per unit  -0.49% | top-5 share of extra   nan% | in hindsight set   8 |  -1.7% of hindsight
+    V        : extra units     -1,320 [bootstrap -9,990, 6,053] | share of predicted sales  50.0% | uplift per unit  -0.11% | top-5 share of extra   nan% | in hindsight set  12 |  -9.1% of hindsight
+    hindsight: extra units     14,492 [bootstrap 7,139, 25,328] | share of predicted sales  19.4% | uplift per unit  +3.12% | top-5 share of extra  10.8% | in hindsight set  51 | 100.0% of hindsight
+    random   : mean -567 [2.5-97.5%: -2,936, 2,104]
+    EV-E: -3,664 [bootstrap 95% CI -10,362, +2,621]
+    EV-V: -2,591 [bootstrap 95% CI -8,409, +2,496]
+    overlaps: EV-E 13, EV-V 21, E-V 0
+  k = 26 (secondary):
+    EV       : extra units     -2,558 [bootstrap -9,295, 2,988] | share of predicted sales  14.9% | uplift per unit  -0.72% | top-5 share of extra   nan% | in hindsight set   2 | -22.0% of hindsight
+    E        : extra units       -815 [bootstrap -3,957, 800] | share of predicted sales   1.1% | uplift per unit  -2.98% | top-5 share of extra   nan% | in hindsight set   1 |  -7.0% of hindsight
+    V        : extra units     -1,937 [bootstrap -7,353, 3,753] | share of predicted sales  34.1% | uplift per unit  -0.24% | top-5 share of extra   nan% | in hindsight set   5 | -16.6% of hindsight
+    hindsight: extra units     11,649 [bootstrap 5,766, 22,905] | share of predicted sales  12.1% | uplift per unit  +4.01% | top-5 share of extra  17.2% | in hindsight set  26 | 100.0% of hindsight
+    random   : mean -289 [2.5-97.5%: -1,841, 1,583]
+    EV-E: -1,743 [bootstrap 95% CI -8,581, +4,811]
+    EV-V: -621 [bootstrap 95% CI -8,259, +6,126]
+    overlaps: EV-E 6, EV-V 7, E-V 0
+  k = 102 (secondary):
+    EV       : extra units     -4,253 [bootstrap -12,644, 2,323] | share of predicted sales  38.3% | uplift per unit  -0.46% | top-5 share of extra   nan% | in hindsight set  28 | -24.4% of hindsight
+    E        : extra units     -1,622 [bootstrap -7,136, 2,189] | share of predicted sales   8.1% | uplift per unit  -0.84% | top-5 share of extra   nan% | in hindsight set  20 |  -9.3% of hindsight
+    V        : extra units     -4,673 [bootstrap -14,004, 3,539] | share of predicted sales  69.9% | uplift per unit  -0.28% | top-5 share of extra   nan% | in hindsight set  29 | -26.8% of hindsight
+    hindsight: extra units     17,450 [bootstrap 10,038, 28,696] | share of predicted sales  27.9% | uplift per unit  +2.62% | top-5 share of extra   9.0% | in hindsight set 102 | 100.0% of hindsight
+    random   : mean -1,203 [2.5-97.5%: -4,374, 2,527]
+    EV-E: -2,632 [bootstrap 95% CI -8,648, +3,187]
+    EV-V: +419 [bootstrap 95% CI -6,700, +7,236]
+    overlaps: EV-E 51, EV-V 42, E-V 5
+  signal effect (E)          : Spearman with test-month effect -0.077, with test-month volume -0.009  (521 products)
+  signal expected sales (V)  : Spearman with test-month effect -0.025, with test-month volume +0.997  (521 products)
+  signal effect x sales (EV) : Spearman with test-month effect -0.068, with test-month volume -0.010  (521 products)
+
+==============================================================================
+3. SECONDARY: pooled batch AIPW (v1.0, as approved) | ROUND 1 (confirmatory): select on 2024-03-28 to 2024-04-30, test on 2024-05-01 to 2024-05-31
+==============================================================================
+  selection rows 1,660,208; test rows 1,513,641
+  selection window: mean score +0.0056; 522 products with estimates (28 s)
+  eligible products (>= 30 rows, >= 5 discounted and >= 5 full-price): 509
+  test month: mean score +0.0006; 522 products valued; total extra units if every valued product is discounted 3,464 (31 s)
+  k = 51 (main):
+    EV       : extra units      2,705 [bootstrap -3,826, 10,078] | share of predicted sales  35.1% | uplift per unit  +0.27% | top-5 share of extra -451.3% | in hindsight set  22 |   7.0% of hindsight
+    E        : extra units     12,284 [bootstrap 7,748, 16,734] | share of predicted sales   9.9% | uplift per unit  +4.44% | top-5 share of extra  63.4% | in hindsight set  13 |  31.7% of hindsight
+    V        : extra units     -6,929 [bootstrap -13,983, 356] | share of predicted sales  49.1% | uplift per unit  -0.50% | top-5 share of extra   nan% | in hindsight set  16 | -17.9% of hindsight
+    hindsight: extra units     38,759 [bootstrap 33,791, 45,183] | share of predicted sales  23.9% | uplift per unit  +5.78% | top-5 share of extra  20.8% | in hindsight set  51 | 100.0% of hindsight
+    random   : mean 8 [2.5-97.5%: -10,769, 7,057]
+    EV-E: -9,579 [bootstrap 95% CI -15,235, -4,582]
+    EV-V: +9,635 [bootstrap 95% CI +6,157, +13,370]
+    overlaps: EV-E 21, EV-V 27, E-V 6
+  k = 26 (secondary):
+    EV       : extra units      2,912 [bootstrap -3,522, 9,695] | share of predicted sales  26.1% | uplift per unit  +0.40% | top-5 share of extra -419.3% | in hindsight set  12 |   9.2% of hindsight
+    E        : extra units      5,675 [bootstrap 2,277, 9,575] | share of predicted sales   4.2% | uplift per unit  +4.79% | top-5 share of extra  81.1% | in hindsight set   3 |  17.9% of hindsight
+    V        : extra units     -8,387 [bootstrap -15,736, -1,621] | share of predicted sales  33.3% | uplift per unit  -0.90% | top-5 share of extra   nan% | in hindsight set   7 | -26.4% of hindsight
+    hindsight: extra units     31,725 [bootstrap 26,956, 37,878] | share of predicted sales  16.1% | uplift per unit  +7.01% | top-5 share of extra  33.1% | in hindsight set  26 | 100.0% of hindsight
+    random   : mean -54 [2.5-97.5%: -9,591, 5,198]
+    EV-E: -2,764 [bootstrap 95% CI -8,479, +2,672]
+    EV-V: +11,299 [bootstrap 95% CI +7,684, +15,066]
+    overlaps: EV-E 6, EV-V 14, E-V 1
+  k = 102 (secondary):
+    EV       : extra units      6,974 [bootstrap -372, 15,674] | share of predicted sales  45.2% | uplift per unit  +0.55% | top-5 share of extra -175.0% | in hindsight set  49 |  15.3% of hindsight
+    E        : extra units     17,658 [bootstrap 12,983, 22,658] | share of predicted sales  18.5% | uplift per unit  +3.40% | top-5 share of extra  28.1% | in hindsight set  28 |  38.8% of hindsight
+    V        : extra units     -5,064 [bootstrap -12,632, 3,186] | share of predicted sales  69.0% | uplift per unit  -0.26% | top-5 share of extra   nan% | in hindsight set  44 | -11.1% of hindsight
+    hindsight: extra units     45,492 [bootstrap 39,232, 53,019] | share of predicted sales  37.4% | uplift per unit  +4.33% | top-5 share of extra  17.5% | in hindsight set 102 | 100.0% of hindsight
+    random   : mean 301 [2.5-97.5%: -11,810, 10,538]
+    EV-E: -10,685 [bootstrap 95% CI -16,808, -4,497]
+    EV-V: +12,038 [bootstrap 95% CI +5,884, +18,296]
+    overlaps: EV-E 53, EV-V 45, E-V 16
+  signal effect (E)          : Spearman with test-month effect +0.212, with test-month volume -0.002  (509 products)
+  signal expected sales (V)  : Spearman with test-month effect +0.067, with test-month volume +1.000  (509 products)
+  signal effect x sales (EV) : Spearman with test-month effect +0.197, with test-month volume +0.148  (509 products)
+
+==============================================================================
+3. SECONDARY: pooled batch AIPW (v1.0, as approved) | ROUND 2 (repeat (idea formed partly on 15-25 June)): select on 2024-03-28 to 2024-05-31, test on 2024-06-01 to 2024-06-25
+==============================================================================
+  selection rows 3,173,849; test rows 1,220,734
+  selection window: mean score +0.0034; 522 products with estimates (68 s)
+  eligible products (>= 30 rows, >= 5 discounted and >= 5 full-price): 521
+  test month: mean score +0.0059; 522 products valued; total extra units if every valued product is discounted 25,250 (26 s)
+  k = 51 (main):
+    EV       : extra units     -1,214 [bootstrap -5,952, 4,051] | share of predicted sales  29.9% | uplift per unit  -0.18% | top-5 share of extra   nan% | in hindsight set  20 |  -2.1% of hindsight
+    E        : extra units          9 [bootstrap -2,797, 3,572] | share of predicted sales  11.1% | uplift per unit  +0.00% | top-5 share of extra -30390.0% | in hindsight set  14 |   0.0% of hindsight
+    V        : extra units     21,181 [bootstrap 6,791, 38,917] | share of predicted sales  49.4% | uplift per unit  +1.90% | top-5 share of extra  61.2% | in hindsight set  23 |  37.4% of hindsight
+    hindsight: extra units     56,686 [bootstrap 44,089, 74,640] | share of predicted sales  30.3% | uplift per unit  +8.28% | top-5 share of extra  56.9% | in hindsight set  51 | 100.0% of hindsight
+    random   : mean 2,166 [2.5-97.5%: -9,683, 30,533]
+    EV-E: -1,222 [bootstrap 95% CI -5,541, +3,096]
+    EV-V: -22,395 [bootstrap 95% CI -40,368, -9,043]
+    overlaps: EV-E 22, EV-V 21, E-V 6
+  k = 26 (secondary):
+    EV       : extra units     -1,876 [bootstrap -6,578, 3,600] | share of predicted sales  21.5% | uplift per unit  -0.39% | top-5 share of extra   nan% | in hindsight set   8 |  -3.9% of hindsight
+    E        : extra units      3,316 [bootstrap 1,179, 6,286] | share of predicted sales   2.7% | uplift per unit  +5.37% | top-5 share of extra 104.2% | in hindsight set   3 |   6.9% of hindsight
+    V        : extra units     16,675 [bootstrap 2,520, 34,341] | share of predicted sales  33.6% | uplift per unit  +2.20% | top-5 share of extra  77.7% | in hindsight set  10 |  34.7% of hindsight
+    hindsight: extra units     48,049 [bootstrap 35,338, 64,443] | share of predicted sales  20.8% | uplift per unit +10.22% | top-5 share of extra  67.1% | in hindsight set  26 | 100.0% of hindsight
+    random   : mean 1,329 [2.5-97.5%: -8,963, 29,584]
+    EV-E: -5,193 [bootstrap 95% CI -9,909, -410]
+    EV-V: -18,552 [bootstrap 95% CI -35,997, -4,917]
+    overlaps: EV-E 6, EV-V 11, E-V 1
+  k = 102 (secondary):
+    EV       : extra units      2,117 [bootstrap -2,782, 8,066] | share of predicted sales  40.6% | uplift per unit  +0.23% | top-5 share of extra -293.0% | in hindsight set  44 |   3.3% of hindsight
+    E        : extra units     -1,657 [bootstrap -4,700, 1,989] | share of predicted sales  17.0% | uplift per unit  -0.43% | top-5 share of extra   nan% | in hindsight set  26 |  -2.6% of hindsight
+    V        : extra units     23,363 [bootstrap 8,889, 41,990] | share of predicted sales  69.1% | uplift per unit  +1.50% | top-5 share of extra  55.4% | in hindsight set  50 |  36.6% of hindsight
+    hindsight: extra units     63,858 [bootstrap 50,828, 83,223] | share of predicted sales  45.1% | uplift per unit  +6.27% | top-5 share of extra  49.5% | in hindsight set 102 | 100.0% of hindsight
+    random   : mean 3,854 [2.5-97.5%: -12,094, 33,263]
+    EV-E: +3,774 [bootstrap 95% CI -1,208, +8,534]
+    EV-V: -21,247 [bootstrap 95% CI -38,723, -7,254]
+    overlaps: EV-E 53, EV-V 47, E-V 14
+  signal effect (E)          : Spearman with test-month effect +0.132, with test-month volume +0.012  (521 products)
+  signal expected sales (V)  : Spearman with test-month effect +0.088, with test-month volume +1.000  (521 products)
+  signal effect x sales (EV) : Spearman with test-month effect +0.134, with test-month volume +0.086  (521 products)
+
+==============================================================================
+5. PRE-REGISTERED DECISIONS (main estimator, round 1 = May, k = 51, decides; round 2 and the secondary estimator shown, not deciding)  -- PLACEBO RUN: true effect 0, shown for reference only
+==============================================================================
+  fe   round 1 (DECIDES): HT1 EV > E: NOT SUPPORTED (-2,132 [-8,578, +4,392]) | HT2 EV > V: NOT SUPPORTED (+11,613 [-2,329, +28,827]) | HT3 EV > random 97.5%: NOT SUPPORTED (-3,930 vs 2,937)
+  fe   round 2 (repeat): HT1 EV > E: NOT SUPPORTED (-3,664 [-10,362, +2,621]) | HT2 EV > V: NOT SUPPORTED (-2,591 [-8,409, +2,496]) | HT3 EV > random 97.5%: NOT SUPPORTED (-3,911 vs 2,104)
+  aipw round 1 (secondary estimator): HT1 EV > E: NOT SUPPORTED (-9,579 [-15,235, -4,582]) | HT2 EV > V: SUPPORTED (+9,635 [+6,157, +13,370]) | HT3 EV > random 97.5%: NOT SUPPORTED (2,705 vs 7,057)
+  aipw round 2 (secondary estimator): HT1 EV > E: NOT SUPPORTED (-1,222 [-5,541, +3,096]) | HT2 EV > V: NOT SUPPORTED (-22,395 [-40,368, -9,043]) | HT3 EV > random 97.5%: NOT SUPPORTED (-1,214 vs 30,533)
+  [PASS] placebo = null dataset 1 of the main run's calibration (largest |difference| in extra units, EV + E + V): 0.0008   (expected 0.0 +/- 0.5)
+Checks: 12 PASS, 0 FAIL. Run time 10.2 min. Send ch6_11_log_placebo.txt back.

@@ -1,0 +1,96 @@
+ch6_13b_productaware_period_v1.py   EXPLORATORY (declared before running; does not change HP1-HP4)   started 2026-10-26 16:24:21   replications 100
+
+==============================================================================
+1. DATA, COVARIATES AND TIERS (as script 08)
+==============================================================================
+  [PASS] S6 rows: 4394583   (expected 4394583)
+  [PASS] covariates (Chapter 4): 45   (expected 45)
+  [PASS] June rows: 1220734   (expected 1220734)
+  [PASS] rows are in day order: 0   (expected 0)
+  [PASS] Chapter 3 early part: ranked products: 508   (expected 508)
+  persistence high tier: top 51 of 508; 13.33% of June events; scoring starts on 4 June
+
+==============================================================================
+2. SYNTHETIC OUTCOME (as script 08) AND ITS SYNTHETIC PAST FROM 28 MARCH
+==============================================================================
+  covariates in f: 15 of 45
+  control rows 534,743; R2 of f on control rows 0.561; residual SD 0.235
+  June synthetic outcomes: 1,220,734 x 100 (0.98 GB), exactly as script 08
+  [PASS] synthetic past ends where June begins: 3173849   (expected 3173849)
+  [PASS] encodings of replication 0 = single-outcome encodings (largest |difference|): 0.0   (expected 0.0 +/- 1e-09)
+  June encodings, replication 0: e0 mean 0.405, e1 mean 0.555, e_s mean 0.488
+
+==============================================================================
+4a. BASE STREAMS A1 AND A2 (100 replications in one pass per stream; as script 08)
+==============================================================================
+  A1 pooled         : 1,220,734 events, scored  491,128, 3.4 min (5,983 events/s)
+  A2 high tier      :   162,692 events, scored   71,284, 0.6 min (4,921 events/s)
+  A2 rest           : 1,058,042 events, scored  408,816, 2.8 min (6,334 events/s)
+  [PASS] scored events = script 07's (pooled stream): 0   (expected 0)
+  [PASS] scored events = script 07's (stratified streams): 0   (expected 0)
+  common scored events 456,087 (high 64,757, rest 391,330); truth: high 0.2118, rest 0.1000, Delta 0.1118
+  A1    : high bias -0.0198, RMSE 0.0199, coverage 0% | rest bias +0.0126, RMSE 0.0126, coverage 0% | Delta bias -0.0324, RMSE 0.0325
+          two-way CI coverage: high 100%, rest 100% | mean store SE (high) 0.0052 vs SD over replications 0.0019 | own scored set: high RMSE 0.0450, coverage 0% | detection: median delay 2,449 events, detected in 100%, above the midpoint at the change in 100%
+  A2    : high bias +0.0265, RMSE 0.0266, coverage 0% | rest bias +0.0116, RMSE 0.0116, coverage 0% | Delta bias +0.0149, RMSE 0.0151
+          two-way CI coverage: high 30%, rest 100% | mean store SE (high) 0.0039 vs SD over replications 0.0020 | own scored set: high RMSE 0.0312, coverage 0% | detection: median delay 8,007 events, detected in 100%, above the midpoint at the change in 100%
+
+==============================================================================
+4b. PRODUCT-AWARE STREAMS A1-PA AND A2-PA (100 replications in one pass per stream)
+==============================================================================
+  A1-PA pooled      : 1,220,734 events, scored  491,128, 10.1 min (2,021 events/s)
+  [PASS] A1-PA scores exactly the events A1 scores: 0   (expected 0)
+  A1-PA : high bias +0.0266, RMSE 0.0266, coverage 0% | rest bias +0.0038, RMSE 0.0039, coverage 5% | Delta bias +0.0228, RMSE 0.0229
+          two-way CI coverage: high 65%, rest 100% | mean store SE (high) 0.0028 vs SD over replications 0.0019 | own scored set: high RMSE 0.0328, coverage 0% | detection: median delay 6,400 events, detected in 100%, above the midpoint at the change in 100%
+  A2-PA high tier   :   162,692 events, scored   71,284, 2.4 min (1,148 events/s)
+  A2-PA rest        : 1,058,042 events, scored  408,816, 15.6 min (1,132 events/s)
+  [PASS] A2-PA scores exactly the events A2 scores: 0   (expected 0)
+  A2-PA : high bias +0.0163, RMSE 0.0164, coverage 0% | rest bias +0.0051, RMSE 0.0052, coverage 0% | Delta bias +0.0112, RMSE 0.0114
+          two-way CI coverage: high 30%, rest 100% | mean store SE (high) 0.0026 vs SD over replications 0.0021 | own scored set: high RMSE 0.0156, coverage 0% | detection: median delay 5,352 events, detected in 100%, above the midpoint at the change in 100%
+  paired over replications: A1-PA's high-tier error smaller than A1's in 5% of reps; A2-PA's smaller than A2's in 100%
+
+==============================================================================
+5. CHECK: every arm's overall summary equals script 13's
+==============================================================================
+  [PASS] all four arms reproduce script 13's summary (largest |difference|): 0.0   (expected 0.0 +/- 1e-09)
+
+==============================================================================
+6. BIAS BEFORE AND FROM 13 JUNE (common scored set; truth: high 0.30 on 4-12 June, 0.15 from 13 June; rest 0.10)
+==============================================================================
+  A1    : high bias -0.0483 (RMSE 0.0484; 26,660 events) on 4-12 June | +0.0001 (RMSE 0.0027; 38,097 events) from 13 June || rest bias +0.0025 | +0.0195
+  A2    : high bias +0.0018 (RMSE 0.0035; 26,660 events) on 4-12 June | +0.0438 (RMSE 0.0439; 38,097 events) from 13 June || rest bias +0.0047 | +0.0163
+  A1-PA : high bias +0.0066 (RMSE 0.0073; 26,660 events) on 4-12 June | +0.0405 (RMSE 0.0406; 38,097 events) from 13 June || rest bias +0.0055 | +0.0026
+  A2-PA : high bias +0.0146 (RMSE 0.0150; 26,660 events) on 4-12 June | +0.0174 (RMSE 0.0176; 38,097 events) from 13 June || rest bias +0.0052 | +0.0051
+
+==============================================================================
+7. DAILY HIGH-TIER BIAS (mean over replications) AND THE ENCODING GAP e1 - e0 IN REPLICATION 0
+==============================================================================
+   day  truth       A1       A2    A1-PA    A2-PA  gap high  gap rest
+     4   0.30  -0.0563  -0.0108  +0.0221  +0.0142   +0.3642   +0.1141
+     5   0.30  -0.0291  +0.0274  -0.0059  +0.0040   +0.3645   +0.1142
+     6   0.30  -0.1414  -0.0464  +0.0241  +0.0268   +0.3650   +0.1145
+     7   0.30  -0.0334  +0.0062  +0.0173  +0.0351   +0.3649   +0.1142
+     8   0.30  +0.0523  +0.0805  -0.0272  -0.0173   +0.3650   +0.1142
+     9   0.30  -0.0902  +0.0201  -0.0088  +0.0003   +0.3638   +0.1154
+    10   0.30  -0.0920  -0.0468  +0.0306  +0.0467   +0.3654   +0.1163
+    11   0.30  -0.0080  -0.0170  -0.0143  +0.0086   +0.3673   +0.1174
+    12   0.30  -0.0180  +0.0175  +0.0226  +0.0134   +0.3659   +0.1176
+    13   0.15  -0.0523  +0.0398  +0.0289  +0.0224   +0.3657   +0.1180
+    14   0.15  -0.0549  +0.0528  +0.0385  +0.0218   +0.3630   +0.1182
+    15   0.15  -0.0857  +0.0668  +0.0056  -0.0473   +0.3608   +0.1185
+    16   0.15  -0.0376  +0.0262  +0.0120  +0.0093   +0.3605   +0.1200
+    17   0.15  +0.0855  +0.0584  +0.0054  -0.0029   +0.3600   +0.1212
+    18   0.15  +0.0106  +0.0648  +0.0290  +0.0162   +0.3575   +0.1214
+    19   0.15  +0.0881  +0.0736  +0.0445  +0.0287   +0.3559   +0.1217
+    20   0.15  +0.0121  +0.0669  +0.0402  +0.0365   +0.3545   +0.1220
+    21   0.15  -0.0106  +0.0454  +0.0370  +0.0232   +0.3530   +0.1221
+    22   0.15  +0.0455  +0.0247  +0.0453  +0.0102   +0.3519   +0.1221
+    23   0.15  +0.0317  +0.0630  +0.0716  +0.0292   +0.3520   +0.1237
+    24   0.15  -0.0433  +0.0078  +0.0600  +0.0291   +0.3500   +0.1230
+    25   0.15  +0.0100  +0.0142  +0.0616  +0.0289   +0.3470   +0.1224
+
+==============================================================================
+8. READING FIXED IN ADVANCE (prereg section 10; exploratory)
+==============================================================================
+  A1-PA high-tier bias: +0.0066 on 4-12 June, +0.0405 from 13 June; high tier's encoding gap e1 - e0: +0.3651 before, +0.3563 from 13 June
+  -> the 'past encodings carry the old effect' reading is consistent with these numbers by the rule fixed in advance (not supported if the bias before 13 June is positive and more than half its size after)
+Checks: 12 PASS, 0 FAIL. Run time 37.0 min. Send ch6_13b_log.txt back.
