@@ -2,7 +2,7 @@
 
 Replication files for the paper "Which promotion numbers should a retailer trust? Lessons from combining AI promotion analytics on two grocery chains".
 
-This repository holds the analysis scripts, the dated analysis plans (written before each test was run) and the result logs. Every number in the paper comes from these logs.
+This repository holds the analysis scripts and the result logs. Every number in the paper comes from these logs.
 
 ## Data (not included)
 
@@ -14,7 +14,6 @@ Both datasets are public and must be downloaded from their sources:
 ## Folders
 
 ```
-plans/     dated analysis plans, one per test, written before the test was run
 scripts/   analysis scripts, numbered in the order they were run
 inputs/    small helper files produced by earlier analyses and read by some scripts
 logs/      the log (*_log.txt) and results file (*_results.json) written by each script
@@ -50,24 +49,13 @@ Scripts were renamed for this repository; their code is unchanged. The logs keep
 | ccpe_twonode_v1.py | Reference copy of the streaming estimator (used only for an identity check by scripts 05, 07 and 16) | — | ccpe_twonode_v1.py |
 | figures/make_figures.py | Draws Figures 1-3 from the logged numbers | Figures 1-3 | jrcs_figs_v3.py |
 
-## Plans
-
-| Plan | Covers scripts | Original name |
-|---|---|---|
-| plan_1_reconciliation.md | 01-06 | ch6-design-v2.md |
-| plan_2_product_groups.md | 07, 08 | ch6-ablationA-prereg.md |
-| plan_3_model_maintenance.md | 09, 10 | ch6-ablationB-prereg.md |
-| plan_4_targeting.md | 11, 11b | ch6-targeting-prereg.md |
-| plan_5_product_aware_stream.md | 12, 13, 13b | ch6-productaware-prereg.md |
-| plan_6_second_chain.md | 14-17 | ch6-favorita-prereg.md |
-
 ## How to run
 
 Python 3 with numpy, pandas, scipy, scikit-learn, pyarrow and matplotlib. Each script states at its top which input files it needs, how long it takes and how much memory it uses. Change the folder paths at the top of each script to your own. Helper files in `inputs/` keep their original names because the scripts read them by name. Run the scripts in numbered order; each writes a log and a results file, and checks its own key values (PASS/FAIL lines in the log).
 
 ## About the plans
 
-Each test's sample, hypotheses and decision rules were written in a dated plan before the test was run. These are internal documents, published here so that the record can be checked; they were not entered on a public registry. Analyses designed after related results had been seen are marked as exploratory in the scripts and in the paper.
+Each test's sample, hypotheses and decision rules were written in a dated internal plan before the test was run. The plans are not entered on a public registry; they are available from the author on request. Analyses designed after related results had been seen are marked as exploratory in the scripts and in the paper.
 
 ## Licence
 
